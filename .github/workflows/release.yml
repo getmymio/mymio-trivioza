@@ -31,16 +31,17 @@ jobs:
           python -c 'import json,os; assert "v" + json.load(open("mymio-extension.json"))["version"] == os.environ["RELEASE_TAG"]'
           python scripts/package.py
           python scripts/package_host.py host-sdk
+          python scripts/release_manifest.py
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            for name in trivioza.zip mymio-trivioza-host.zip; do
+            for name in trivioza.zip mymio-trivioza-host.zip trivioza-release.json; do
               if ! gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name' | grep -Fxq "$name"; then
                 gh release upload "$GITHUB_REF_NAME" "dist/$name"
               fi
             done
           else
-            gh release create "$GITHUB_REF_NAME" --verify-tag --title "Trivioza $GITHUB_REF_NAME" --generate-notes dist/trivioza.zip dist/mymio-trivioza-host.zip
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "Trivioza $GITHUB_REF_NAME" --generate-notes dist/trivioza.zip dist/mymio-trivioza-host.zip dist/trivioza-release.json
           fi

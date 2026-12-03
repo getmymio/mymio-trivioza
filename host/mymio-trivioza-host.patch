@@ -395,10 +395,10 @@ index 866f4df849f817f7462559a74f8dbdf1cc600a69..9920c699bdf6274401fc27289da6ef9d
              feed.receive_chat({'data': {'v': 1, 'provider': provider, 'event': 'message', 'id': event['id'],
 diff --git a/core/mymio_heart/extensions.py b/core/mymio_heart/extensions.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..b98a30b9da55e9a2df74d28c2961c0c9002544df
+index 0000000000000000000000000000000000000000..a2333a23f9057e33b2e5cbba23602f9af745213c
 --- /dev/null
 +++ b/core/mymio_heart/extensions.py
-@@ -0,0 +1,342 @@
+@@ -0,0 +1,353 @@
 +"""Download and activate versioned Mymio extensions."""
 +
 +import asyncio
@@ -507,13 +507,24 @@ index 0000000000000000000000000000000000000000..b98a30b9da55e9a2df74d28c2961c0c9
 +    try:
 +        with build_opener(GitHubRedirects()).open(request, timeout=10) as response:
 +            raw = response.read(MAX_METADATA + 1)
-+        metadata = json.loads(raw) if len(raw) <= MAX_METADATA else None
 +    except HTTPError as error:
 +        if error.code == 404:
 +            raise ExtensionError('A public release for this extension is not available yet.') from None
 +        if error.code in (403, 429):
-+            raise ExtensionError('GitHub is temporarily limiting requests. Try again later.') from None
-+        raise
++            if extension.id != 'trivioza':
++                raise ExtensionError('GitHub is temporarily limiting requests. Try again later.') from None
++            alternate = Request(f'{extension.repository}/releases/latest/download/trivioza-release.json', headers={
++                'Accept': 'application/json', 'User-Agent': 'Mymio-Extensions',
++            })
++            try:
++                with build_opener(GitHubRedirects()).open(alternate, timeout=10) as response:
++                    raw = response.read(MAX_METADATA + 1)
++            except URLError:
++                raise ExtensionError('GitHub is temporarily limiting requests. Try again later.') from None
++        else:
++            raise
++    try:
++        metadata = json.loads(raw) if len(raw) <= MAX_METADATA else None
 +    except ValueError as error:
 +        raise ExtensionError('GitHub returned unreadable release information.') from error
 +    if not isinstance(metadata, dict) or metadata.get('draft') or metadata.get('prerelease'):
@@ -1108,18 +1119,21 @@ index 0000000000000000000000000000000000000000..f6f33f481ce77ee7da794fd039bc092b
 +    return _overlay_file(request, asset)
 diff --git a/core/tests/test_trivioza_extension.py b/core/tests/test_trivioza_extension.py
 new file mode 100644
-index 0000000000000000000000000000000000000000..9bd3c5a1b69349f4ff0eaeee85b3fc7faa655177
+index 0000000000000000000000000000000000000000..ae8791212bd17fe87999248fa5fb8dd0ed41d1b7
 --- /dev/null
 +++ b/core/tests/test_trivioza_extension.py
-@@ -0,0 +1,122 @@
+@@ -0,0 +1,145 @@
 +import json
++from io import BytesIO
 +import time
++from urllib.error import HTTPError
 +
 +from fastapi.testclient import TestClient
 +from starlette.websockets import WebSocketDisconnect
 +import pytest
 +
 +from mymio_heart.app import create_app
++from mymio_heart import extensions
 +
 +
 +ORIGIN = 'http://127.0.0.1:8765'
@@ -1234,3 +1248,23 @@ index 0000000000000000000000000000000000000000..9bd3c5a1b69349f4ff0eaeee85b3fc7f
 +        with pytest.raises(WebSocketDisconnect):
 +            with client.websocket_connect('/ws/trivioza', headers=public):
 +                pass
++
++
++def test_official_packaged_manifest_falls_back_when_github_api_is_limited(monkeypatch):
++    definition = extensions.CATALOG['trivioza']
++    url = definition.repository + '/releases/download/v0.1.3/trivioza.zip'
++    calls = []
++
++    class GitHub:
++        def open(self, request, timeout):
++            calls.append(request.full_url)
++            if request.full_url.startswith('https://api.github.com/'):
++                raise HTTPError(request.full_url, 403, 'rate limited', None, None)
++            return BytesIO(json.dumps({'tag_name': 'v0.1.3', 'assets': [{
++                'name': 'trivioza.zip', 'browser_download_url': url, 'size': 42, 'digest': 'sha256:' + '1' * 64,
++            }]}).encode())
++
++    monkeypatch.setattr(extensions, 'build_opener', lambda *_: GitHub())
++    release = extensions._release(definition)
++    assert release.asset_url == url and release.size == 42 and release.digest == '1' * 64
++    assert calls[-1] == definition.repository + '/releases/latest/download/trivioza-release.json'
