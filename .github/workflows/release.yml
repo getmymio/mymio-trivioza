@@ -1,0 +1,34 @@
+name: Publish Trivioza
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test the offline engine
+        run: python -m unittest discover -s backend
+      - name: Build release archive
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python -c 'import json,os; assert "v" + json.load(open("mymio-extension.json"))["version"] == os.environ["RELEASE_TAG"]'
+          python scripts/package.py
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name' | grep -Fxq "trivioza.zip"; then
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Trivioza $GITHUB_REF_NAME" --generate-notes dist/trivioza.zip

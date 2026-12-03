@@ -1,0 +1,46 @@
+{
+  "millionaire": {
+    "en": {"title": "Who Wants to Be a Millionaire?", "url": "https://formats.sonypictures.com/who-wants-be-millionaire"},
+    "pl": {"title": "Milionerzy", "url": "https://tvn.pl/programy/milionerzy/milionerzy-o-programie-st7148764"},
+    "de": {"title": "Wer wird Millionär?", "url": "https://www.rtl.de/sendungen/wer-wird-millionaer/ganze-folgen/"},
+    "fr": {"title": "Qui veut gagner des millions ?", "url": "https://photos.tf1.fr/0/0/reglement-general-annexe-des-jeux-qui-veut-gagner-des-millions-13-01-2026-003-505e17-39d12f-0%401x.pdf"},
+    "it": {"title": "Chi vuol essere milionario?", "url": "https://mediasetinfinity.mediaset.it/programmi-tv/chivuolesseremilionario_SE000000000622"},
+    "sv": {"title": "Postkodmiljonären", "url": "https://www.tv4.se/postkodmiljonaren"},
+    "es": {"title": "¿Quién quiere ser millonario?", "url": "https://www.antena3.com/programas/quien-quiere-ser-millonario/noticias/"}
+  },
+  "pointless": {
+    "en": {"title": "Pointless", "url": "https://banijayuk.com/new-line-up-of-celebrity-hosts-join-alexander-armstrong-on-bbc-ones-pointless/"},
+    "pl": {"title": "Tylko Ty!", "url": "https://www.youtube.com/watch?v=14nPzwXJEB0"},
+    "de": {"title": "Null gewinnt", "url": "https://endemolshine.de/produktionen/null-gewinnt/"},
+    "fr": {"title": "Personne n’y avait pensé !", "url": "https://www.francetvpro.fr/contenu-de-presse/30398"},
+    "it": {"title": "Zero e Lode", "url": "https://www.rai.it/dl/docs/1516207909436A_11779193_11779577_1_2__11779193_ZERO_E_LODE_REGOLAMENTO_DI_GIOCO.pdf"}
+  },
+  "price": {
+    "en": {"title": "The Price Is Right", "url": "https://www.cbs.com/shows/the_price_is_right/"},
+    "pl": {"title": "Cena jest właściwa", "url": "https://bibliotekacyfrowa.eu/Content/12678/5905-0001.pdf#page=5"},
+    "de": {"title": "Der Preis ist heiß", "url": "https://plus.rtl.de/der-preis-ist-heiss-primetime-p_10622"},
+    "fr": {"title": "Le Juste Prix", "url": "https://www.m6.fr/le-juste-prix-p_25524"},
+    "it": {"title": "OK, il prezzo è giusto!", "url": "https://mediasetinfinity.mediaset.it/news/mediasetinfinity/okilprezzoegiusto/ok-il-prezzo-e-giusto-ilary-blasi-7-dicembre-canale-5_SE000000002788_t4pFqa6NwaPx9k9PNQQtVKz"},
+    "es": {"title": "El precio justo", "url": "https://www.telecinco.es/el-precio-justo/"}
+  },
+  "jeopardy": {
+    "en": {"title": "Jeopardy!", "url": "https://www.jeopardy.com/"},
+    "pl": {"title": "Va Banque", "url": "https://vod.tvp.pl/programy%2C88/va-banque-odcinki%2C274168"},
+    "de": {"title": "Jeopardy!", "url": "https://www.rtl.de/cms/jeopardy-joachim-llambi-moderiert-die-neuauflage-3036635.html"},
+    "sv": {"title": "Jeopardy!", "url": "https://www.svt.se/nyheter/utrikes/snacka-om-stormastare"}
+  },
+  "america": {
+    "en": {"title": "America Says", "url": "https://www.gameshownetwork.com/about"}
+  },
+  "feud": {
+    "en": {"title": "Family Feud", "url": "https://www.familyfeud.com/"},
+    "pl": {"title": "Familiada", "url": "https://www.tvp.pl/program-tv/familiada-odc-specjalny-3154/6ae13b4cd0341044f3191c14"},
+    "de": {"title": "Familien-Duell", "url": "https://www.ufa.de/produktionen/1995"},
+    "fr": {"title": "Une famille en or", "url": "https://www.tf1.fr/tf1/une-famille-en-or"},
+    "sv": {"title": "Familjefejden", "url": "https://www.wikidata.org/wiki/Q20185096"},
+    "es": {"title": "Family Feud: La batalla de los famosos", "url": "https://www.antena3.com/programas/family-feud/noticias/antena-3-rueda-show-family-feud-batalla-famosos-presentado-nuria-roca_2021052060a64379361057000135f254.html"}
+  },
+  "emogenius": {
+    "en": {"title": "Emogenius", "url": "https://www.gameshownetwork.com/emogenius"}
+  }
+}

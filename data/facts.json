@@ -1,0 +1,7276 @@
+{
+  "countries": [
+    {
+      "code": "AD",
+      "qid": "Q228",
+      "capital_qid": "Q1863",
+      "region": "europe",
+      "names": {
+        "es": "Andorra",
+        "de": "Andorra",
+        "en": "Andorra",
+        "fr": "Andorre",
+        "sv": "Andorra",
+        "it": "Andorra",
+        "pl": "Andora"
+      },
+      "capitals": {
+        "de": "Andorra la Vella",
+        "en": "Andorra la Vella",
+        "fr": "Andorre-la-Vieille",
+        "es": "Andorra la Vieja",
+        "it": "Andorra la Vella",
+        "pl": "Andora",
+        "sv": "Andorra la Vella"
+      }
+    },
+    {
+      "code": "AE",
+      "qid": "Q878",
+      "capital_qid": "Q1519",
+      "region": "asia",
+      "names": {
+        "en": "United Arab Emirates",
+        "de": "Vereinigte Arabische Emirate",
+        "fr": "Émirats arabes unis",
+        "es": "Emiratos Árabes Unidos",
+        "it": "Emirati Arabi Uniti",
+        "pl": "Zjednoczone Emiraty Arabskie",
+        "sv": "Förenade arabemiraten"
+      },
+      "capitals": {
+        "fr": "Abou Dabi",
+        "en": "Abu Dhabi",
+        "de": "Abu Dhabi",
+        "es": "Abu Dhabi",
+        "it": "Abu Dhabi",
+        "pl": "Abu Zabi",
+        "sv": "Abu Dhabi"
+      }
+    },
+    {
+      "code": "AF",
+      "qid": "Q889",
+      "capital_qid": "Q5838",
+      "region": "asia",
+      "names": {
+        "es": "Afganistán",
+        "de": "Afghanistan",
+        "en": "Afghanistan",
+        "fr": "Afghanistan",
+        "sv": "Afghanistan",
+        "pl": "Afganistan",
+        "it": "Afghanistan"
+      },
+      "capitals": {
+        "fr": "Kaboul",
+        "en": "Kabul",
+        "de": "Kabul",
+        "es": "Kabul",
+        "it": "Kabul",
+        "pl": "Kabul",
+        "sv": "Kabul"
+      }
+    },
+    {
+      "code": "AG",
+      "qid": "Q781",
+      "capital_qid": "Q36262",
+      "region": "north-america",
+      "names": {
+        "en": "Antigua and Barbuda",
+        "fr": "Antigua-et-Barbuda",
+        "es": "Antigua y Barbuda",
+        "de": "Antigua und Barbuda",
+        "it": "Antigua e Barbuda",
+        "pl": "Antigua i Barbuda",
+        "sv": "Antigua och Barbuda"
+      },
+      "capitals": {
+        "es": "Saint John",
+        "it": "Saint John's",
+        "sv": "Saint John's, Antigua och Barbuda",
+        "pl": "Saint John’s",
+        "fr": "Saint John's",
+        "en": "St. John's"
+      }
+    },
+    {
+      "code": "AL",
+      "qid": "Q222",
+      "capital_qid": "Q19689",
+      "region": "europe",
+      "names": {
+        "es": "Albania",
+        "de": "Albanien",
+        "en": "Albania",
+        "fr": "Albanie",
+        "sv": "Albanien",
+        "it": "Albania",
+        "pl": "Albania"
+      },
+      "capitals": {
+        "pl": "Tirana",
+        "es": "Tirana",
+        "it": "Tirana",
+        "sv": "Tirana",
+        "fr": "Tirana",
+        "de": "Tirana",
+        "en": "Tirana"
+      }
+    },
+    {
+      "code": "AM",
+      "qid": "Q399",
+      "capital_qid": "Q1953",
+      "region": "asia",
+      "names": {
+        "es": "Armenia",
+        "de": "Armenien",
+        "en": "Armenia",
+        "fr": "Arménie",
+        "sv": "Armenien",
+        "it": "Armenia",
+        "pl": "Armenia"
+      },
+      "capitals": {
+        "fr": "Erevan",
+        "en": "Yerevan",
+        "de": "Jerewan",
+        "es": "Ereván",
+        "it": "Erevan",
+        "pl": "Erywań",
+        "sv": "Jerevan"
+      }
+    },
+    {
+      "code": "AO",
+      "qid": "Q916",
+      "capital_qid": "Q3897",
+      "region": "africa",
+      "names": {
+        "es": "Angola",
+        "de": "Angola",
+        "en": "Angola",
+        "fr": "Angola",
+        "sv": "Angola",
+        "it": "Angola",
+        "pl": "Angola"
+      },
+      "capitals": {
+        "de": "Luanda",
+        "fr": "Luanda",
+        "en": "Luanda",
+        "it": "Luanda",
+        "es": "Luanda",
+        "pl": "Luanda",
+        "sv": "Luanda"
+      }
+    },
+    {
+      "code": "AR",
+      "qid": "Q414",
+      "capital_qid": "Q1486",
+      "region": "south-america",
+      "names": {
+        "es": "Argentina",
+        "de": "Argentinien",
+        "en": "Argentina",
+        "fr": "Argentine",
+        "sv": "Argentina",
+        "it": "Argentina",
+        "pl": "Argentyna"
+      },
+      "capitals": {
+        "fr": "Buenos Aires",
+        "it": "Buenos Aires",
+        "es": "Buenos Aires",
+        "de": "Buenos Aires",
+        "pl": "Buenos Aires",
+        "sv": "Buenos Aires",
+        "en": "Buenos Aires"
+      }
+    },
+    {
+      "code": "AT",
+      "qid": "Q40",
+      "capital_qid": "Q1741",
+      "region": "europe",
+      "names": {
+        "es": "Austria",
+        "de": "Österreich",
+        "en": "Austria",
+        "fr": "Autriche",
+        "sv": "Österrike",
+        "pl": "Austria",
+        "it": "Austria"
+      },
+      "capitals": {
+        "de": "Wien",
+        "fr": "Vienne",
+        "it": "Vienna",
+        "en": "Vienna",
+        "es": "Viena",
+        "pl": "Wiedeń",
+        "sv": "Wien"
+      }
+    },
+    {
+      "code": "AU",
+      "qid": "Q408",
+      "capital_qid": "Q3114",
+      "region": "oceania",
+      "names": {
+        "es": "Australia",
+        "de": "Australien",
+        "en": "Australia",
+        "fr": "Australie",
+        "sv": "Australien",
+        "it": "Australia",
+        "pl": "Australia"
+      },
+      "capitals": {
+        "en": "Canberra",
+        "fr": "Canberra",
+        "de": "Canberra",
+        "es": "Canberra",
+        "it": "Canberra",
+        "pl": "Canberra",
+        "sv": "Canberra"
+      }
+    },
+    {
+      "code": "AZ",
+      "qid": "Q227",
+      "capital_qid": "Q9248",
+      "region": "asia",
+      "names": {
+        "en": "Azerbaijan",
+        "it": "Azerbaigian",
+        "de": "Aserbaidschan",
+        "fr": "Azerbaïdjan",
+        "es": "Azerbaiyán",
+        "pl": "Azerbejdżan",
+        "sv": "Azerbajdzjan"
+      },
+      "capitals": {
+        "en": "Baku",
+        "fr": "Bakou",
+        "de": "Baku",
+        "es": "Bakú",
+        "it": "Baku",
+        "sv": "Baku",
+        "pl": "Baku"
+      }
+    },
+    {
+      "code": "BA",
+      "qid": "Q225",
+      "capital_qid": "Q11194",
+      "region": "europe",
+      "names": {
+        "es": "Bosnia y Herzegovina",
+        "de": "Bosnien und Herzegowina",
+        "en": "Bosnia and Herzegovina",
+        "fr": "Bosnie-Herzégovine",
+        "sv": "Bosnien och Hercegovina",
+        "it": "Bosnia ed Erzegovina",
+        "pl": "Bośnia i Hercegowina"
+      },
+      "capitals": {
+        "fr": "Sarajevo",
+        "en": "Sarajevo",
+        "de": "Sarajevo",
+        "es": "Sarajevo",
+        "it": "Sarajevo",
+        "pl": "Sarajewo",
+        "sv": "Sarajevo"
+      }
+    },
+    {
+      "code": "BB",
+      "qid": "Q244",
+      "capital_qid": "Q36168",
+      "region": "north-america",
+      "names": {
+        "en": "Barbados",
+        "it": "Barbados",
+        "fr": "Barbade",
+        "de": "Barbados",
+        "es": "Barbados",
+        "pl": "Barbados",
+        "sv": "Barbados"
+      },
+      "capitals": {
+        "pl": "Bridgetown",
+        "es": "Bridgetown",
+        "sv": "Bridgetown",
+        "fr": "Bridgetown",
+        "it": "Bridgetown",
+        "de": "Bridgetown",
+        "en": "Bridgetown"
+      }
+    },
+    {
+      "code": "BD",
+      "qid": "Q902",
+      "capital_qid": "Q1354",
+      "region": "asia",
+      "names": {
+        "es": "Bangladés",
+        "de": "Bangladesch",
+        "en": "Bangladesh",
+        "fr": "Bangladesh",
+        "sv": "Bangladesh",
+        "pl": "Bangladesz",
+        "it": "Bangladesh"
+      },
+      "capitals": {
+        "en": "Dhaka",
+        "fr": "Dacca",
+        "it": "Dacca",
+        "de": "Dhaka",
+        "es": "Daca",
+        "pl": "Dhaka",
+        "sv": "Dhaka"
+      }
+    },
+    {
+      "code": "BE",
+      "qid": "Q31",
+      "capital_qid": "Q239",
+      "region": "europe",
+      "names": {
+        "es": "Bélgica",
+        "de": "Belgien",
+        "en": "Belgium",
+        "fr": "Belgique",
+        "sv": "Belgien",
+        "it": "Belgio",
+        "pl": "Belgia"
+      },
+      "capitals": {
+        "en": "Brussels",
+        "de": "Brüssel",
+        "fr": "Bruxelles",
+        "it": "Bruxelles",
+        "es": "Bruselas",
+        "pl": "Bruksela",
+        "sv": "Bryssel"
+      }
+    },
+    {
+      "code": "BF",
+      "qid": "Q965",
+      "capital_qid": "Q3777",
+      "region": "africa",
+      "names": {
+        "en": "Burkina Faso",
+        "pl": "Burkina Faso",
+        "fr": "Burkina Faso",
+        "it": "Burkina Faso",
+        "es": "Burkina Faso",
+        "de": "Burkina Faso",
+        "sv": "Burkina Faso"
+      },
+      "capitals": {
+        "de": "Ouagadougou",
+        "fr": "Ouagadougou",
+        "en": "Ouagadougou",
+        "it": "Ouagadougou",
+        "es": "Uagadugú",
+        "pl": "Wagadugu",
+        "sv": "Ouagadougou"
+      }
+    },
+    {
+      "code": "BG",
+      "qid": "Q219",
+      "capital_qid": "Q472",
+      "region": "europe",
+      "names": {
+        "es": "Bulgaria",
+        "it": "Bulgaria",
+        "de": "Bulgarien",
+        "en": "Bulgaria",
+        "fr": "Bulgarie",
+        "sv": "Bulgarien",
+        "pl": "Bułgaria"
+      },
+      "capitals": {
+        "en": "Sofia",
+        "it": "Sofia",
+        "fr": "Sofia",
+        "es": "Sofía",
+        "de": "Sofia",
+        "pl": "Sofia",
+        "sv": "Sofia"
+      }
+    },
+    {
+      "code": "BH",
+      "qid": "Q398",
+      "capital_qid": "Q3882",
+      "region": "asia",
+      "names": {
+        "en": "Bahrain",
+        "de": "Bahrain",
+        "es": "Baréin",
+        "fr": "Bahreïn",
+        "it": "Bahrein",
+        "pl": "Bahrajn",
+        "sv": "Bahrain"
+      },
+      "capitals": {
+        "en": "Manama",
+        "de": "Manama",
+        "es": "Manama",
+        "fr": "Manama",
+        "it": "Manama",
+        "pl": "Manama",
+        "sv": "Manama"
+      }
+    },
+    {
+      "code": "BI",
+      "qid": "Q967",
+      "capital_qid": "Q167551",
+      "region": "africa",
+      "names": {
+        "en": "Burundi",
+        "it": "Burundi",
+        "fr": "Burundi",
+        "de": "Burundi",
+        "pl": "Burundi",
+        "es": "Burundi",
+        "sv": "Burundi"
+      },
+      "capitals": {
+        "pl": "Gitega",
+        "fr": "Gitega",
+        "en": "Gitega",
+        "es": "Guitega",
+        "it": "Gitega",
+        "de": "Gitega",
+        "sv": "Gitega"
+      }
+    },
+    {
+      "code": "BJ",
+      "qid": "Q962",
+      "capital_qid": "Q3799",
+      "region": "africa",
+      "names": {
+        "en": "Benin",
+        "it": "Benin",
+        "fr": "Bénin",
+        "es": "Benín",
+        "de": "Benin",
+        "pl": "Benin",
+        "sv": "Benin"
+      },
+      "capitals": {
+        "de": "Porto-Novo",
+        "fr": "Porto-Novo",
+        "en": "Porto-Novo",
+        "it": "Porto-Novo",
+        "es": "Porto Novo",
+        "pl": "Porto-Novo",
+        "sv": "Porto-Novo"
+      }
+    },
+    {
+      "code": "BN",
+      "qid": "Q921",
+      "capital_qid": "Q9279",
+      "region": "asia",
+      "names": {
+        "en": "Brunei",
+        "it": "Brunei",
+        "fr": "Brunei",
+        "es": "Brunéi",
+        "de": "Brunei",
+        "pl": "Brunei",
+        "sv": "Brunei"
+      },
+      "capitals": {
+        "en": "Bandar Seri Begawan",
+        "fr": "Bandar Seri Begawan",
+        "de": "Bandar Seri Begawan",
+        "es": "Bandar Seri Begawan",
+        "it": "Bandar Seri Begawan",
+        "pl": "Bandar Seri Begawan",
+        "sv": "Bandar Seri Begawan"
+      }
+    },
+    {
+      "code": "BR",
+      "qid": "Q155",
+      "capital_qid": "Q2844",
+      "region": "south-america",
+      "names": {
+        "es": "Brasil",
+        "de": "Brasilien",
+        "en": "Brazil",
+        "fr": "Brésil",
+        "sv": "Brasilien",
+        "it": "Brasile",
+        "pl": "Brazylia"
+      },
+      "capitals": {
+        "en": "Brasília",
+        "fr": "Brasilia",
+        "de": "Brasília",
+        "es": "Brasilia",
+        "it": "Brasilia",
+        "pl": "Brasília",
+        "sv": "Brasília"
+      }
+    },
+    {
+      "code": "BS",
+      "qid": "Q778",
+      "capital_qid": "Q2467",
+      "region": "north-america",
+      "names": {
+        "en": "The Bahamas",
+        "de": "Bahamas",
+        "fr": "Bahamas",
+        "es": "Bahamas",
+        "it": "Bahamas",
+        "pl": "Bahamy",
+        "sv": "Bahamas"
+      },
+      "capitals": {
+        "fr": "Nassau",
+        "en": "Nassau",
+        "de": "Nassau",
+        "es": "Nasáu",
+        "it": "Nassau",
+        "pl": "Nassau",
+        "sv": "Nassau"
+      }
+    },
+    {
+      "code": "BT",
+      "qid": "Q917",
+      "capital_qid": "Q9270",
+      "region": "asia",
+      "names": {
+        "en": "Bhutan",
+        "de": "Bhutan",
+        "fr": "Bhoutan",
+        "es": "Bután",
+        "it": "Bhutan",
+        "pl": "Bhutan",
+        "sv": "Bhutan"
+      },
+      "capitals": {
+        "en": "Thimphu",
+        "de": "Thimphu",
+        "fr": "Thimphou",
+        "es": "Timbu",
+        "it": "Thimphu",
+        "pl": "Thimphu",
+        "sv": "Thimphu"
+      }
+    },
+    {
+      "code": "BW",
+      "qid": "Q963",
+      "capital_qid": "Q3919",
+      "region": "africa",
+      "names": {
+        "en": "Botswana",
+        "fr": "Botswana",
+        "de": "Botswana",
+        "es": "Botsuana",
+        "it": "Botswana",
+        "pl": "Botswana",
+        "sv": "Botswana"
+      },
+      "capitals": {
+        "de": "Gaborone",
+        "fr": "Gaborone",
+        "it": "Gaborone",
+        "en": "Gaborone",
+        "es": "Gaborone",
+        "pl": "Gaborone",
+        "sv": "Gaborone"
+      }
+    },
+    {
+      "code": "BY",
+      "qid": "Q184",
+      "capital_qid": "Q2280",
+      "region": "europe",
+      "names": {
+        "es": "Bielorrusia",
+        "it": "Bielorussia",
+        "de": "Belarus",
+        "en": "Belarus",
+        "fr": "Biélorussie",
+        "sv": "Belarus",
+        "pl": "Białoruś"
+      },
+      "capitals": {
+        "en": "Minsk",
+        "fr": "Minsk",
+        "de": "Minsk",
+        "es": "Minsk",
+        "it": "Minsk",
+        "pl": "Mińsk",
+        "sv": "Minsk"
+      }
+    },
+    {
+      "code": "BZ",
+      "qid": "Q242",
+      "capital_qid": "Q3043",
+      "region": "north-america",
+      "names": {
+        "en": "Belize",
+        "fr": "Belize",
+        "es": "Belice",
+        "de": "Belize",
+        "it": "Belize",
+        "pl": "Belize",
+        "sv": "Belize"
+      },
+      "capitals": {
+        "en": "Belmopan",
+        "fr": "Belmopan",
+        "de": "Belmopan",
+        "es": "Belmopán",
+        "it": "Belmopan",
+        "pl": "Belmopan",
+        "sv": "Belmopan"
+      }
+    },
+    {
+      "code": "CA",
+      "qid": "Q16",
+      "capital_qid": "Q1930",
+      "region": "north-america",
+      "names": {
+        "es": "Canadá",
+        "de": "Kanada",
+        "en": "Canada",
+        "fr": "Canada",
+        "sv": "Kanada",
+        "it": "Canada",
+        "pl": "Kanada"
+      },
+      "capitals": {
+        "en": "Ottawa",
+        "fr": "Ottawa",
+        "de": "Ottawa",
+        "es": "Ottawa",
+        "it": "Ottawa",
+        "pl": "Ottawa",
+        "sv": "Ottawa"
+      }
+    },
+    {
+      "code": "CD",
+      "qid": "Q974",
+      "capital_qid": "Q3838",
+      "region": "africa",
+      "names": {
+        "en": "Democratic Republic of the Congo",
+        "es": "República Democrática del Congo",
+        "fr": "République démocratique du Congo",
+        "it": "Repubblica Democratica del Congo",
+        "de": "Demokratische Republik Kongo",
+        "pl": "Demokratyczna Republika Konga",
+        "sv": "Kongo-Kinshasa"
+      },
+      "capitals": {
+        "de": "Kinshasa",
+        "fr": "Kinshasa",
+        "en": "Kinshasa",
+        "it": "Kinshasa",
+        "es": "Kinsasa",
+        "pl": "Kinszasa",
+        "sv": "Kinshasa"
+      }
+    },
+    {
+      "code": "CF",
+      "qid": "Q929",
+      "capital_qid": "Q3832",
+      "region": "africa",
+      "names": {
+        "en": "Central African Republic",
+        "de": "Zentralafrikanische Republik",
+        "it": "Repubblica Centrafricana",
+        "fr": "République centrafricaine",
+        "es": "República Centroafricana",
+        "pl": "Republika Środkowoafrykańska",
+        "sv": "Centralafrikanska republiken"
+      },
+      "capitals": {
+        "de": "Bangui",
+        "en": "Bangui",
+        "fr": "Bangui",
+        "it": "Bangui",
+        "es": "Bangui",
+        "pl": "Bangi",
+        "sv": "Bangui"
+      }
+    },
+    {
+      "code": "CG",
+      "qid": "Q971",
+      "capital_qid": "Q3844",
+      "region": "africa",
+      "names": {
+        "en": "Republic of the Congo",
+        "fr": "République du Congo",
+        "es": "Congo",
+        "de": "Republik Kongo",
+        "it": "Repubblica del Congo",
+        "pl": "Kongo",
+        "sv": "Kongo-Brazzaville"
+      },
+      "capitals": {
+        "de": "Brazzaville",
+        "fr": "Brazzaville",
+        "en": "Brazzaville",
+        "it": "Brazzaville",
+        "es": "Brazzaville",
+        "pl": "Brazzaville",
+        "sv": "Brazzaville"
+      }
+    },
+    {
+      "code": "CH",
+      "qid": "Q39",
+      "capital_qid": "Q70",
+      "region": "europe",
+      "names": {
+        "es": "Suiza",
+        "de": "Schweiz",
+        "en": "Switzerland",
+        "fr": "Suisse",
+        "sv": "Schweiz",
+        "it": "Svizzera",
+        "pl": "Szwajcaria"
+      },
+      "capitals": {
+        "es": "Berna",
+        "de": "Bern",
+        "en": "Bern",
+        "fr": "Berne",
+        "it": "Berna",
+        "pl": "Berno",
+        "sv": "Bern"
+      }
+    },
+    {
+      "code": "CI",
+      "qid": "Q1008",
+      "capital_qid": "Q3768",
+      "region": "africa",
+      "names": {
+        "de": "Elfenbeinküste",
+        "es": "Costa de Marfil",
+        "en": "Ivory Coast",
+        "sv": "Elfenbenskusten",
+        "it": "Costa d'Avorio",
+        "fr": "Côte d'Ivoire",
+        "pl": "Wybrzeże Kości Słoniowej"
+      },
+      "capitals": {
+        "de": "Yamoussoukro",
+        "fr": "Yamoussoukro",
+        "en": "Yamoussoukro",
+        "it": "Yamoussoukro",
+        "es": "Yamusukro",
+        "pl": "Jamusukro",
+        "sv": "Yamoussoukro"
+      }
+    },
+    {
+      "code": "CL",
+      "qid": "Q298",
+      "capital_qid": "Q2887",
+      "region": "south-america",
+      "names": {
+        "es": "Chile",
+        "de": "Chile",
+        "en": "Chile",
+        "fr": "Chili",
+        "sv": "Chile",
+        "it": "Cile",
+        "pl": "Chile"
+      },
+      "capitals": {
+        "fr": "Santiago",
+        "it": "Santiago del Cile",
+        "de": "Santiago de Chile",
+        "es": "Santiago de Chile",
+        "pl": "Santiago",
+        "sv": "Santiago de Chile",
+        "en": "Santiago"
+      }
+    },
+    {
+      "code": "CM",
+      "qid": "Q1009",
+      "capital_qid": "Q3808",
+      "region": "africa",
+      "names": {
+        "en": "Cameroon",
+        "fr": "Cameroun",
+        "de": "Kamerun",
+        "es": "Camerún",
+        "it": "Camerun",
+        "pl": "Kamerun",
+        "sv": "Kamerun"
+      },
+      "capitals": {
+        "de": "Yaoundé",
+        "fr": "Yaoundé",
+        "en": "Yaoundé",
+        "it": "Yaoundé",
+        "es": "Yaundé",
+        "pl": "Jaunde",
+        "sv": "Yaoundé"
+      }
+    },
+    {
+      "code": "CN",
+      "qid": "Q148",
+      "capital_qid": "Q956",
+      "region": "asia",
+      "names": {
+        "en": "People's Republic of China",
+        "fr": "République populaire de Chine",
+        "it": "Cina",
+        "de": "Volksrepublik China",
+        "es": "República Popular China",
+        "pl": "Chińska Republika Ludowa",
+        "sv": "Kina"
+      },
+      "capitals": {
+        "en": "Beijing",
+        "it": "Pechino",
+        "de": "Peking",
+        "fr": "Pékin",
+        "es": "Pekín",
+        "pl": "Pekin",
+        "sv": "Peking"
+      }
+    },
+    {
+      "code": "CO",
+      "qid": "Q739",
+      "capital_qid": "Q2841",
+      "region": "south-america",
+      "names": {
+        "en": "Colombia",
+        "es": "Colombia",
+        "fr": "Colombie",
+        "de": "Kolumbien",
+        "it": "Colombia",
+        "pl": "Kolumbia",
+        "sv": "Colombia"
+      },
+      "capitals": {
+        "en": "Bogotá",
+        "fr": "Bogota",
+        "de": "Bogotá",
+        "it": "Bogotà",
+        "es": "Bogotá",
+        "pl": "Bogota",
+        "sv": "Bogotá"
+      }
+    },
+    {
+      "code": "CR",
+      "qid": "Q800",
+      "capital_qid": "Q3070",
+      "region": "north-america",
+      "names": {
+        "es": "Costa Rica",
+        "de": "Costa Rica",
+        "en": "Costa Rica",
+        "fr": "Costa Rica",
+        "sv": "Costa Rica",
+        "it": "Costa Rica",
+        "pl": "Kostaryka"
+      },
+      "capitals": {
+        "en": "San José",
+        "de": "San José",
+        "es": "San José",
+        "fr": "San José",
+        "it": "San José",
+        "pl": "San José",
+        "sv": "San José"
+      }
+    },
+    {
+      "code": "CU",
+      "qid": "Q241",
+      "capital_qid": "Q1563",
+      "region": "north-america",
+      "names": {
+        "es": "Cuba",
+        "sv": "Kuba",
+        "de": "Kuba",
+        "en": "Cuba",
+        "fr": "Cuba",
+        "it": "Cuba",
+        "pl": "Kuba"
+      },
+      "capitals": {
+        "fr": "La Havane",
+        "en": "Havana",
+        "pl": "Hawana",
+        "sv": "Havanna",
+        "de": "Havanna",
+        "es": "La Habana",
+        "it": "L'Avana"
+      }
+    },
+    {
+      "code": "CV",
+      "qid": "Q1011",
+      "capital_qid": "Q3751",
+      "region": "africa",
+      "names": {
+        "en": "Cape Verde",
+        "fr": "Cap-Vert",
+        "es": "Cabo Verde",
+        "it": "Capo Verde",
+        "de": "Kap Verde",
+        "pl": "Republika Zielonego Przylądka",
+        "sv": "Kap Verde"
+      },
+      "capitals": {
+        "de": "Praia",
+        "fr": "Praia",
+        "en": "Praia",
+        "it": "Praia",
+        "es": "Praia",
+        "pl": "Praia",
+        "sv": "Praia"
+      }
+    },
+    {
+      "code": "CY",
+      "qid": "Q229",
+      "capital_qid": "Q3856",
+      "region": "europe",
+      "names": {
+        "es": "Chipre",
+        "it": "Cipro",
+        "de": "Zypern",
+        "en": "Cyprus",
+        "fr": "Chypre",
+        "sv": "Cypern",
+        "pl": "Cypr"
+      },
+      "capitals": {
+        "en": "Nicosia",
+        "de": "Nikosia",
+        "es": "Nicosia",
+        "fr": "Nicosie",
+        "it": "Nicosia",
+        "pl": "Nikozja",
+        "sv": "Nicosia"
+      }
+    },
+    {
+      "code": "CZ",
+      "qid": "Q213",
+      "capital_qid": "Q1085",
+      "region": "europe",
+      "names": {
+        "es": "República Checa",
+        "de": "Tschechien",
+        "en": "Czech Republic",
+        "fr": "Tchéquie",
+        "sv": "Tjeckien",
+        "it": "Repubblica Ceca",
+        "pl": "Czechy"
+      },
+      "capitals": {
+        "fr": "Prague",
+        "de": "Prag",
+        "es": "Praga",
+        "it": "Praga",
+        "sv": "Prag",
+        "pl": "Praga",
+        "en": "Prague"
+      }
+    },
+    {
+      "code": "DD",
+      "qid": "Q16957",
+      "capital_qid": "Q56037",
+      "region": "europe",
+      "names": {
+        "de": "Deutsche Demokratische Republik",
+        "fr": "République démocratique allemande",
+        "en": "East Germany",
+        "es": "Alemania Oriental",
+        "it": "Repubblica Democratica Tedesca",
+        "pl": "Niemiecka Republika Demokratyczna",
+        "sv": "Östtyskland"
+      },
+      "capitals": {
+        "de": "Ost-Berlin",
+        "en": "East Berlin",
+        "es": "Berlín Este",
+        "fr": "Berlin-Est",
+        "it": "Berlino Est",
+        "pl": "Berlin Wschodni",
+        "sv": "Östberlin"
+      }
+    },
+    {
+      "code": "DE",
+      "qid": "Q183",
+      "capital_qid": "Q64",
+      "region": "europe",
+      "names": {
+        "es": "Alemania",
+        "de": "Deutschland",
+        "en": "Germany",
+        "fr": "Allemagne",
+        "sv": "Tyskland",
+        "pl": "Niemcy",
+        "it": "Germania"
+      },
+      "capitals": {
+        "it": "Berlino",
+        "es": "Berlín",
+        "en": "Berlin",
+        "fr": "Berlin",
+        "de": "Berlin",
+        "pl": "Berlin",
+        "sv": "Berlin"
+      }
+    },
+    {
+      "code": "DJ",
+      "qid": "Q977",
+      "capital_qid": "Q3604",
+      "region": "africa",
+      "names": {
+        "en": "Djibouti",
+        "fr": "Djibouti",
+        "de": "Dschibuti",
+        "es": "Yibuti",
+        "it": "Gibuti",
+        "pl": "Dżibuti",
+        "sv": "Djibouti"
+      },
+      "capitals": {
+        "de": "Dschibuti",
+        "en": "Djibouti",
+        "fr": "Djibouti",
+        "it": "Gibuti",
+        "es": "Ciudad de Yibuti",
+        "pl": "Dżibuti",
+        "sv": "Djibouti"
+      }
+    },
+    {
+      "code": "DM",
+      "qid": "Q784",
+      "capital_qid": "Q36281",
+      "region": "north-america",
+      "names": {
+        "en": "Dominica",
+        "fr": "Dominique",
+        "de": "Dominica",
+        "es": "Dominica",
+        "it": "Dominica",
+        "pl": "Dominika",
+        "sv": "Dominica"
+      },
+      "capitals": {
+        "pl": "Roseau",
+        "es": "Roseau",
+        "sv": "Roseau",
+        "fr": "Roseau",
+        "it": "Roseau",
+        "de": "Roseau",
+        "en": "Roseau"
+      }
+    },
+    {
+      "code": "DO",
+      "qid": "Q786",
+      "capital_qid": "Q34820",
+      "region": "north-america",
+      "names": {
+        "es": "República Dominicana",
+        "de": "Dominikanische Republik",
+        "en": "Dominican Republic",
+        "fr": "République dominicaine",
+        "sv": "Dominikanska republiken",
+        "it": "Repubblica Dominicana",
+        "pl": "Dominikana"
+      },
+      "capitals": {
+        "pl": "Santo Domingo",
+        "es": "Santo Domingo",
+        "sv": "Santo Domingo",
+        "fr": "Saint-Domingue",
+        "it": "Santo Domingo",
+        "de": "Santo Domingo",
+        "en": "Santo Domingo"
+      }
+    },
+    {
+      "code": "DZ",
+      "qid": "Q262",
+      "capital_qid": "Q3561",
+      "region": "africa",
+      "names": {
+        "es": "Argelia",
+        "de": "Algerien",
+        "en": "Algeria",
+        "fr": "Algérie",
+        "sv": "Algeriet",
+        "it": "Algeria",
+        "pl": "Algieria"
+      },
+      "capitals": {
+        "de": "Algier",
+        "fr": "Alger",
+        "en": "Algiers",
+        "it": "Algeri",
+        "es": "Argel",
+        "pl": "Algier",
+        "sv": "Alger"
+      }
+    },
+    {
+      "code": "EC",
+      "qid": "Q736",
+      "capital_qid": "Q2900",
+      "region": "south-america",
+      "names": {
+        "en": "Ecuador",
+        "es": "Ecuador",
+        "de": "Ecuador",
+        "fr": "Équateur",
+        "it": "Ecuador",
+        "pl": "Ekwador",
+        "sv": "Ecuador"
+      },
+      "capitals": {
+        "it": "Quito",
+        "es": "Quito",
+        "de": "Quito",
+        "fr": "Quito",
+        "pl": "Quito",
+        "sv": "Quito",
+        "en": "Quito"
+      }
+    },
+    {
+      "code": "EE",
+      "qid": "Q191",
+      "capital_qid": "Q1770",
+      "region": "europe",
+      "names": {
+        "es": "Estonia",
+        "de": "Estland",
+        "en": "Estonia",
+        "fr": "Estonie",
+        "sv": "Estland",
+        "it": "Estonia",
+        "pl": "Estonia"
+      },
+      "capitals": {
+        "de": "Tallinn",
+        "fr": "Tallinn",
+        "it": "Tallinn",
+        "en": "Tallinn",
+        "es": "Tallin",
+        "pl": "Tallinn",
+        "sv": "Tallinn"
+      }
+    },
+    {
+      "code": "EG",
+      "qid": "Q79",
+      "capital_qid": "Q85",
+      "region": "africa",
+      "names": {
+        "es": "Egipto",
+        "de": "Ägypten",
+        "en": "Egypt",
+        "fr": "Égypte",
+        "sv": "Egypten",
+        "it": "Egitto",
+        "pl": "Egipt"
+      },
+      "capitals": {
+        "en": "Cairo",
+        "fr": "Le Caire",
+        "it": "Il Cairo",
+        "de": "Kairo",
+        "es": "El Cairo",
+        "pl": "Kair",
+        "sv": "Kairo"
+      }
+    },
+    {
+      "code": "ER",
+      "qid": "Q986",
+      "capital_qid": "Q3642",
+      "region": "africa",
+      "names": {
+        "en": "Eritrea",
+        "de": "Eritrea",
+        "fr": "Érythrée",
+        "es": "Eritrea",
+        "it": "Eritrea",
+        "pl": "Erytrea",
+        "sv": "Eritrea"
+      },
+      "capitals": {
+        "de": "Asmara",
+        "en": "Asmara",
+        "fr": "Asmara",
+        "it": "Asmara",
+        "es": "Asmara",
+        "pl": "Asmara",
+        "sv": "Asmara"
+      }
+    },
+    {
+      "code": "ES",
+      "qid": "Q29",
+      "capital_qid": "Q2807",
+      "region": "europe",
+      "names": {
+        "es": "España",
+        "it": "Spagna",
+        "de": "Spanien",
+        "en": "Spain",
+        "fr": "Espagne",
+        "sv": "Spanien",
+        "pl": "Hiszpania"
+      },
+      "capitals": {
+        "pl": "Madryt",
+        "de": "Madrid",
+        "es": "Madrid",
+        "en": "Madrid",
+        "it": "Madrid",
+        "fr": "Madrid",
+        "sv": "Madrid"
+      }
+    },
+    {
+      "code": "ET",
+      "qid": "Q115",
+      "capital_qid": "Q3624",
+      "region": "africa",
+      "names": {
+        "de": "Äthiopien",
+        "es": "Etiopía",
+        "en": "Ethiopia",
+        "sv": "Etiopien",
+        "it": "Etiopia",
+        "fr": "Éthiopie",
+        "pl": "Etiopia"
+      },
+      "capitals": {
+        "de": "Addis Abeba",
+        "fr": "Addis-Abeba",
+        "en": "Addis Ababa",
+        "it": "Addis Abeba",
+        "es": "Adís Abeba",
+        "pl": "Addis Abeba",
+        "sv": "Addis Abeba"
+      }
+    },
+    {
+      "code": "FI",
+      "qid": "Q33",
+      "capital_qid": "Q1757",
+      "region": "europe",
+      "names": {
+        "es": "Finlandia",
+        "de": "Finnland",
+        "en": "Finland",
+        "fr": "Finlande",
+        "sv": "Finland",
+        "pl": "Finlandia",
+        "it": "Finlandia"
+      },
+      "capitals": {
+        "de": "Helsinki",
+        "fr": "Helsinki",
+        "en": "Helsinki",
+        "es": "Helsinki",
+        "it": "Helsinki",
+        "pl": "Helsinki",
+        "sv": "Helsingfors"
+      }
+    },
+    {
+      "code": "FJ",
+      "qid": "Q712",
+      "capital_qid": "Q38807",
+      "region": "oceania",
+      "names": {
+        "pl": "Fidżi",
+        "es": "Fiyi",
+        "de": "Fidschi",
+        "en": "Fiji",
+        "fr": "Fidji",
+        "sv": "Fiji",
+        "it": "Figi"
+      },
+      "capitals": {
+        "pl": "Suva",
+        "es": "Suva",
+        "sv": "Suva",
+        "fr": "Suva",
+        "it": "Suva",
+        "de": "Suva",
+        "en": "Suva"
+      }
+    },
+    {
+      "code": "FM",
+      "qid": "Q702",
+      "capital_qid": "Q42751",
+      "region": "oceania",
+      "names": {
+        "en": "Federated States of Micronesia",
+        "es": "Estados Federados de Micronesia",
+        "fr": "États fédérés de Micronésie",
+        "de": "Föderierte Staaten von Mikronesien",
+        "it": "Stati Federati di Micronesia",
+        "pl": "Mikronezja",
+        "sv": "Mikronesiska federationen"
+      },
+      "capitals": {
+        "pl": "Palikir",
+        "es": "Palikir",
+        "sv": "Palikir",
+        "fr": "Palikir",
+        "it": "Palikir",
+        "de": "Palikir",
+        "en": "Palikir"
+      }
+    },
+    {
+      "code": "FR",
+      "qid": "Q142",
+      "capital_qid": "Q90",
+      "region": "europe",
+      "names": {
+        "es": "Francia",
+        "de": "Frankreich",
+        "en": "France",
+        "fr": "France",
+        "it": "Francia",
+        "pl": "Francja",
+        "sv": "Frankrike"
+      },
+      "capitals": {
+        "es": "París",
+        "de": "Paris",
+        "en": "Paris",
+        "fr": "Paris",
+        "sv": "Paris",
+        "it": "Parigi",
+        "pl": "Paryż"
+      }
+    },
+    {
+      "code": "GA",
+      "qid": "Q1000",
+      "capital_qid": "Q3825",
+      "region": "africa",
+      "names": {
+        "en": "Gabon",
+        "it": "Gabon",
+        "pl": "Gabon",
+        "de": "Gabun",
+        "es": "Gabón",
+        "fr": "Gabon",
+        "sv": "Gabon"
+      },
+      "capitals": {
+        "de": "Libreville",
+        "fr": "Libreville",
+        "en": "Libreville",
+        "it": "Libreville",
+        "es": "Libreville",
+        "pl": "Libreville",
+        "sv": "Libreville"
+      }
+    },
+    {
+      "code": "GB",
+      "qid": "Q145",
+      "capital_qid": "Q84",
+      "region": "europe",
+      "names": {
+        "es": "Reino Unido",
+        "de": "Vereinigtes Königreich",
+        "en": "United Kingdom",
+        "fr": "Royaume-Uni",
+        "sv": "Storbritannien",
+        "it": "Regno Unito",
+        "pl": "Wielka Brytania"
+      },
+      "capitals": {
+        "en": "London",
+        "it": "Londra",
+        "fr": "Londres",
+        "pl": "Londyn",
+        "es": "Londres",
+        "de": "London",
+        "sv": "London"
+      }
+    },
+    {
+      "code": "GD",
+      "qid": "Q769",
+      "capital_qid": "Q41547",
+      "region": "north-america",
+      "names": {
+        "en": "Grenada",
+        "it": "Grenada",
+        "fr": "Grenade",
+        "es": "Granada",
+        "de": "Grenada",
+        "pl": "Grenada",
+        "sv": "Grenada"
+      },
+      "capitals": {
+        "pl": "Saint George's",
+        "es": "Saint George",
+        "sv": "Saint George's",
+        "fr": "Saint-Georges",
+        "it": "Saint George's",
+        "de": "St. George’s",
+        "en": "St. George's"
+      }
+    },
+    {
+      "code": "GE",
+      "qid": "Q230",
+      "capital_qid": "Q994",
+      "region": "europe",
+      "names": {
+        "es": "Georgia",
+        "de": "Georgien",
+        "en": "Georgia",
+        "fr": "Géorgie",
+        "sv": "Georgien",
+        "pl": "Gruzja",
+        "it": "Georgia"
+      },
+      "capitals": {
+        "en": "Tbilisi",
+        "fr": "Tbilissi",
+        "es": "Tiflis",
+        "de": "Tiflis",
+        "it": "Tbilisi",
+        "pl": "Tbilisi",
+        "sv": "Tbilisi"
+      }
+    },
+    {
+      "code": "GH",
+      "qid": "Q117",
+      "capital_qid": "Q3761",
+      "region": "africa",
+      "names": {
+        "de": "Ghana",
+        "es": "Ghana",
+        "en": "Ghana",
+        "sv": "Ghana",
+        "it": "Ghana",
+        "fr": "Ghana",
+        "pl": "Ghana"
+      },
+      "capitals": {
+        "de": "Accra",
+        "fr": "Accra",
+        "en": "Accra",
+        "it": "Accra",
+        "es": "Acra",
+        "pl": "Akra",
+        "sv": "Accra"
+      }
+    },
+    {
+      "code": "GM",
+      "qid": "Q1005",
+      "capital_qid": "Q3726",
+      "region": "africa",
+      "names": {
+        "en": "The Gambia",
+        "it": "Gambia",
+        "fr": "Gambie",
+        "de": "Gambia",
+        "sv": "Gambia",
+        "es": "Gambia",
+        "pl": "Gambia"
+      },
+      "capitals": {
+        "de": "Banjul",
+        "en": "Banjul",
+        "fr": "Banjul",
+        "it": "Banjul",
+        "es": "Banjul",
+        "pl": "Bandżul",
+        "sv": "Banjul"
+      }
+    },
+    {
+      "code": "GN",
+      "qid": "Q1006",
+      "capital_qid": "Q3733",
+      "region": "africa",
+      "names": {
+        "en": "Guinea",
+        "de": "Guinea",
+        "fr": "Guinée",
+        "es": "Guinea",
+        "it": "Guinea",
+        "pl": "Gwinea",
+        "sv": "Guinea"
+      },
+      "capitals": {
+        "de": "Conakry",
+        "fr": "Conakry",
+        "en": "Conakry",
+        "it": "Conakry",
+        "es": "Conakri",
+        "pl": "Konakry",
+        "sv": "Conakry"
+      }
+    },
+    {
+      "code": "GQ",
+      "qid": "Q983",
+      "capital_qid": "Q1140136",
+      "region": "africa",
+      "names": {
+        "en": "Equatorial Guinea",
+        "it": "Guinea Equatoriale",
+        "fr": "Guinée équatoriale",
+        "es": "Guinea Ecuatorial",
+        "de": "Äquatorialguinea",
+        "pl": "Gwinea Równikowa",
+        "sv": "Ekvatorialguinea"
+      },
+      "capitals": {
+        "de": "Ciudad de la Paz",
+        "fr": "Ciudad de la Paz",
+        "en": "Ciudad de la Paz",
+        "es": "Ciudad de la Paz",
+        "pl": "Ciudad de la Paz",
+        "sv": "Ciudad de la Paz",
+        "it": "Ciudad de la Paz"
+      }
+    },
+    {
+      "code": "GR",
+      "qid": "Q41",
+      "capital_qid": "Q1524",
+      "region": "europe",
+      "names": {
+        "es": "Grecia",
+        "de": "Griechenland",
+        "en": "Greece",
+        "fr": "Grèce",
+        "sv": "Grekland",
+        "it": "Grecia",
+        "pl": "Grecja"
+      },
+      "capitals": {
+        "es": "Atenas",
+        "de": "Athen",
+        "en": "Athens",
+        "fr": "Athènes",
+        "sv": "Aten",
+        "it": "Atene",
+        "pl": "Ateny"
+      }
+    },
+    {
+      "code": "GT",
+      "qid": "Q774",
+      "capital_qid": "Q1555",
+      "region": "north-america",
+      "names": {
+        "es": "Guatemala",
+        "de": "Guatemala",
+        "en": "Guatemala",
+        "fr": "Guatemala",
+        "sv": "Guatemala",
+        "it": "Guatemala",
+        "pl": "Gwatemala"
+      },
+      "capitals": {
+        "fr": "Guatemala",
+        "it": "Città del Guatemala",
+        "en": "Guatemala City",
+        "de": "Guatemala-Stadt",
+        "es": "Ciudad de Guatemala",
+        "pl": "Gwatemala",
+        "sv": "Guatemala City"
+      }
+    },
+    {
+      "code": "GW",
+      "qid": "Q1007",
+      "capital_qid": "Q3739",
+      "region": "africa",
+      "names": {
+        "en": "Guinea-Bissau",
+        "it": "Guinea-Bissau",
+        "fr": "Guinée-Bissau",
+        "de": "Guinea-Bissau",
+        "es": "Guinea-Bisáu",
+        "pl": "Gwinea Bissau",
+        "sv": "Guinea-Bissau"
+      },
+      "capitals": {
+        "de": "Bissau",
+        "en": "Bissau",
+        "fr": "Bissau",
+        "it": "Bissau",
+        "es": "Bisáu",
+        "pl": "Bissau",
+        "sv": "Bissau"
+      }
+    },
+    {
+      "code": "GY",
+      "qid": "Q734",
+      "capital_qid": "Q10717",
+      "region": "south-america",
+      "names": {
+        "en": "Guyana",
+        "es": "Guyana",
+        "fr": "Guyana",
+        "it": "Guyana",
+        "de": "Guyana",
+        "pl": "Gujana",
+        "sv": "Guyana"
+      },
+      "capitals": {
+        "es": "Georgetown",
+        "de": "Georgetown",
+        "fr": "Georgetown",
+        "en": "Georgetown",
+        "it": "Georgetown",
+        "pl": "Georgetown",
+        "sv": "Georgetown"
+      }
+    },
+    {
+      "code": "HN",
+      "qid": "Q783",
+      "capital_qid": "Q3238",
+      "region": "north-america",
+      "names": {
+        "es": "Honduras",
+        "de": "Honduras",
+        "en": "Honduras",
+        "fr": "Honduras",
+        "sv": "Honduras",
+        "it": "Honduras",
+        "pl": "Honduras"
+      },
+      "capitals": {
+        "en": "Tegucigalpa",
+        "fr": "Tegucigalpa",
+        "de": "Tegucigalpa",
+        "es": "Tegucigalpa",
+        "it": "Tegucigalpa",
+        "pl": "Tegucigalpa",
+        "sv": "Tegucigalpa"
+      }
+    },
+    {
+      "code": "HR",
+      "qid": "Q224",
+      "capital_qid": "Q1435",
+      "region": "europe",
+      "names": {
+        "es": "Croacia",
+        "de": "Kroatien",
+        "en": "Croatia",
+        "fr": "Croatie",
+        "sv": "Kroatien",
+        "it": "Croazia",
+        "pl": "Chorwacja"
+      },
+      "capitals": {
+        "en": "Zagreb",
+        "de": "Zagreb",
+        "it": "Zagabria",
+        "es": "Zagreb",
+        "fr": "Zagreb",
+        "pl": "Zagrzeb",
+        "sv": "Zagreb"
+      }
+    },
+    {
+      "code": "HT",
+      "qid": "Q790",
+      "capital_qid": "Q34261",
+      "region": "north-america",
+      "names": {
+        "en": "Haiti",
+        "fr": "Haïti",
+        "es": "Haití",
+        "de": "Haiti",
+        "it": "Haiti",
+        "pl": "Haiti",
+        "sv": "Haiti"
+      },
+      "capitals": {
+        "pl": "Port-au-Prince",
+        "es": "Puerto Príncipe",
+        "sv": "Port-au-Prince",
+        "fr": "Port-au-Prince",
+        "it": "Port-au-Prince",
+        "de": "Port-au-Prince",
+        "en": "Port-au-Prince"
+      }
+    },
+    {
+      "code": "HU",
+      "qid": "Q28",
+      "capital_qid": "Q1781",
+      "region": "europe",
+      "names": {
+        "es": "Hungría",
+        "de": "Ungarn",
+        "en": "Hungary",
+        "fr": "Hongrie",
+        "sv": "Ungern",
+        "it": "Ungheria",
+        "pl": "Węgry"
+      },
+      "capitals": {
+        "pl": "Budapeszt",
+        "de": "Budapest",
+        "fr": "Budapest",
+        "it": "Budapest",
+        "en": "Budapest",
+        "es": "Budapest",
+        "sv": "Budapest"
+      }
+    },
+    {
+      "code": "IE",
+      "qid": "Q27",
+      "capital_qid": "Q1761",
+      "region": "europe",
+      "names": {
+        "en": "Ireland",
+        "fr": "Irlande",
+        "pl": "Irlandia",
+        "de": "Irland",
+        "es": "Irlanda",
+        "it": "Irlanda",
+        "sv": "Irland"
+      },
+      "capitals": {
+        "de": "Dublin",
+        "fr": "Dublin",
+        "it": "Dublino",
+        "en": "Dublin",
+        "es": "Dublín",
+        "pl": "Dublin",
+        "sv": "Dublin"
+      }
+    },
+    {
+      "code": "IN",
+      "qid": "Q668",
+      "capital_qid": "Q987",
+      "region": "asia",
+      "names": {
+        "es": "India",
+        "sv": "Indien",
+        "de": "Indien",
+        "en": "India",
+        "fr": "Inde",
+        "it": "India",
+        "pl": "Indie"
+      },
+      "capitals": {
+        "en": "New Delhi",
+        "fr": "New Delhi",
+        "es": "Nueva Delhi",
+        "it": "Nuova Delhi",
+        "de": "Neu-Delhi",
+        "pl": "Nowe Delhi",
+        "sv": "New Delhi"
+      }
+    },
+    {
+      "code": "IQ",
+      "qid": "Q796",
+      "capital_qid": "Q1530",
+      "region": "asia",
+      "names": {
+        "es": "Irak",
+        "de": "Irak",
+        "en": "Iraq",
+        "fr": "Irak",
+        "sv": "Irak",
+        "pl": "Irak",
+        "it": "Iraq"
+      },
+      "capitals": {
+        "fr": "Bagdad",
+        "en": "Baghdad",
+        "it": "Baghdad",
+        "de": "Bagdad",
+        "es": "Bagdad",
+        "pl": "Bagdad",
+        "sv": "Bagdad"
+      }
+    },
+    {
+      "code": "IR",
+      "qid": "Q794",
+      "capital_qid": "Q3616",
+      "region": "asia",
+      "names": {
+        "es": "Irán",
+        "de": "Iran",
+        "en": "Iran",
+        "fr": "Iran",
+        "sv": "Iran",
+        "it": "Iran",
+        "pl": "Iran"
+      },
+      "capitals": {
+        "en": "Tehran",
+        "fr": "Téhéran",
+        "it": "Teheran",
+        "de": "Teheran",
+        "es": "Teherán",
+        "pl": "Teheran",
+        "sv": "Teheran"
+      }
+    },
+    {
+      "code": "IS",
+      "qid": "Q189",
+      "capital_qid": "Q1764",
+      "region": "europe",
+      "names": {
+        "es": "Islandia",
+        "de": "Island",
+        "en": "Iceland",
+        "fr": "Islande",
+        "sv": "Island",
+        "it": "Islanda",
+        "pl": "Islandia"
+      },
+      "capitals": {
+        "de": "Reykjavík",
+        "fr": "Reykjavik",
+        "en": "Reykjavík",
+        "es": "Reikiavik",
+        "it": "Reykjavík",
+        "pl": "Reykjavík",
+        "sv": "Reykjavík"
+      }
+    },
+    {
+      "code": "IT",
+      "qid": "Q38",
+      "capital_qid": "Q220",
+      "region": "europe",
+      "names": {
+        "it": "Italia",
+        "de": "Italien",
+        "en": "Italy",
+        "fr": "Italie",
+        "sv": "Italien",
+        "pl": "Włochy",
+        "es": "Italia"
+      },
+      "capitals": {
+        "es": "Roma",
+        "de": "Rom",
+        "en": "Rome",
+        "fr": "Rome",
+        "sv": "Rom",
+        "it": "Roma",
+        "pl": "Rzym"
+      }
+    },
+    {
+      "code": "JM",
+      "qid": "Q766",
+      "capital_qid": "Q34692",
+      "region": "north-america",
+      "names": {
+        "en": "Jamaica",
+        "fr": "Jamaïque",
+        "es": "Jamaica",
+        "de": "Jamaika",
+        "sv": "Jamaica",
+        "it": "Giamaica",
+        "pl": "Jamajka"
+      },
+      "capitals": {
+        "pl": "Kingston",
+        "es": "Kingston",
+        "sv": "Kingston",
+        "fr": "Kingston",
+        "it": "Kingston",
+        "de": "Kingston",
+        "en": "Kingston"
+      }
+    },
+    {
+      "code": "JO",
+      "qid": "Q810",
+      "capital_qid": "Q3805",
+      "region": "asia",
+      "names": {
+        "es": "Jordania",
+        "de": "Jordanien",
+        "en": "Jordan",
+        "fr": "Jordanie",
+        "sv": "Jordanien",
+        "it": "Giordania",
+        "pl": "Jordania"
+      },
+      "capitals": {
+        "en": "Amman",
+        "de": "Amman",
+        "fr": "Amman",
+        "es": "Amán",
+        "it": "Amman",
+        "pl": "Amman",
+        "sv": "Amman"
+      }
+    },
+    {
+      "code": "JP",
+      "qid": "Q17",
+      "capital_qid": "Q1490",
+      "region": "asia",
+      "names": {
+        "es": "Japón",
+        "de": "Japan",
+        "en": "Japan",
+        "fr": "Japon",
+        "sv": "Japan",
+        "it": "Giappone",
+        "pl": "Japonia"
+      },
+      "capitals": {
+        "en": "Tokyo",
+        "fr": "Tokyo",
+        "it": "Tokyo",
+        "de": "Tokio",
+        "es": "Tokio",
+        "pl": "Tokio",
+        "sv": "Tokyo"
+      }
+    },
+    {
+      "code": "KE",
+      "qid": "Q114",
+      "capital_qid": "Q3870",
+      "region": "africa",
+      "names": {
+        "es": "Kenia",
+        "de": "Kenia",
+        "en": "Kenya",
+        "fr": "Kenya",
+        "sv": "Kenya",
+        "it": "Kenya",
+        "pl": "Kenia"
+      },
+      "capitals": {
+        "de": "Nairobi",
+        "fr": "Nairobi",
+        "en": "Nairobi",
+        "it": "Nairobi",
+        "es": "Nairobi",
+        "pl": "Nairobi",
+        "sv": "Nairobi"
+      }
+    },
+    {
+      "code": "KG",
+      "qid": "Q813",
+      "capital_qid": "Q9361",
+      "region": "asia",
+      "names": {
+        "en": "Kyrgyzstan",
+        "it": "Kirghizistan",
+        "fr": "Kirghizistan",
+        "de": "Kirgisistan",
+        "es": "Kirguistán",
+        "pl": "Kirgistan",
+        "sv": "Kirgizistan"
+      },
+      "capitals": {
+        "en": "Bishkek",
+        "de": "Bischkek",
+        "es": "Biskek",
+        "fr": "Bichkek",
+        "it": "Biškek",
+        "pl": "Biszkek",
+        "sv": "Bisjkek"
+      }
+    },
+    {
+      "code": "KH",
+      "qid": "Q424",
+      "capital_qid": "Q1850",
+      "region": "asia",
+      "names": {
+        "es": "Camboya",
+        "de": "Kambodscha",
+        "en": "Cambodia",
+        "fr": "Cambodge",
+        "sv": "Kambodja",
+        "it": "Cambogia",
+        "pl": "Kambodża"
+      },
+      "capitals": {
+        "en": "Phnom Penh",
+        "fr": "Phnom Penh",
+        "de": "Phnom Penh",
+        "es": "Nom Pen",
+        "it": "Phnom Penh",
+        "pl": "Phnom Penh",
+        "sv": "Phnom Penh"
+      }
+    },
+    {
+      "code": "KM",
+      "qid": "Q970",
+      "capital_qid": "Q3901",
+      "region": "africa",
+      "names": {
+        "en": "Comoros",
+        "it": "Comore",
+        "fr": "Comores",
+        "es": "Comoras",
+        "de": "Komoren",
+        "pl": "Komory",
+        "sv": "Komorerna"
+      },
+      "capitals": {
+        "de": "Moroni",
+        "fr": "Moroni",
+        "en": "Moroni",
+        "it": "Moroni",
+        "es": "Moroni",
+        "pl": "Moroni",
+        "sv": "Moroni"
+      }
+    },
+    {
+      "code": "KN",
+      "qid": "Q763",
+      "capital_qid": "Q41295",
+      "region": "north-america",
+      "names": {
+        "en": "Saint Kitts and Nevis",
+        "fr": "Saint-Christophe-et-Niévès",
+        "de": "St. Kitts und Nevis",
+        "es": "San Cristóbal y Nieves",
+        "it": "Saint Kitts e Nevis",
+        "pl": "Saint Kitts i Nevis",
+        "sv": "Saint Kitts och Nevis"
+      },
+      "capitals": {
+        "pl": "Basseterre",
+        "es": "Basseterre",
+        "sv": "Basseterre",
+        "fr": "Basseterre",
+        "it": "Basseterre",
+        "de": "Basseterre",
+        "en": "Basseterre"
+      }
+    },
+    {
+      "code": "KP",
+      "qid": "Q423",
+      "capital_qid": "Q18808",
+      "region": "asia",
+      "names": {
+        "es": "Corea del Norte",
+        "de": "Nordkorea",
+        "en": "North Korea",
+        "fr": "Corée du Nord",
+        "sv": "Nordkorea",
+        "it": "Corea del Nord",
+        "pl": "Korea Północna"
+      },
+      "capitals": {
+        "en": "Pyongyang",
+        "de": "Pjöngjang",
+        "es": "Pionyang",
+        "fr": "Pyongyang",
+        "it": "Pyongyang",
+        "pl": "Pjongjang",
+        "sv": "Pyongyang"
+      }
+    },
+    {
+      "code": "KR",
+      "qid": "Q884",
+      "capital_qid": "Q8684",
+      "region": "asia",
+      "names": {
+        "es": "Corea del Sur",
+        "de": "Südkorea",
+        "en": "South Korea",
+        "fr": "Corée du Sud",
+        "sv": "Sydkorea",
+        "it": "Corea del Sud",
+        "pl": "Korea Południowa"
+      },
+      "capitals": {
+        "es": "Seúl",
+        "de": "Seoul",
+        "en": "Seoul",
+        "fr": "Séoul",
+        "sv": "Seoul",
+        "it": "Seul",
+        "pl": "Seul"
+      }
+    },
+    {
+      "code": "KW",
+      "qid": "Q817",
+      "capital_qid": "Q35178",
+      "region": "asia",
+      "names": {
+        "es": "Kuwait",
+        "de": "Kuwait",
+        "en": "Kuwait",
+        "fr": "Koweït",
+        "sv": "Kuwait",
+        "it": "Kuwait",
+        "pl": "Kuwejt"
+      },
+      "capitals": {
+        "pl": "Kuwejt",
+        "es": "Ciudad de Kuwait",
+        "sv": "Kuwait",
+        "fr": "Koweït",
+        "it": "Al Kuwait",
+        "de": "Kuweit-Stadt",
+        "en": "Kuwait City"
+      }
+    },
+    {
+      "code": "LA",
+      "qid": "Q819",
+      "capital_qid": "Q9326",
+      "region": "asia",
+      "names": {
+        "en": "Laos",
+        "fr": "Laos",
+        "pl": "Laos",
+        "es": "Laos",
+        "de": "Laos",
+        "it": "Laos",
+        "sv": "Laos"
+      },
+      "capitals": {
+        "en": "Vientiane",
+        "de": "Vientiane",
+        "es": "Vientián",
+        "fr": "Vientiane",
+        "it": "Vientiane",
+        "pl": "Wientian",
+        "sv": "Vientiane"
+      }
+    },
+    {
+      "code": "LB",
+      "qid": "Q822",
+      "capital_qid": "Q3820",
+      "region": "asia",
+      "names": {
+        "es": "Líbano",
+        "de": "Libanon",
+        "en": "Lebanon",
+        "fr": "Liban",
+        "sv": "Libanon",
+        "pl": "Liban",
+        "it": "Libano"
+      },
+      "capitals": {
+        "en": "Beirut",
+        "fr": "Beyrouth",
+        "es": "Beirut",
+        "de": "Beirut",
+        "it": "Beirut",
+        "pl": "Bejrut",
+        "sv": "Beirut"
+      }
+    },
+    {
+      "code": "LC",
+      "qid": "Q760",
+      "capital_qid": "Q41699",
+      "region": "north-america",
+      "names": {
+        "en": "Saint Lucia",
+        "fr": "Sainte-Lucie",
+        "it": "Saint Lucia",
+        "de": "St. Lucia",
+        "es": "Santa Lucía",
+        "pl": "Saint Lucia",
+        "sv": "Saint Lucia"
+      },
+      "capitals": {
+        "pl": "Castries",
+        "es": "Castries",
+        "sv": "Castries",
+        "fr": "Castries",
+        "it": "Castries",
+        "de": "Castries",
+        "en": "Castries"
+      }
+    },
+    {
+      "code": "LI",
+      "qid": "Q347",
+      "capital_qid": "Q1844",
+      "region": "europe",
+      "names": {
+        "es": "Liechtenstein",
+        "de": "Liechtenstein",
+        "en": "Liechtenstein",
+        "fr": "Liechtenstein",
+        "sv": "Liechtenstein",
+        "it": "Liechtenstein",
+        "pl": "Liechtenstein"
+      },
+      "capitals": {
+        "de": "Vaduz",
+        "it": "Vaduz",
+        "fr": "Vaduz",
+        "en": "Vaduz",
+        "es": "Vaduz",
+        "pl": "Vaduz",
+        "sv": "Vaduz"
+      }
+    },
+    {
+      "code": "LR",
+      "qid": "Q1014",
+      "capital_qid": "Q3748",
+      "region": "africa",
+      "names": {
+        "en": "Liberia",
+        "fr": "Liberia",
+        "es": "Liberia",
+        "it": "Liberia",
+        "de": "Liberia",
+        "pl": "Liberia",
+        "sv": "Liberia"
+      },
+      "capitals": {
+        "de": "Monrovia",
+        "fr": "Monrovia",
+        "en": "Monrovia",
+        "it": "Monrovia",
+        "es": "Monrovia",
+        "pl": "Monrovia",
+        "sv": "Monrovia"
+      }
+    },
+    {
+      "code": "LS",
+      "qid": "Q1013",
+      "capital_qid": "Q3909",
+      "region": "africa",
+      "names": {
+        "en": "Lesotho",
+        "fr": "Lesotho",
+        "de": "Lesotho",
+        "es": "Lesoto",
+        "it": "Lesotho",
+        "pl": "Lesotho",
+        "sv": "Lesotho"
+      },
+      "capitals": {
+        "de": "Maseru",
+        "fr": "Maseru",
+        "en": "Maseru",
+        "it": "Maseru",
+        "es": "Maseru",
+        "pl": "Maseru",
+        "sv": "Maseru"
+      }
+    },
+    {
+      "code": "LT",
+      "qid": "Q37",
+      "capital_qid": "Q216",
+      "region": "europe",
+      "names": {
+        "es": "Lituania",
+        "de": "Litauen",
+        "en": "Lithuania",
+        "fr": "Lituanie",
+        "sv": "Litauen",
+        "it": "Lituania",
+        "pl": "Litwa"
+      },
+      "capitals": {
+        "en": "Vilnius",
+        "fr": "Vilnius",
+        "de": "Vilnius",
+        "pl": "Wilno",
+        "it": "Vilnius",
+        "es": "Vilna",
+        "sv": "Vilnius"
+      }
+    },
+    {
+      "code": "LU",
+      "qid": "Q32",
+      "capital_qid": "Q1842",
+      "region": "europe",
+      "names": {
+        "es": "Luxemburgo",
+        "de": "Luxemburg",
+        "en": "Luxembourg",
+        "fr": "Luxembourg",
+        "sv": "Luxemburg",
+        "it": "Lussemburgo",
+        "pl": "Luksemburg"
+      },
+      "capitals": {
+        "de": "Luxemburg",
+        "it": "Lussemburgo",
+        "fr": "Luxembourg",
+        "en": "Luxembourg",
+        "es": "Luxemburgo",
+        "pl": "Luksemburg",
+        "sv": "Luxemburg"
+      }
+    },
+    {
+      "code": "LV",
+      "qid": "Q211",
+      "capital_qid": "Q1773",
+      "region": "europe",
+      "names": {
+        "en": "Latvia",
+        "fr": "Lettonie",
+        "it": "Lettonia",
+        "de": "Lettland",
+        "es": "Letonia",
+        "pl": "Łotwa",
+        "sv": "Lettland"
+      },
+      "capitals": {
+        "de": "Riga",
+        "fr": "Riga",
+        "it": "Riga",
+        "en": "Riga",
+        "es": "Riga",
+        "pl": "Ryga",
+        "sv": "Riga"
+      }
+    },
+    {
+      "code": "LY",
+      "qid": "Q1016",
+      "capital_qid": "Q3579",
+      "region": "africa",
+      "names": {
+        "es": "Libia",
+        "de": "Libyen",
+        "en": "Libya",
+        "fr": "Libye",
+        "sv": "Libyen",
+        "it": "Libia",
+        "pl": "Libia"
+      },
+      "capitals": {
+        "de": "Tripolis",
+        "fr": "Tripoli",
+        "it": "Tripoli",
+        "es": "Trípoli",
+        "pl": "Trypolis",
+        "sv": "Tripoli",
+        "en": "Tripoli"
+      }
+    },
+    {
+      "code": "MA",
+      "qid": "Q1028",
+      "capital_qid": "Q3551",
+      "region": "africa",
+      "names": {
+        "de": "Marokko",
+        "es": "Marruecos",
+        "en": "Morocco",
+        "sv": "Marocko",
+        "it": "Marocco",
+        "fr": "Maroc",
+        "pl": "Maroko"
+      },
+      "capitals": {
+        "de": "Rabat",
+        "fr": "Rabat",
+        "it": "Rabat",
+        "es": "Rabat",
+        "pl": "Rabat",
+        "sv": "Rabat",
+        "en": "Rabat"
+      }
+    },
+    {
+      "code": "MC",
+      "qid": "Q235",
+      "capital_qid": "Q235",
+      "region": "europe",
+      "names": {
+        "en": "Monaco",
+        "de": "Monaco",
+        "es": "Mónaco",
+        "fr": "Monaco",
+        "pl": "Monako",
+        "it": "Principato di Monaco",
+        "sv": "Monaco"
+      },
+      "capitals": {
+        "en": "Monaco",
+        "de": "Monaco",
+        "es": "Mónaco",
+        "fr": "Monaco",
+        "pl": "Monako",
+        "it": "Principato di Monaco",
+        "sv": "Monaco"
+      }
+    },
+    {
+      "code": "MD",
+      "qid": "Q217",
+      "capital_qid": "Q21197",
+      "region": "europe",
+      "names": {
+        "en": "Moldova",
+        "de": "Moldau",
+        "fr": "Moldavie",
+        "es": "Moldavia",
+        "it": "Moldavia",
+        "pl": "Mołdawia",
+        "sv": "Moldavien"
+      },
+      "capitals": {
+        "pl": "Kiszyniów",
+        "it": "Chișinău",
+        "sv": "Chișinău",
+        "fr": "Chișinău",
+        "de": "Kischinau",
+        "es": "Chisináu",
+        "en": "Chișinău"
+      }
+    },
+    {
+      "code": "ME",
+      "qid": "Q236",
+      "capital_qid": "Q23564",
+      "region": "europe",
+      "names": {
+        "en": "Montenegro",
+        "fr": "Monténégro",
+        "es": "Montenegro",
+        "it": "Montenegro",
+        "de": "Montenegro",
+        "sv": "Montenegro",
+        "pl": "Czarnogóra"
+      },
+      "capitals": {
+        "pl": "Podgorica",
+        "es": "Podgorica",
+        "it": "Podgorica",
+        "sv": "Podgorica",
+        "fr": "Podgorica",
+        "de": "Podgorica",
+        "en": "Podgorica"
+      }
+    },
+    {
+      "code": "MG",
+      "qid": "Q1019",
+      "capital_qid": "Q3915",
+      "region": "africa",
+      "names": {
+        "es": "Madagascar",
+        "de": "Madagaskar",
+        "en": "Madagascar",
+        "fr": "Madagascar",
+        "sv": "Madagaskar",
+        "it": "Madagascar",
+        "pl": "Madagaskar"
+      },
+      "capitals": {
+        "de": "Antananarivo",
+        "fr": "Antananarivo",
+        "en": "Antananarivo",
+        "it": "Antananarivo",
+        "es": "Antananarivo",
+        "pl": "Antananarywa",
+        "sv": "Antananarivo"
+      }
+    },
+    {
+      "code": "MH",
+      "qid": "Q709",
+      "capital_qid": "Q12919",
+      "region": "oceania",
+      "names": {
+        "en": "Marshall Islands",
+        "es": "Islas Marshall",
+        "fr": "Îles Marshall",
+        "de": "Marshallinseln",
+        "it": "Isole Marshall",
+        "pl": "Wyspy Marshalla",
+        "sv": "Marshallöarna"
+      },
+      "capitals": {
+        "fr": "Majuro",
+        "en": "Majuro",
+        "de": "Majuro",
+        "es": "Majuro",
+        "it": "Majuro",
+        "pl": "Majuro",
+        "sv": "Majuro"
+      }
+    },
+    {
+      "code": "MK",
+      "qid": "Q221",
+      "capital_qid": "Q384",
+      "region": "europe",
+      "names": {
+        "es": "Macedonia del Norte",
+        "de": "Nordmazedonien",
+        "en": "North Macedonia",
+        "fr": "Macédoine du Nord",
+        "sv": "Nordmakedonien",
+        "it": "Macedonia del Nord",
+        "pl": "Macedonia Północna"
+      },
+      "capitals": {
+        "en": "Skopje",
+        "fr": "Skopje",
+        "it": "Skopje",
+        "de": "Skopje",
+        "es": "Skopie",
+        "pl": "Skopje",
+        "sv": "Skopje"
+      }
+    },
+    {
+      "code": "ML",
+      "qid": "Q912",
+      "capital_qid": "Q3703",
+      "region": "africa",
+      "names": {
+        "es": "Mali",
+        "sv": "Mali",
+        "it": "Mali",
+        "de": "Mali",
+        "en": "Mali",
+        "pl": "Mali",
+        "fr": "Mali"
+      },
+      "capitals": {
+        "de": "Bamako",
+        "fr": "Bamako",
+        "en": "Bamako",
+        "it": "Bamako",
+        "es": "Bamako",
+        "pl": "Bamako",
+        "sv": "Bamako"
+      }
+    },
+    {
+      "code": "MM",
+      "qid": "Q836",
+      "capital_qid": "Q37400",
+      "region": "asia",
+      "names": {
+        "es": "Birmania",
+        "de": "Myanmar",
+        "en": "Myanmar",
+        "fr": "Birmanie",
+        "sv": "Myanmar",
+        "it": "Myanmar",
+        "pl": "Mjanma"
+      },
+      "capitals": {
+        "pl": "Naypyidaw",
+        "es": "Naipyidó",
+        "sv": "Naypyidaw",
+        "fr": "Naypyidaw",
+        "it": "Naypyidaw",
+        "de": "Naypyidaw",
+        "en": "Naypyidaw"
+      }
+    },
+    {
+      "code": "MN",
+      "qid": "Q711",
+      "capital_qid": "Q23430",
+      "region": "asia",
+      "names": {
+        "en": "Mongolia",
+        "fr": "Mongolie",
+        "es": "Mongolia",
+        "de": "Mongolei",
+        "it": "Mongolia",
+        "pl": "Mongolia",
+        "sv": "Mongoliet"
+      },
+      "capitals": {
+        "pl": "Ułan Bator",
+        "es": "Ulán Bator",
+        "it": "Ulan Bator",
+        "sv": "Ulan Bator",
+        "fr": "Oulan-Bator",
+        "de": "Ulaanbaatar",
+        "en": "Ulaanbaatar"
+      }
+    },
+    {
+      "code": "MR",
+      "qid": "Q1025",
+      "capital_qid": "Q3688",
+      "region": "africa",
+      "names": {
+        "en": "Mauritania",
+        "fr": "Mauritanie",
+        "es": "Mauritania",
+        "de": "Mauretanien",
+        "it": "Mauritania",
+        "pl": "Mauretania",
+        "sv": "Mauretanien"
+      },
+      "capitals": {
+        "de": "Nouakchott",
+        "fr": "Nouakchott",
+        "en": "Nouakchott",
+        "it": "Nouakchott",
+        "es": "Nuakchot",
+        "pl": "Nawakszut",
+        "sv": "Nouakchott"
+      }
+    },
+    {
+      "code": "MT",
+      "qid": "Q233",
+      "capital_qid": "Q23800",
+      "region": "europe",
+      "names": {
+        "en": "Malta",
+        "fr": "Malte",
+        "de": "Malta",
+        "es": "Malta",
+        "it": "Malta",
+        "pl": "Malta",
+        "sv": "Malta"
+      },
+      "capitals": {
+        "pl": "Valletta",
+        "es": "La Valeta",
+        "it": "La Valletta",
+        "sv": "Valletta",
+        "fr": "La Valette",
+        "de": "Valletta",
+        "en": "Valletta"
+      }
+    },
+    {
+      "code": "MU",
+      "qid": "Q1027",
+      "capital_qid": "Q3929",
+      "region": "africa",
+      "names": {
+        "en": "Mauritius",
+        "es": "Mauricio",
+        "fr": "Maurice",
+        "de": "Mauritius",
+        "it": "Mauritius",
+        "pl": "Mauritius",
+        "sv": "Mauritius"
+      },
+      "capitals": {
+        "de": "Port Louis",
+        "en": "Port Louis",
+        "fr": "Port-Louis",
+        "es": "Port Louis",
+        "it": "Port Louis",
+        "pl": "Port Louis",
+        "sv": "Port Louis"
+      }
+    },
+    {
+      "code": "MV",
+      "qid": "Q826",
+      "capital_qid": "Q9347",
+      "region": "asia",
+      "names": {
+        "en": "Maldives",
+        "de": "Malediven",
+        "es": "Maldivas",
+        "fr": "Maldives",
+        "it": "Maldive",
+        "pl": "Malediwy",
+        "sv": "Maldiverna"
+      },
+      "capitals": {
+        "en": "Malé",
+        "fr": "Malé",
+        "de": "Malé",
+        "es": "Malé",
+        "it": "Male",
+        "pl": "Male",
+        "sv": "Malé"
+      }
+    },
+    {
+      "code": "MW",
+      "qid": "Q1020",
+      "capital_qid": "Q3876",
+      "region": "africa",
+      "names": {
+        "en": "Malawi",
+        "it": "Malawi",
+        "fr": "Malawi",
+        "de": "Malawi",
+        "es": "Malaui",
+        "pl": "Malawi",
+        "sv": "Malawi"
+      },
+      "capitals": {
+        "de": "Lilongwe",
+        "fr": "Lilongwe",
+        "en": "Lilongwe",
+        "it": "Lilongwe",
+        "es": "Lilongüe",
+        "pl": "Lilongwe",
+        "sv": "Lilongwe"
+      }
+    },
+    {
+      "code": "MX",
+      "qid": "Q96",
+      "capital_qid": "Q1489",
+      "region": "north-america",
+      "names": {
+        "fr": "Mexique",
+        "it": "Messico",
+        "sv": "Mexiko",
+        "pl": "Meksyk",
+        "de": "Mexiko",
+        "en": "Mexico",
+        "es": "México"
+      },
+      "capitals": {
+        "fr": "Mexico",
+        "it": "Città del Messico",
+        "de": "Mexiko-Stadt",
+        "pl": "Meksyk",
+        "sv": "Mexico City",
+        "en": "Mexico City",
+        "es": "Ciudad de México"
+      }
+    },
+    {
+      "code": "MY",
+      "qid": "Q833",
+      "capital_qid": "Q1865",
+      "region": "asia",
+      "names": {
+        "es": "Malasia",
+        "de": "Malaysia",
+        "en": "Malaysia",
+        "fr": "Malaisie",
+        "sv": "Malaysia",
+        "it": "Malaysia",
+        "pl": "Malezja"
+      },
+      "capitals": {
+        "en": "Kuala Lumpur",
+        "fr": "Kuala Lumpur",
+        "de": "Kuala Lumpur",
+        "es": "Kuala Lumpur",
+        "it": "Kuala Lumpur",
+        "pl": "Kuala Lumpur",
+        "sv": "Kuala Lumpur"
+      }
+    },
+    {
+      "code": "MZ",
+      "qid": "Q1029",
+      "capital_qid": "Q3889",
+      "region": "africa",
+      "names": {
+        "de": "Mosambik",
+        "es": "Mozambique",
+        "en": "Mozambique",
+        "sv": "Moçambique",
+        "it": "Mozambico",
+        "fr": "Mozambique",
+        "pl": "Mozambik"
+      },
+      "capitals": {
+        "de": "Maputo",
+        "fr": "Maputo",
+        "en": "Maputo",
+        "it": "Maputo",
+        "es": "Maputo",
+        "pl": "Maputo",
+        "sv": "Maputo"
+      }
+    },
+    {
+      "code": "NA",
+      "qid": "Q1030",
+      "capital_qid": "Q3935",
+      "region": "africa",
+      "names": {
+        "en": "Namibia",
+        "fr": "Namibie",
+        "de": "Namibia",
+        "es": "Namibia",
+        "it": "Namibia",
+        "pl": "Namibia",
+        "sv": "Namibia"
+      },
+      "capitals": {
+        "de": "Windhoek",
+        "fr": "Windhoek",
+        "en": "Windhoek",
+        "es": "Windhoek",
+        "it": "Windhoek",
+        "pl": "Windhuk",
+        "sv": "Windhoek"
+      }
+    },
+    {
+      "code": "NE",
+      "qid": "Q1032",
+      "capital_qid": "Q3674",
+      "region": "africa",
+      "names": {
+        "en": "Niger",
+        "fr": "Niger",
+        "es": "Níger",
+        "de": "Niger",
+        "it": "Niger",
+        "pl": "Niger",
+        "sv": "Niger"
+      },
+      "capitals": {
+        "de": "Niamey",
+        "en": "Niamey",
+        "fr": "Niamey",
+        "it": "Niamey",
+        "es": "Niamey",
+        "pl": "Niamey",
+        "sv": "Niamey"
+      }
+    },
+    {
+      "code": "NG",
+      "qid": "Q1033",
+      "capital_qid": "Q3787",
+      "region": "africa",
+      "names": {
+        "de": "Nigeria",
+        "es": "Nigeria",
+        "en": "Nigeria",
+        "sv": "Nigeria",
+        "it": "Nigeria",
+        "fr": "Nigeria",
+        "pl": "Nigeria"
+      },
+      "capitals": {
+        "es": "Abuya",
+        "pl": "Abudża",
+        "en": "Abuja",
+        "fr": "Abuja"
+      }
+    },
+    {
+      "code": "NI",
+      "qid": "Q811",
+      "capital_qid": "Q131546626",
+      "region": "north-america",
+      "names": {
+        "en": "Nicaragua",
+        "it": "Nicaragua",
+        "fr": "Nicaragua",
+        "es": "Nicaragua",
+        "de": "Nicaragua",
+        "pl": "Nikaragua",
+        "sv": "Nicaragua"
+      },
+      "capitals": {
+        "fr": "Managua",
+        "it": "Managua",
+        "pl": "Managua",
+        "sv": "Managua",
+        "es": "Managua",
+        "de": "Managua",
+        "en": "Managua"
+      }
+    },
+    {
+      "code": "NL",
+      "qid": "Q29999",
+      "capital_qid": "Q727",
+      "region": "europe",
+      "names": {
+        "es": "Reino de los Países Bajos",
+        "it": "Regno dei Paesi Bassi",
+        "sv": "Konungariket Nederländerna",
+        "de": "Königreich der Niederlande",
+        "en": "Kingdom of the Netherlands",
+        "pl": "Królestwo Niderlandów",
+        "fr": "Royaume des Pays-Bas"
+      },
+      "capitals": {
+        "en": "Amsterdam",
+        "it": "Amsterdam",
+        "fr": "Amsterdam",
+        "de": "Amsterdam",
+        "es": "Ámsterdam",
+        "pl": "Amsterdam",
+        "sv": "Amsterdam"
+      }
+    },
+    {
+      "code": "NP",
+      "qid": "Q837",
+      "capital_qid": "Q3037",
+      "region": "asia",
+      "names": {
+        "en": "Nepal",
+        "de": "Nepal",
+        "fr": "Népal",
+        "es": "Nepal",
+        "sv": "Nepal",
+        "it": "Nepal",
+        "pl": "Nepal"
+      },
+      "capitals": {
+        "fr": "Katmandou",
+        "en": "Kathmandu",
+        "de": "Kathmandu",
+        "es": "Katmandú",
+        "it": "Katmandu",
+        "pl": "Katmandu",
+        "sv": "Katmandu"
+      }
+    },
+    {
+      "code": "NR",
+      "qid": "Q697",
+      "capital_qid": "Q31026",
+      "region": "oceania",
+      "names": {
+        "en": "Nauru",
+        "es": "Nauru",
+        "fr": "Nauru",
+        "de": "Naoero",
+        "it": "Nauru",
+        "pl": "Naoero",
+        "sv": "Nauru"
+      },
+      "capitals": {
+        "pl": "Yaren",
+        "es": "Yaren",
+        "sv": "Yaren",
+        "fr": "Yaren",
+        "it": "Yaren",
+        "de": "Yaren",
+        "en": "Yaren District"
+      }
+    },
+    {
+      "code": "NZ",
+      "qid": "Q664",
+      "capital_qid": "Q23661",
+      "region": "oceania",
+      "names": {
+        "es": "Nueva Zelanda",
+        "de": "Neuseeland",
+        "en": "New Zealand",
+        "fr": "Nouvelle-Zélande",
+        "sv": "Nya Zeeland",
+        "pl": "Nowa Zelandia",
+        "it": "Nuova Zelanda"
+      },
+      "capitals": {
+        "pl": "Wellington",
+        "es": "Wellington",
+        "it": "Wellington",
+        "sv": "Wellington",
+        "fr": "Wellington",
+        "de": "Wellington",
+        "en": "Wellington"
+      }
+    },
+    {
+      "code": "OM",
+      "qid": "Q842",
+      "capital_qid": "Q3826",
+      "region": "asia",
+      "names": {
+        "en": "Oman",
+        "de": "Oman",
+        "es": "Omán",
+        "fr": "Oman",
+        "it": "Oman",
+        "pl": "Oman",
+        "sv": "Oman"
+      },
+      "capitals": {
+        "en": "Muscat",
+        "de": "Maskat",
+        "es": "Mascate",
+        "fr": "Mascate",
+        "it": "Mascate",
+        "pl": "Maskat",
+        "sv": "Muskat"
+      }
+    },
+    {
+      "code": "PA",
+      "qid": "Q804",
+      "capital_qid": "Q3306",
+      "region": "north-america",
+      "names": {
+        "en": "Panama",
+        "es": "Panamá",
+        "it": "Panama",
+        "fr": "Panama",
+        "de": "Panama",
+        "pl": "Panama",
+        "sv": "Panama"
+      },
+      "capitals": {
+        "en": "Panama City",
+        "fr": "Panama",
+        "de": "Panama-Stadt",
+        "es": "Ciudad de Panamá",
+        "it": "Panama",
+        "pl": "Panama",
+        "sv": "Panama City"
+      }
+    },
+    {
+      "code": "PE",
+      "qid": "Q419",
+      "capital_qid": "Q2868",
+      "region": "south-america",
+      "names": {
+        "es": "Perú",
+        "de": "Peru",
+        "en": "Peru",
+        "fr": "Pérou",
+        "it": "Perù",
+        "pl": "Peru",
+        "sv": "Peru"
+      },
+      "capitals": {
+        "en": "Lima",
+        "fr": "Lima",
+        "de": "Lima",
+        "it": "Lima",
+        "pl": "Lima",
+        "sv": "Lima",
+        "es": "Lima"
+      }
+    },
+    {
+      "code": "PG",
+      "qid": "Q691",
+      "capital_qid": "Q36526",
+      "region": "oceania",
+      "names": {
+        "en": "Papua New Guinea",
+        "de": "Papua-Neuguinea",
+        "fr": "Papouasie-Nouvelle-Guinée",
+        "es": "Papúa Nueva Guinea",
+        "it": "Papua Nuova Guinea",
+        "pl": "Papua-Nowa Gwinea",
+        "sv": "Papua Nya Guinea"
+      },
+      "capitals": {
+        "pl": "Port Moresby",
+        "es": "Puerto Moresby",
+        "sv": "Port Moresby",
+        "fr": "Port Moresby",
+        "it": "Port Moresby",
+        "de": "Port Moresby",
+        "en": "Port Moresby"
+      }
+    },
+    {
+      "code": "PH",
+      "qid": "Q928",
+      "capital_qid": "Q1461",
+      "region": "asia",
+      "names": {
+        "es": "Filipinas",
+        "de": "Philippinen",
+        "en": "Philippines",
+        "fr": "Philippines",
+        "sv": "Filippinerna",
+        "it": "Filippine",
+        "pl": "Filipiny"
+      },
+      "capitals": {
+        "en": "Manila",
+        "fr": "Manille",
+        "de": "Manila",
+        "es": "Manila",
+        "it": "Manila",
+        "pl": "Manila",
+        "sv": "Manila"
+      }
+    },
+    {
+      "code": "PK",
+      "qid": "Q843",
+      "capital_qid": "Q1362",
+      "region": "asia",
+      "names": {
+        "es": "Pakistán",
+        "de": "Pakistan",
+        "en": "Pakistan",
+        "fr": "Pakistan",
+        "it": "Pakistan",
+        "pl": "Pakistan",
+        "sv": "Pakistan"
+      },
+      "capitals": {
+        "en": "Islamabad",
+        "es": "Islamabad",
+        "de": "Islamabad",
+        "fr": "Islamabad",
+        "it": "Islamabad",
+        "pl": "Islamabad",
+        "sv": "Islamabad"
+      }
+    },
+    {
+      "code": "PL",
+      "qid": "Q36",
+      "capital_qid": "Q270",
+      "region": "europe",
+      "names": {
+        "es": "Polonia",
+        "de": "Polen",
+        "en": "Poland",
+        "fr": "Pologne",
+        "sv": "Polen",
+        "it": "Polonia",
+        "pl": "Polska"
+      },
+      "capitals": {
+        "en": "Warsaw",
+        "fr": "Varsovie",
+        "pl": "Warszawa",
+        "de": "Warschau",
+        "it": "Varsavia",
+        "es": "Varsovia",
+        "sv": "Warszawa"
+      }
+    },
+    {
+      "code": "PT",
+      "qid": "Q45",
+      "capital_qid": "Q597",
+      "region": "europe",
+      "names": {
+        "en": "Portugal",
+        "fr": "Portugal",
+        "it": "Portogallo",
+        "es": "Portugal",
+        "de": "Portugal",
+        "pl": "Portugalia",
+        "sv": "Portugal"
+      },
+      "capitals": {
+        "de": "Lissabon",
+        "en": "Lisbon",
+        "it": "Lisbona",
+        "fr": "Lisbonne",
+        "es": "Lisboa",
+        "pl": "Lizbona",
+        "sv": "Lissabon"
+      }
+    },
+    {
+      "code": "PY",
+      "qid": "Q733",
+      "capital_qid": "Q2933",
+      "region": "south-america",
+      "names": {
+        "en": "Paraguay",
+        "fr": "Paraguay",
+        "es": "Paraguay",
+        "de": "Paraguay",
+        "it": "Paraguay",
+        "pl": "Paragwaj",
+        "sv": "Paraguay"
+      },
+      "capitals": {
+        "en": "Asunción",
+        "fr": "Asuncion",
+        "de": "Asunción",
+        "es": "Asunción",
+        "it": "Asunción",
+        "pl": "Asunción",
+        "sv": "Asunción"
+      }
+    },
+    {
+      "code": "QA",
+      "qid": "Q846",
+      "capital_qid": "Q3861",
+      "region": "asia",
+      "names": {
+        "en": "Qatar",
+        "fr": "Qatar",
+        "de": "Katar",
+        "es": "Catar",
+        "it": "Qatar",
+        "pl": "Katar",
+        "sv": "Qatar"
+      },
+      "capitals": {
+        "de": "Doha",
+        "es": "Doha",
+        "fr": "Doha",
+        "it": "Doha",
+        "pl": "Doha",
+        "sv": "Doha",
+        "en": "Doha"
+      }
+    },
+    {
+      "code": "RO",
+      "qid": "Q218",
+      "capital_qid": "Q19660",
+      "region": "europe",
+      "names": {
+        "es": "Rumania",
+        "it": "Romania",
+        "de": "Rumänien",
+        "en": "Romania",
+        "fr": "Roumanie",
+        "sv": "Rumänien",
+        "pl": "Rumunia"
+      },
+      "capitals": {
+        "pl": "Bukareszt",
+        "es": "Bucarest",
+        "it": "Bucarest",
+        "sv": "Bukarest",
+        "fr": "Bucarest",
+        "de": "Bukarest",
+        "en": "Bucharest"
+      }
+    },
+    {
+      "code": "RS",
+      "qid": "Q403",
+      "capital_qid": "Q3711",
+      "region": "europe",
+      "names": {
+        "es": "Serbia",
+        "de": "Serbien",
+        "en": "Serbia",
+        "fr": "Serbie",
+        "sv": "Serbien",
+        "it": "Serbia",
+        "pl": "Serbia"
+      },
+      "capitals": {
+        "en": "Belgrade",
+        "fr": "Belgrade",
+        "de": "Belgrad",
+        "es": "Belgrado",
+        "it": "Belgrado",
+        "pl": "Belgrad",
+        "sv": "Belgrad"
+      }
+    },
+    {
+      "code": "RW",
+      "qid": "Q1037",
+      "capital_qid": "Q3859",
+      "region": "africa",
+      "names": {
+        "en": "Rwanda",
+        "fr": "Rwanda",
+        "de": "Ruanda",
+        "es": "Ruanda",
+        "sv": "Rwanda",
+        "it": "Ruanda",
+        "pl": "Rwanda"
+      },
+      "capitals": {
+        "de": "Kigali",
+        "fr": "Kigali",
+        "en": "Kigali",
+        "it": "Kigali",
+        "es": "Kigali",
+        "pl": "Kigali",
+        "sv": "Kigali"
+      }
+    },
+    {
+      "code": "SA",
+      "qid": "Q851",
+      "capital_qid": "Q3692",
+      "region": "asia",
+      "names": {
+        "es": "Arabia Saudí",
+        "de": "Saudi-Arabien",
+        "en": "Saudi Arabia",
+        "fr": "Arabie saoudite",
+        "sv": "Saudiarabien",
+        "it": "Arabia Saudita",
+        "pl": "Arabia Saudyjska"
+      },
+      "capitals": {
+        "en": "Riyadh",
+        "fr": "Riyad",
+        "de": "Riad",
+        "es": "Riad",
+        "it": "Riad",
+        "pl": "Rijad",
+        "sv": "Riyadh"
+      }
+    },
+    {
+      "code": "SC",
+      "qid": "Q1042",
+      "capital_qid": "Q3940",
+      "region": "africa",
+      "names": {
+        "en": "Seychelles",
+        "fr": "Seychelles",
+        "es": "Seychelles",
+        "de": "Seychellen",
+        "pl": "Seszele",
+        "it": "Seychelles",
+        "sv": "Seychellerna"
+      },
+      "capitals": {
+        "de": "Victoria",
+        "fr": "Victoria",
+        "en": "Victoria",
+        "it": "Victoria",
+        "es": "Victoria",
+        "pl": "Victoria",
+        "sv": "Victoria"
+      }
+    },
+    {
+      "code": "SD",
+      "qid": "Q1049",
+      "capital_qid": "Q1963",
+      "region": "africa",
+      "names": {
+        "en": "Sudan",
+        "fr": "Soudan",
+        "es": "Sudán",
+        "de": "Sudan",
+        "it": "Sudan",
+        "pl": "Sudan",
+        "sv": "Sudan"
+      },
+      "capitals": {
+        "fr": "Khartoum",
+        "en": "Khartoum",
+        "de": "Chartum",
+        "es": "Jartum",
+        "it": "Khartum",
+        "pl": "Chartum",
+        "sv": "Khartoum"
+      }
+    },
+    {
+      "code": "SE",
+      "qid": "Q34",
+      "capital_qid": "Q1754",
+      "region": "europe",
+      "names": {
+        "es": "Suecia",
+        "de": "Schweden",
+        "en": "Sweden",
+        "fr": "Suède",
+        "sv": "Sverige",
+        "it": "Svezia",
+        "pl": "Szwecja"
+      },
+      "capitals": {
+        "de": "Stockholm",
+        "fr": "Stockholm",
+        "it": "Stoccolma",
+        "en": "Stockholm",
+        "es": "Estocolmo",
+        "pl": "Sztokholm",
+        "sv": "Stockholm"
+      }
+    },
+    {
+      "code": "SG",
+      "qid": "Q334",
+      "capital_qid": "Q334",
+      "region": "asia",
+      "names": {
+        "en": "Singapore",
+        "fr": "Singapour",
+        "es": "Singapur",
+        "de": "Singapur",
+        "it": "Singapore",
+        "pl": "Singapur",
+        "sv": "Singapore"
+      },
+      "capitals": {
+        "en": "Singapore",
+        "fr": "Singapour",
+        "es": "Singapur",
+        "de": "Singapur",
+        "it": "Singapore",
+        "pl": "Singapur",
+        "sv": "Singapore"
+      }
+    },
+    {
+      "code": "SI",
+      "qid": "Q215",
+      "capital_qid": "Q437",
+      "region": "europe",
+      "names": {
+        "es": "Eslovenia",
+        "sv": "Slovenien",
+        "de": "Slowenien",
+        "en": "Slovenia",
+        "fr": "Slovénie",
+        "it": "Slovenia",
+        "pl": "Słowenia"
+      },
+      "capitals": {
+        "en": "Ljubljana",
+        "fr": "Ljubljana",
+        "de": "Ljubljana",
+        "es": "Liubliana",
+        "it": "Lubiana",
+        "pl": "Lublana",
+        "sv": "Ljubljana"
+      }
+    },
+    {
+      "code": "SK",
+      "qid": "Q214",
+      "capital_qid": "Q1780",
+      "region": "europe",
+      "names": {
+        "es": "Eslovaquia",
+        "de": "Slowakei",
+        "en": "Slovakia",
+        "fr": "Slovaquie",
+        "sv": "Slovakien",
+        "it": "Slovacchia",
+        "pl": "Słowacja"
+      },
+      "capitals": {
+        "de": "Bratislava",
+        "fr": "Bratislava",
+        "en": "Bratislava",
+        "es": "Bratislava",
+        "it": "Bratislava",
+        "pl": "Bratysława",
+        "sv": "Bratislava"
+      }
+    },
+    {
+      "code": "SL",
+      "qid": "Q1044",
+      "capital_qid": "Q3780",
+      "region": "africa",
+      "names": {
+        "en": "Sierra Leone",
+        "fr": "Sierra Leone",
+        "es": "Sierra Leona",
+        "de": "Sierra Leone",
+        "it": "Sierra Leone",
+        "pl": "Sierra Leone",
+        "sv": "Sierra Leone"
+      },
+      "capitals": {
+        "de": "Freetown",
+        "fr": "Freetown",
+        "en": "Freetown",
+        "it": "Freetown",
+        "es": "Freetown",
+        "pl": "Freetown",
+        "sv": "Freetown"
+      }
+    },
+    {
+      "code": "SM",
+      "qid": "Q238",
+      "capital_qid": "Q1848",
+      "region": "europe",
+      "names": {
+        "en": "San Marino",
+        "fr": "Saint-Marin",
+        "de": "San Marino",
+        "es": "San Marino",
+        "it": "San Marino",
+        "pl": "San Marino",
+        "sv": "San Marino"
+      },
+      "capitals": {
+        "de": "San Marino",
+        "fr": "Saint-Marin",
+        "en": "San Marino",
+        "it": "San Marino",
+        "es": "San Marino",
+        "pl": "San Marino",
+        "sv": "San Marino"
+      }
+    },
+    {
+      "code": "SN",
+      "qid": "Q1041",
+      "capital_qid": "Q3718",
+      "region": "africa",
+      "names": {
+        "en": "Senegal",
+        "fr": "Sénégal",
+        "es": "Senegal",
+        "de": "Senegal",
+        "it": "Senegal",
+        "pl": "Senegal",
+        "sv": "Senegal"
+      },
+      "capitals": {
+        "de": "Dakar",
+        "fr": "Dakar",
+        "en": "Dakar",
+        "it": "Dakar",
+        "es": "Dakar",
+        "pl": "Dakar",
+        "sv": "Dakar"
+      }
+    },
+    {
+      "code": "SO",
+      "qid": "Q1045",
+      "capital_qid": "Q2449",
+      "region": "africa",
+      "names": {
+        "en": "Somalia",
+        "fr": "Somalie",
+        "de": "Somalia",
+        "es": "Somalia",
+        "it": "Somalia",
+        "pl": "Somalia",
+        "sv": "Somalia"
+      },
+      "capitals": {
+        "fr": "Mogadiscio",
+        "de": "Mogadischu",
+        "en": "Mogadishu",
+        "es": "Mogadiscio",
+        "it": "Mogadiscio",
+        "pl": "Mogadiszu",
+        "sv": "Mogadishu"
+      }
+    },
+    {
+      "code": "SR",
+      "qid": "Q730",
+      "capital_qid": "Q3001",
+      "region": "south-america",
+      "names": {
+        "en": "Suriname",
+        "es": "Surinam",
+        "fr": "Suriname",
+        "it": "Suriname",
+        "de": "Suriname",
+        "pl": "Surinam",
+        "sv": "Surinam"
+      },
+      "capitals": {
+        "en": "Paramaribo",
+        "fr": "Paramaribo",
+        "de": "Paramaribo",
+        "es": "Paramaribo",
+        "it": "Paramaribo",
+        "pl": "Paramaribo",
+        "sv": "Paramaribo"
+      }
+    },
+    {
+      "code": "SS",
+      "qid": "Q958",
+      "capital_qid": "Q1947",
+      "region": "africa",
+      "names": {
+        "en": "South Sudan",
+        "fr": "Soudan du Sud",
+        "es": "Sudán del Sur",
+        "de": "Südsudan",
+        "pl": "Sudan Południowy",
+        "it": "Sudan del Sud",
+        "sv": "Sydsudan"
+      },
+      "capitals": {
+        "fr": "Djouba",
+        "en": "Juba",
+        "de": "Juba",
+        "es": "Yuba",
+        "it": "Giuba",
+        "pl": "Dżuba",
+        "sv": "Juba"
+      }
+    },
+    {
+      "code": "ST",
+      "qid": "Q1039",
+      "capital_qid": "Q3932",
+      "region": "africa",
+      "names": {
+        "en": "São Tomé and Príncipe",
+        "fr": "Sao Tomé-et-Principe",
+        "es": "Santo Tomé y Príncipe",
+        "de": "São Tomé und Príncipe",
+        "it": "São Tomé e Príncipe",
+        "pl": "Wyspy Świętego Tomasza i Książęca",
+        "sv": "São Tomé och Príncipe"
+      },
+      "capitals": {
+        "de": "São Tomé",
+        "fr": "São Tomé",
+        "en": "São Tomé",
+        "es": "Santo Tomé",
+        "it": "São Tomé",
+        "pl": "São Tomé",
+        "sv": "São Tomé"
+      }
+    },
+    {
+      "code": "SV",
+      "qid": "Q792",
+      "capital_qid": "Q3110",
+      "region": "north-america",
+      "names": {
+        "en": "El Salvador",
+        "es": "El Salvador",
+        "fr": "Salvador",
+        "de": "El Salvador",
+        "it": "El Salvador",
+        "pl": "Salwador",
+        "sv": "El Salvador"
+      },
+      "capitals": {
+        "en": "San Salvador",
+        "fr": "San Salvador",
+        "de": "San Salvador",
+        "es": "San Salvador",
+        "it": "San Salvador",
+        "pl": "San Salvador",
+        "sv": "San Salvador"
+      }
+    },
+    {
+      "code": "SY",
+      "qid": "Q858",
+      "capital_qid": "Q3766",
+      "region": "asia",
+      "names": {
+        "es": "Siria",
+        "de": "Syrien",
+        "en": "Syria",
+        "fr": "Syrie",
+        "sv": "Syrien",
+        "it": "Siria",
+        "pl": "Syria"
+      },
+      "capitals": {
+        "en": "Damascus",
+        "fr": "Damas",
+        "it": "Damasco",
+        "de": "Damaskus",
+        "es": "Damasco",
+        "pl": "Damaszek",
+        "sv": "Damaskus"
+      }
+    },
+    {
+      "code": "TD",
+      "qid": "Q657",
+      "capital_qid": "Q3659",
+      "region": "africa",
+      "names": {
+        "en": "Chad",
+        "it": "Ciad",
+        "fr": "Tchad",
+        "es": "Chad",
+        "de": "Tschad",
+        "pl": "Czad",
+        "sv": "Tchad"
+      },
+      "capitals": {
+        "de": "N’Djamena",
+        "fr": "N'Djaména",
+        "en": "N'Djamena",
+        "es": "Yamena",
+        "it": "N’Djamena",
+        "pl": "Ndżamena",
+        "sv": "N'Djamena"
+      }
+    },
+    {
+      "code": "TG",
+      "qid": "Q945",
+      "capital_qid": "Q3792",
+      "region": "africa",
+      "names": {
+        "en": "Togo",
+        "it": "Togo",
+        "fr": "Togo",
+        "es": "Togo",
+        "de": "Togo",
+        "pl": "Togo",
+        "sv": "Togo"
+      },
+      "capitals": {
+        "de": "Lomé",
+        "fr": "Lomé",
+        "en": "Lomé",
+        "it": "Lomé",
+        "es": "Lomé",
+        "pl": "Lomé",
+        "sv": "Lomé"
+      }
+    },
+    {
+      "code": "TH",
+      "qid": "Q869",
+      "capital_qid": "Q1861",
+      "region": "asia",
+      "names": {
+        "es": "Tailandia",
+        "de": "Thailand",
+        "en": "Thailand",
+        "fr": "Thaïlande",
+        "sv": "Thailand",
+        "it": "Tailandia",
+        "pl": "Tajlandia"
+      },
+      "capitals": {
+        "en": "Bangkok",
+        "fr": "Bangkok",
+        "it": "Bangkok",
+        "de": "Bangkok",
+        "es": "Bangkok",
+        "pl": "Bangkok",
+        "sv": "Bangkok"
+      }
+    },
+    {
+      "code": "TJ",
+      "qid": "Q863",
+      "capital_qid": "Q9365",
+      "region": "asia",
+      "names": {
+        "en": "Tajikistan",
+        "fr": "Tadjikistan",
+        "es": "Tayikistán",
+        "de": "Tadschikistan",
+        "it": "Tagikistan",
+        "pl": "Tadżykistan",
+        "sv": "Tadzjikistan"
+      },
+      "capitals": {
+        "en": "Dushanbe",
+        "de": "Duschanbe",
+        "es": "Dusambé",
+        "fr": "Douchanbé",
+        "it": "Dušanbe",
+        "pl": "Duszanbe",
+        "sv": "Dusjanbe"
+      }
+    },
+    {
+      "code": "TL",
+      "qid": "Q574",
+      "capital_qid": "Q9310",
+      "region": "asia",
+      "names": {
+        "fr": "Timor oriental",
+        "de": "Osttimor",
+        "es": "Timor Oriental",
+        "it": "Timor Est",
+        "pl": "Timor Wschodni",
+        "sv": "Östtimor",
+        "en": "Timor-Leste"
+      },
+      "capitals": {
+        "en": "Dili",
+        "fr": "Dili",
+        "de": "Dili",
+        "es": "Dili",
+        "it": "Dili",
+        "pl": "Dili",
+        "sv": "Dili"
+      }
+    },
+    {
+      "code": "TM",
+      "qid": "Q874",
+      "capital_qid": "Q23438",
+      "region": "asia",
+      "names": {
+        "en": "Turkmenistan",
+        "fr": "Turkménistan",
+        "de": "Turkmenistan",
+        "es": "Turkmenistán",
+        "it": "Turkmenistan",
+        "pl": "Turkmenistan",
+        "sv": "Turkmenistan"
+      },
+      "capitals": {
+        "pl": "Aszchabad",
+        "es": "Asjabad",
+        "it": "Aşgabat",
+        "sv": "Asjchabad",
+        "fr": "Achgabat",
+        "de": "Aşgabat",
+        "en": "Ashgabat"
+      }
+    },
+    {
+      "code": "TN",
+      "qid": "Q948",
+      "capital_qid": "Q3572",
+      "region": "africa",
+      "names": {
+        "es": "Túnez",
+        "de": "Tunesien",
+        "en": "Tunisia",
+        "fr": "Tunisie",
+        "sv": "Tunisien",
+        "it": "Tunisia",
+        "pl": "Tunezja"
+      },
+      "capitals": {
+        "de": "Tunis",
+        "fr": "Tunis",
+        "en": "Tunis",
+        "it": "Tunisi",
+        "es": "Túnez",
+        "pl": "Tunis",
+        "sv": "Tunis"
+      }
+    },
+    {
+      "code": "TO",
+      "qid": "Q678",
+      "capital_qid": "Q38834",
+      "region": "oceania",
+      "names": {
+        "en": "Tonga",
+        "fr": "Tonga",
+        "es": "Tonga",
+        "de": "Tonga",
+        "it": "Tonga",
+        "pl": "Tonga",
+        "sv": "Tonga"
+      },
+      "capitals": {
+        "pl": "Nukuʻalofa",
+        "es": "Nukualofa",
+        "sv": "Nuku'alofa",
+        "fr": "Nukuʻalofa",
+        "it": "Nukuʻalofa",
+        "de": "Nukuʻalofa",
+        "en": "Nukuʻalofa"
+      }
+    },
+    {
+      "code": "TT",
+      "qid": "Q754",
+      "capital_qid": "Q39178",
+      "region": "north-america",
+      "names": {
+        "en": "Trinidad and Tobago",
+        "de": "Trinidad und Tobago",
+        "fr": "Trinité-et-Tobago",
+        "es": "Trinidad y Tobago",
+        "it": "Trinidad e Tobago",
+        "pl": "Trynidad i Tobago",
+        "sv": "Trinidad och Tobago"
+      },
+      "capitals": {
+        "pl": "Port of Spain",
+        "es": "Puerto España",
+        "sv": "Port of Spain",
+        "fr": "Port-d'Espagne",
+        "it": "Port of Spain",
+        "de": "Port of Spain",
+        "en": "Port of Spain"
+      }
+    },
+    {
+      "code": "TW",
+      "qid": "Q865",
+      "capital_qid": "Q1867",
+      "region": "asia",
+      "names": {
+        "en": "Taiwan",
+        "fr": "Taïwan",
+        "es": "República de China",
+        "de": "Taiwan",
+        "it": "Taiwan",
+        "pl": "Republika Chińska",
+        "sv": "Taiwan"
+      },
+      "capitals": {
+        "en": "Taipei",
+        "de": "Taipeh",
+        "fr": "Taipei",
+        "es": "Taipéi",
+        "it": "Taipei",
+        "pl": "Tajpej",
+        "sv": "Taipei"
+      }
+    },
+    {
+      "code": "TZ",
+      "qid": "Q924",
+      "capital_qid": "Q3866",
+      "region": "africa",
+      "names": {
+        "en": "Tanzania",
+        "fr": "Tanzanie",
+        "de": "Tansania",
+        "es": "Tanzania",
+        "it": "Tanzania",
+        "pl": "Tanzania",
+        "sv": "Tanzania"
+      },
+      "capitals": {
+        "de": "Dodoma",
+        "en": "Dodoma",
+        "fr": "Dodoma",
+        "it": "Dodoma",
+        "es": "Dodoma",
+        "pl": "Dodoma",
+        "sv": "Dodoma"
+      }
+    },
+    {
+      "code": "UA",
+      "qid": "Q212",
+      "capital_qid": "Q1899",
+      "region": "europe",
+      "names": {
+        "es": "Ucrania",
+        "it": "Ucraina",
+        "de": "Ukraine",
+        "en": "Ukraine",
+        "fr": "Ukraine",
+        "sv": "Ukraina",
+        "pl": "Ukraina"
+      },
+      "capitals": {
+        "en": "Kyiv",
+        "fr": "Kiev",
+        "es": "Kiev",
+        "de": "Kiew",
+        "it": "Kiev",
+        "pl": "Kijów",
+        "sv": "Kiev"
+      }
+    },
+    {
+      "code": "UG",
+      "qid": "Q1036",
+      "capital_qid": "Q3894",
+      "region": "africa",
+      "names": {
+        "en": "Uganda",
+        "fr": "Ouganda",
+        "de": "Uganda",
+        "es": "Uganda",
+        "it": "Uganda",
+        "pl": "Uganda",
+        "sv": "Uganda"
+      },
+      "capitals": {
+        "de": "Kampala",
+        "fr": "Kampala",
+        "en": "Kampala",
+        "it": "Kampala",
+        "es": "Kampala",
+        "pl": "Kampala",
+        "sv": "Kampala"
+      }
+    },
+    {
+      "code": "US",
+      "qid": "Q30",
+      "capital_qid": "Q61",
+      "region": "north-america",
+      "names": {
+        "es": "Estados Unidos",
+        "de": "Vereinigte Staaten",
+        "en": "United States",
+        "fr": "États-Unis",
+        "sv": "USA",
+        "pl": "Stany Zjednoczone",
+        "it": "Stati Uniti d'America"
+      },
+      "capitals": {
+        "en": "Washington, D.C.",
+        "it": "Washington D.C.",
+        "de": "Washington, D.C.",
+        "fr": "Washington",
+        "es": "Washington D. C.",
+        "pl": "Waszyngton",
+        "sv": "Washington, D.C."
+      }
+    },
+    {
+      "code": "UY",
+      "qid": "Q77",
+      "capital_qid": "Q1335",
+      "region": "south-america",
+      "names": {
+        "es": "Uruguay",
+        "de": "Uruguay",
+        "en": "Uruguay",
+        "fr": "Uruguay",
+        "it": "Uruguay",
+        "pl": "Urugwaj",
+        "sv": "Uruguay"
+      },
+      "capitals": {
+        "es": "Montevideo",
+        "en": "Montevideo",
+        "fr": "Montevideo",
+        "it": "Montevideo",
+        "de": "Montevideo",
+        "pl": "Montevideo",
+        "sv": "Montevideo"
+      }
+    },
+    {
+      "code": "UZ",
+      "qid": "Q265",
+      "capital_qid": "Q269",
+      "region": "asia",
+      "names": {
+        "fr": "Ouzbékistan",
+        "en": "Uzbekistan",
+        "de": "Usbekistan",
+        "es": "Uzbekistán",
+        "it": "Uzbekistan",
+        "pl": "Uzbekistan",
+        "sv": "Uzbekistan"
+      },
+      "capitals": {
+        "fr": "Tachkent",
+        "en": "Tashkent",
+        "de": "Taschkent",
+        "it": "Tashkent",
+        "es": "Taskent",
+        "pl": "Taszkent",
+        "sv": "Tasjkent"
+      }
+    },
+    {
+      "code": "VC",
+      "qid": "Q757",
+      "capital_qid": "Q41474",
+      "region": "north-america",
+      "names": {
+        "en": "Saint Vincent and the Grenadines",
+        "de": "St. Vincent und die Grenadinen",
+        "it": "Saint Vincent e Grenadine",
+        "fr": "Saint-Vincent-et-les-Grenadines",
+        "es": "San Vicente y las Granadinas",
+        "pl": "Saint Vincent i Grenadyny",
+        "sv": "Saint Vincent och Grenadinerna"
+      },
+      "capitals": {
+        "pl": "Kingstown",
+        "es": "Kingstown",
+        "sv": "Kingstown",
+        "fr": "Kingstown",
+        "it": "Kingstown",
+        "de": "Kingstown",
+        "en": "Kingstown"
+      }
+    },
+    {
+      "code": "VE",
+      "qid": "Q717",
+      "capital_qid": "Q1533",
+      "region": "south-america",
+      "names": {
+        "es": "Venezuela",
+        "sv": "Venezuela",
+        "de": "Venezuela",
+        "en": "Venezuela",
+        "fr": "Venezuela",
+        "it": "Venezuela",
+        "pl": "Wenezuela"
+      },
+      "capitals": {
+        "fr": "Caracas",
+        "en": "Caracas",
+        "de": "Caracas",
+        "es": "Caracas",
+        "it": "Caracas",
+        "pl": "Caracas",
+        "sv": "Caracas"
+      }
+    },
+    {
+      "code": "VN",
+      "qid": "Q881",
+      "capital_qid": "Q1858",
+      "region": "asia",
+      "names": {
+        "es": "Vietnam",
+        "de": "Vietnam",
+        "en": "Vietnam",
+        "fr": "Vietnam",
+        "sv": "Vietnam",
+        "it": "Vietnam",
+        "pl": "Wietnam"
+      },
+      "capitals": {
+        "en": "Hanoi",
+        "fr": "Hanoï",
+        "de": "Hanoi",
+        "es": "Hanói",
+        "it": "Hanoi",
+        "pl": "Hanoi",
+        "sv": "Hanoi"
+      }
+    },
+    {
+      "code": "VU",
+      "qid": "Q686",
+      "capital_qid": "Q37806",
+      "region": "oceania",
+      "names": {
+        "en": "Vanuatu",
+        "it": "Vanuatu",
+        "fr": "Vanuatu",
+        "es": "Vanuatu",
+        "de": "Vanuatu",
+        "pl": "Vanuatu",
+        "sv": "Vanuatu"
+      },
+      "capitals": {
+        "pl": "Port Vila",
+        "es": "Port Vila",
+        "sv": "Port Vila",
+        "fr": "Port-Vila",
+        "it": "Port Vila",
+        "de": "Port Vila",
+        "en": "Port Vila"
+      }
+    },
+    {
+      "code": "WS",
+      "qid": "Q683",
+      "capital_qid": "Q36260",
+      "region": "oceania",
+      "names": {
+        "en": "Samoa",
+        "fr": "Samoa",
+        "es": "Samoa",
+        "de": "Samoa",
+        "it": "Samoa",
+        "pl": "Samoa",
+        "sv": "Samoa"
+      },
+      "capitals": {
+        "pl": "Apia",
+        "es": "Apia",
+        "sv": "Apia",
+        "fr": "Apia",
+        "it": "Apia",
+        "de": "Apia",
+        "en": "Apia"
+      }
+    },
+    {
+      "code": "YU",
+      "qid": "Q36704",
+      "capital_qid": "Q3711",
+      "region": "europe",
+      "names": {
+        "pl": "Jugosławia",
+        "sv": "Jugoslavien",
+        "fr": "Yougoslavie",
+        "it": "Jugoslavia",
+        "de": "Jugoslawien",
+        "en": "Yugoslavia",
+        "es": "Yugoslavia"
+      },
+      "capitals": {
+        "en": "Belgrade",
+        "fr": "Belgrade",
+        "de": "Belgrad",
+        "es": "Belgrado",
+        "it": "Belgrado",
+        "pl": "Belgrad",
+        "sv": "Belgrad"
+      }
+    },
+    {
+      "code": "ZM",
+      "qid": "Q953",
+      "capital_qid": "Q3881",
+      "region": "africa",
+      "names": {
+        "en": "Zambia",
+        "fr": "Zambie",
+        "de": "Sambia",
+        "es": "Zambia",
+        "it": "Zambia",
+        "pl": "Zambia",
+        "sv": "Zambia"
+      },
+      "capitals": {
+        "de": "Lusaka",
+        "fr": "Lusaka",
+        "en": "Lusaka",
+        "it": "Lusaka",
+        "es": "Lusaka",
+        "pl": "Lusaka",
+        "sv": "Lusaka"
+      }
+    },
+    {
+      "code": "ZW",
+      "qid": "Q954",
+      "capital_qid": "Q3921",
+      "region": "africa",
+      "names": {
+        "en": "Zimbabwe",
+        "fr": "Zimbabwe",
+        "de": "Simbabwe",
+        "sv": "Zimbabwe",
+        "es": "Zimbabue",
+        "it": "Zimbabwe",
+        "pl": "Zimbabwe"
+      },
+      "capitals": {
+        "de": "Harare",
+        "fr": "Harare",
+        "en": "Harare",
+        "it": "Harare",
+        "es": "Harare",
+        "pl": "Harare",
+        "sv": "Harare"
+      }
+    }
+  ],
+  "elements": [
+    {
+      "number": 1,
+      "symbol": "H",
+      "qid": "Q556",
+      "names": {
+        "en": "hydrogen",
+        "it": "idrogeno",
+        "fr": "hydrogène",
+        "de": "Wasserstoff",
+        "pl": "wodór",
+        "es": "hidrógeno",
+        "sv": "väte"
+      }
+    },
+    {
+      "number": 2,
+      "symbol": "He",
+      "qid": "Q560",
+      "names": {
+        "en": "helium",
+        "it": "elio",
+        "fr": "hélium",
+        "de": "Helium",
+        "pl": "hel",
+        "es": "helio",
+        "sv": "helium"
+      }
+    },
+    {
+      "number": 3,
+      "symbol": "Li",
+      "qid": "Q568",
+      "names": {
+        "de": "Lithium",
+        "fr": "lithium",
+        "en": "lithium",
+        "it": "litio",
+        "pl": "lit",
+        "es": "litio",
+        "sv": "litium"
+      }
+    },
+    {
+      "number": 4,
+      "symbol": "Be",
+      "qid": "Q569",
+      "names": {
+        "de": "Beryllium",
+        "fr": "béryllium",
+        "en": "beryllium",
+        "it": "berillio",
+        "pl": "beryl",
+        "es": "berilio",
+        "sv": "beryllium"
+      }
+    },
+    {
+      "number": 5,
+      "symbol": "B",
+      "qid": "Q618",
+      "names": {
+        "en": "boron",
+        "fr": "bore",
+        "it": "boro",
+        "de": "Bor",
+        "pl": "bor",
+        "es": "boro",
+        "sv": "bor"
+      }
+    },
+    {
+      "number": 6,
+      "symbol": "C",
+      "qid": "Q623",
+      "names": {
+        "it": "carbonio",
+        "fr": "carbone",
+        "es": "carbono",
+        "pl": "węgiel",
+        "de": "Kohlenstoff",
+        "sv": "kol",
+        "en": "carbon"
+      }
+    },
+    {
+      "number": 7,
+      "symbol": "N",
+      "qid": "Q627",
+      "names": {
+        "en": "nitrogen",
+        "fr": "azote",
+        "it": "azoto",
+        "de": "Stickstoff",
+        "es": "nitrógeno",
+        "pl": "azot",
+        "sv": "kväve"
+      }
+    },
+    {
+      "number": 8,
+      "symbol": "O",
+      "qid": "Q629",
+      "names": {
+        "en": "oxygen",
+        "fr": "oxygène",
+        "pl": "tlen",
+        "it": "ossigeno",
+        "de": "Sauerstoff",
+        "es": "oxígeno",
+        "sv": "syre"
+      }
+    },
+    {
+      "number": 9,
+      "symbol": "F",
+      "qid": "Q650",
+      "names": {
+        "en": "fluorine",
+        "it": "fluoro",
+        "fr": "fluor",
+        "de": "Fluor",
+        "es": "flúor",
+        "pl": "fluor",
+        "sv": "fluor"
+      }
+    },
+    {
+      "number": 10,
+      "symbol": "Ne",
+      "qid": "Q654",
+      "names": {
+        "en": "neon",
+        "it": "neon",
+        "fr": "néon",
+        "de": "Neon",
+        "es": "neón",
+        "pl": "neon",
+        "sv": "neon"
+      }
+    },
+    {
+      "number": 11,
+      "symbol": "Na",
+      "qid": "Q658",
+      "names": {
+        "en": "sodium",
+        "it": "sodio",
+        "fr": "sodium",
+        "de": "Natrium",
+        "es": "sodio",
+        "pl": "sód",
+        "sv": "natrium"
+      }
+    },
+    {
+      "number": 12,
+      "symbol": "Mg",
+      "qid": "Q660",
+      "names": {
+        "en": "magnesium",
+        "it": "magnesio",
+        "de": "Magnesium",
+        "fr": "magnésium",
+        "es": "magnesio",
+        "pl": "magnez",
+        "sv": "magnesium"
+      }
+    },
+    {
+      "number": 13,
+      "symbol": "Al",
+      "qid": "Q663",
+      "names": {
+        "en": "aluminium",
+        "it": "alluminio",
+        "fr": "aluminium",
+        "de": "Aluminium",
+        "es": "aluminio",
+        "pl": "glin",
+        "sv": "aluminium"
+      }
+    },
+    {
+      "number": 14,
+      "symbol": "Si",
+      "qid": "Q670",
+      "names": {
+        "en": "silicon",
+        "it": "silicio",
+        "es": "silicio",
+        "pl": "krzem",
+        "fr": "silicium",
+        "de": "Silicium",
+        "sv": "kisel"
+      }
+    },
+    {
+      "number": 15,
+      "symbol": "P",
+      "qid": "Q674",
+      "names": {
+        "en": "phosphorus",
+        "it": "fosforo",
+        "de": "Phosphor",
+        "fr": "phosphore",
+        "es": "fósforo",
+        "pl": "fosfor",
+        "sv": "fosfor"
+      }
+    },
+    {
+      "number": 16,
+      "symbol": "S",
+      "qid": "Q682",
+      "names": {
+        "en": "sulfur",
+        "it": "zolfo",
+        "fr": "soufre",
+        "de": "Schwefel",
+        "es": "azufre",
+        "pl": "siarka",
+        "sv": "svavel"
+      }
+    },
+    {
+      "number": 17,
+      "symbol": "Cl",
+      "qid": "Q688",
+      "names": {
+        "en": "chlorine",
+        "it": "cloro",
+        "fr": "chlore",
+        "de": "Chlor",
+        "es": "cloro",
+        "pl": "chlor",
+        "sv": "klor"
+      }
+    },
+    {
+      "number": 18,
+      "symbol": "Ar",
+      "qid": "Q696",
+      "names": {
+        "en": "argon",
+        "it": "argon",
+        "fr": "argon",
+        "de": "Argon",
+        "pl": "argon",
+        "es": "argón",
+        "sv": "argon"
+      }
+    },
+    {
+      "number": 19,
+      "symbol": "K",
+      "qid": "Q703",
+      "names": {
+        "en": "potassium",
+        "it": "potassio",
+        "fr": "potassium",
+        "de": "Kalium",
+        "es": "potasio",
+        "pl": "potas",
+        "sv": "kalium"
+      }
+    },
+    {
+      "number": 20,
+      "symbol": "Ca",
+      "qid": "Q706",
+      "names": {
+        "en": "calcium",
+        "it": "calcio",
+        "fr": "calcium",
+        "de": "Calcium",
+        "pl": "wapń",
+        "es": "calcio",
+        "sv": "kalcium"
+      }
+    },
+    {
+      "number": 21,
+      "symbol": "Sc",
+      "qid": "Q713",
+      "names": {
+        "en": "scandium",
+        "it": "scandio",
+        "fr": "scandium",
+        "de": "Scandium",
+        "es": "escandio",
+        "pl": "skand",
+        "sv": "skandium"
+      }
+    },
+    {
+      "number": 22,
+      "symbol": "Ti",
+      "qid": "Q716",
+      "names": {
+        "en": "titanium",
+        "it": "titanio",
+        "fr": "titane",
+        "de": "Titan",
+        "es": "titanio",
+        "pl": "tytan",
+        "sv": "titan"
+      }
+    },
+    {
+      "number": 23,
+      "symbol": "V",
+      "qid": "Q722",
+      "names": {
+        "en": "vanadium",
+        "it": "vanadio",
+        "fr": "vanadium",
+        "de": "Vanadium",
+        "es": "vanadio",
+        "pl": "wanad",
+        "sv": "vanadin"
+      }
+    },
+    {
+      "number": 24,
+      "symbol": "Cr",
+      "qid": "Q725",
+      "names": {
+        "en": "chromium",
+        "it": "cromo",
+        "de": "Chrom",
+        "fr": "chrome",
+        "es": "cromo",
+        "pl": "chrom",
+        "sv": "krom"
+      }
+    },
+    {
+      "number": 25,
+      "symbol": "Mn",
+      "qid": "Q731",
+      "names": {
+        "en": "manganese",
+        "it": "manganese",
+        "de": "Mangan",
+        "fr": "manganèse",
+        "es": "manganeso",
+        "pl": "mangan",
+        "sv": "mangan"
+      }
+    },
+    {
+      "number": 26,
+      "symbol": "Fe",
+      "qid": "Q677",
+      "names": {
+        "fr": "fer",
+        "it": "ferro",
+        "en": "iron",
+        "es": "hierro",
+        "de": "Eisen",
+        "pl": "żelazo",
+        "sv": "järn"
+      }
+    },
+    {
+      "number": 27,
+      "symbol": "Co",
+      "qid": "Q740",
+      "names": {
+        "en": "cobalt",
+        "it": "cobalto",
+        "de": "Cobalt",
+        "fr": "cobalt",
+        "es": "cobalto",
+        "pl": "kobalt",
+        "sv": "kobolt"
+      }
+    },
+    {
+      "number": 28,
+      "symbol": "Ni",
+      "qid": "Q744",
+      "names": {
+        "it": "nichel",
+        "de": "Nickel",
+        "fr": "nickel",
+        "es": "níquel",
+        "pl": "nikiel",
+        "sv": "nickel",
+        "en": "nickel"
+      }
+    },
+    {
+      "number": 29,
+      "symbol": "Cu",
+      "qid": "Q753",
+      "names": {
+        "en": "copper",
+        "it": "rame",
+        "de": "Kupfer",
+        "fr": "cuivre",
+        "es": "cobre",
+        "pl": "miedź",
+        "sv": "koppar"
+      }
+    },
+    {
+      "number": 30,
+      "symbol": "Zn",
+      "qid": "Q758",
+      "names": {
+        "en": "zinc",
+        "it": "zinco",
+        "de": "Zink",
+        "fr": "zinc",
+        "es": "zinc",
+        "pl": "cynk",
+        "sv": "zink"
+      }
+    },
+    {
+      "number": 31,
+      "symbol": "Ga",
+      "qid": "Q861",
+      "names": {
+        "en": "gallium",
+        "fr": "gallium",
+        "it": "gallio",
+        "de": "Gallium",
+        "es": "galio",
+        "pl": "gal",
+        "sv": "gallium"
+      }
+    },
+    {
+      "number": 32,
+      "symbol": "Ge",
+      "qid": "Q867",
+      "names": {
+        "en": "germanium",
+        "fr": "germanium",
+        "it": "germanio",
+        "de": "Germanium",
+        "es": "germanio",
+        "pl": "german",
+        "sv": "germanium"
+      }
+    },
+    {
+      "number": 33,
+      "symbol": "As",
+      "qid": "Q871",
+      "names": {
+        "en": "arsenic",
+        "de": "Arsen",
+        "fr": "arsenic",
+        "it": "arsenico",
+        "es": "arsénico",
+        "pl": "arsen",
+        "sv": "arsenik"
+      }
+    },
+    {
+      "number": 34,
+      "symbol": "Se",
+      "qid": "Q876",
+      "names": {
+        "en": "selenium",
+        "fr": "sélénium",
+        "it": "selenio",
+        "de": "Selen",
+        "es": "selenio",
+        "pl": "selen",
+        "sv": "selen"
+      }
+    },
+    {
+      "number": 35,
+      "symbol": "Br",
+      "qid": "Q879",
+      "names": {
+        "en": "bromine",
+        "fr": "brome",
+        "it": "bromo",
+        "de": "Brom",
+        "es": "bromo",
+        "pl": "brom",
+        "sv": "brom"
+      }
+    },
+    {
+      "number": 36,
+      "symbol": "Kr",
+      "qid": "Q888",
+      "names": {
+        "en": "krypton",
+        "fr": "krypton",
+        "it": "kripton",
+        "de": "Krypton",
+        "es": "kriptón",
+        "pl": "krypton",
+        "sv": "krypton"
+      }
+    },
+    {
+      "number": 37,
+      "symbol": "Rb",
+      "qid": "Q895",
+      "names": {
+        "fr": "rubidium",
+        "it": "rubidio",
+        "en": "rubidium",
+        "pl": "rubid",
+        "de": "Rubidium",
+        "es": "rubidio",
+        "sv": "rubidium"
+      }
+    },
+    {
+      "number": 38,
+      "symbol": "Sr",
+      "qid": "Q938",
+      "names": {
+        "fr": "strontium",
+        "en": "strontium",
+        "it": "stronzio",
+        "pl": "stront",
+        "de": "Strontium",
+        "es": "estroncio",
+        "sv": "strontium"
+      }
+    },
+    {
+      "number": 39,
+      "symbol": "Y",
+      "qid": "Q941",
+      "names": {
+        "en": "yttrium",
+        "fr": "yttrium",
+        "it": "ittrio",
+        "de": "Yttrium",
+        "es": "itrio",
+        "pl": "itr",
+        "sv": "yttrium"
+      }
+    },
+    {
+      "number": 40,
+      "symbol": "Zr",
+      "qid": "Q1038",
+      "names": {
+        "en": "zirconium",
+        "fr": "zirconium",
+        "it": "zirconio",
+        "de": "Zirconium",
+        "es": "circonio",
+        "pl": "cyrkon",
+        "sv": "zirkonium"
+      }
+    },
+    {
+      "number": 41,
+      "symbol": "Nb",
+      "qid": "Q1046",
+      "names": {
+        "en": "niobium",
+        "fr": "niobium",
+        "it": "niobio",
+        "de": "Niob",
+        "sv": "niob",
+        "es": "niobio",
+        "pl": "niob"
+      }
+    },
+    {
+      "number": 42,
+      "symbol": "Mo",
+      "qid": "Q1053",
+      "names": {
+        "en": "molybdenum",
+        "fr": "molybdène",
+        "it": "molibdeno",
+        "de": "Molybdän",
+        "sv": "molybden",
+        "es": "molibdeno",
+        "pl": "molibden"
+      }
+    },
+    {
+      "number": 43,
+      "symbol": "Tc",
+      "qid": "Q1054",
+      "names": {
+        "en": "technetium",
+        "it": "tecnezio",
+        "fr": "technétium",
+        "de": "Technetium",
+        "pl": "technet",
+        "sv": "teknetium",
+        "es": "tecnecio"
+      }
+    },
+    {
+      "number": 44,
+      "symbol": "Ru",
+      "qid": "Q1086",
+      "names": {
+        "en": "ruthenium",
+        "fr": "ruthénium",
+        "it": "rutenio",
+        "de": "Ruthenium",
+        "sv": "rutenium",
+        "es": "rutenio",
+        "pl": "ruten"
+      }
+    },
+    {
+      "number": 45,
+      "symbol": "Rh",
+      "qid": "Q1087",
+      "names": {
+        "fr": "rhodium",
+        "it": "rodio",
+        "en": "rhodium",
+        "de": "Rhodium",
+        "sv": "rodium",
+        "es": "rodio",
+        "pl": "rod"
+      }
+    },
+    {
+      "number": 46,
+      "symbol": "Pd",
+      "qid": "Q1089",
+      "names": {
+        "de": "Palladium",
+        "fr": "palladium",
+        "it": "palladio",
+        "en": "palladium",
+        "sv": "palladium",
+        "pl": "pallad",
+        "es": "paladio"
+      }
+    },
+    {
+      "number": 47,
+      "symbol": "Ag",
+      "qid": "Q1090",
+      "names": {
+        "de": "Silber",
+        "fr": "argent",
+        "en": "silver",
+        "it": "argento",
+        "es": "plata",
+        "sv": "silver",
+        "pl": "srebro"
+      }
+    },
+    {
+      "number": 48,
+      "symbol": "Cd",
+      "qid": "Q1091",
+      "names": {
+        "de": "Cadmium",
+        "fr": "cadmium",
+        "it": "cadmio",
+        "en": "cadmium",
+        "sv": "kadmium",
+        "pl": "kadm",
+        "es": "cadmio"
+      }
+    },
+    {
+      "number": 49,
+      "symbol": "In",
+      "qid": "Q1094",
+      "names": {
+        "fr": "indium",
+        "de": "Indium",
+        "it": "indio",
+        "en": "indium",
+        "sv": "indium",
+        "es": "indio",
+        "pl": "ind"
+      }
+    },
+    {
+      "number": 50,
+      "symbol": "Sn",
+      "qid": "Q1096",
+      "names": {
+        "de": "Zinn",
+        "fr": "étain",
+        "en": "tin",
+        "it": "stagno",
+        "es": "estaño",
+        "sv": "tenn",
+        "pl": "cyna"
+      }
+    },
+    {
+      "number": 51,
+      "symbol": "Sb",
+      "qid": "Q1099",
+      "names": {
+        "fr": "antimoine",
+        "it": "antimonio",
+        "en": "antimony",
+        "es": "antimonio",
+        "sv": "antimon",
+        "de": "Antimon",
+        "pl": "antymon"
+      }
+    },
+    {
+      "number": 52,
+      "symbol": "Te",
+      "qid": "Q1100",
+      "names": {
+        "fr": "tellure",
+        "en": "tellurium",
+        "it": "tellurio",
+        "es": "telurio",
+        "sv": "tellur",
+        "de": "Tellur",
+        "pl": "tellur"
+      }
+    },
+    {
+      "number": 53,
+      "symbol": "I",
+      "qid": "Q1103",
+      "names": {
+        "fr": "iode",
+        "en": "iodine",
+        "it": "iodio",
+        "de": "Iod",
+        "es": "yodo",
+        "pl": "jod",
+        "sv": "jod"
+      }
+    },
+    {
+      "number": 54,
+      "symbol": "Xe",
+      "qid": "Q1106",
+      "names": {
+        "fr": "xénon",
+        "it": "xeno",
+        "en": "xenon",
+        "sv": "xenon",
+        "de": "Xenon",
+        "pl": "ksenon",
+        "es": "xenón"
+      }
+    },
+    {
+      "number": 55,
+      "symbol": "Cs",
+      "qid": "Q1108",
+      "names": {
+        "fr": "césium",
+        "it": "cesio",
+        "en": "caesium",
+        "sv": "cesium",
+        "de": "Caesium",
+        "es": "cesio",
+        "pl": "cez"
+      }
+    },
+    {
+      "number": 56,
+      "symbol": "Ba",
+      "qid": "Q1112",
+      "names": {
+        "fr": "baryum",
+        "en": "barium",
+        "it": "bario",
+        "sv": "barium",
+        "de": "Barium",
+        "es": "bario",
+        "pl": "bar"
+      }
+    },
+    {
+      "number": 57,
+      "symbol": "La",
+      "qid": "Q1801",
+      "names": {
+        "fr": "lanthane",
+        "en": "lanthanum",
+        "it": "lantanio",
+        "es": "lantano",
+        "de": "Lanthan",
+        "pl": "lantan",
+        "sv": "lantan"
+      }
+    },
+    {
+      "number": 58,
+      "symbol": "Ce",
+      "qid": "Q1385",
+      "names": {
+        "de": "Cer",
+        "en": "cerium",
+        "fr": "cérium",
+        "it": "cerio",
+        "es": "cerio",
+        "pl": "cer",
+        "sv": "cerium"
+      }
+    },
+    {
+      "number": 59,
+      "symbol": "Pr",
+      "qid": "Q1386",
+      "names": {
+        "de": "Praseodym",
+        "en": "praseodymium",
+        "fr": "praséodyme",
+        "it": "praseodimio",
+        "es": "praseodimio",
+        "pl": "prazeodym",
+        "sv": "praseodym"
+      }
+    },
+    {
+      "number": 60,
+      "symbol": "Nd",
+      "qid": "Q1388",
+      "names": {
+        "de": "Neodym",
+        "en": "neodymium",
+        "fr": "néodyme",
+        "it": "neodimio",
+        "es": "neodimio",
+        "pl": "neodym",
+        "sv": "neodym"
+      }
+    },
+    {
+      "number": 61,
+      "symbol": "Pm",
+      "qid": "Q1809",
+      "names": {
+        "fr": "prométhium",
+        "en": "promethium",
+        "it": "promezio",
+        "es": "prometio",
+        "de": "Promethium",
+        "pl": "promet",
+        "sv": "prometium"
+      }
+    },
+    {
+      "number": 62,
+      "symbol": "Sm",
+      "qid": "Q1819",
+      "names": {
+        "fr": "samarium",
+        "it": "samario",
+        "en": "samarium",
+        "de": "Samarium",
+        "es": "samario",
+        "pl": "samar",
+        "sv": "samarium"
+      }
+    },
+    {
+      "number": 63,
+      "symbol": "Eu",
+      "qid": "Q1396",
+      "names": {
+        "de": "Europium",
+        "en": "europium",
+        "fr": "europium",
+        "it": "europio",
+        "es": "europio",
+        "pl": "europ",
+        "sv": "europium"
+      }
+    },
+    {
+      "number": 64,
+      "symbol": "Gd",
+      "qid": "Q1832",
+      "names": {
+        "fr": "gadolinium",
+        "it": "gadolinio",
+        "en": "gadolinium",
+        "de": "Gadolinium",
+        "es": "gadolinio",
+        "pl": "gadolin",
+        "sv": "gadolinium"
+      }
+    },
+    {
+      "number": 65,
+      "symbol": "Tb",
+      "qid": "Q1838",
+      "names": {
+        "fr": "terbium",
+        "it": "terbio",
+        "en": "terbium",
+        "de": "Terbium",
+        "es": "terbio",
+        "pl": "terb",
+        "sv": "terbium"
+      }
+    },
+    {
+      "number": 66,
+      "symbol": "Dy",
+      "qid": "Q1843",
+      "names": {
+        "fr": "dysprosium",
+        "en": "dysprosium",
+        "de": "Dysprosium",
+        "es": "disprosio",
+        "it": "disprosio",
+        "pl": "dysproz",
+        "sv": "dysprosium"
+      }
+    },
+    {
+      "number": 67,
+      "symbol": "Ho",
+      "qid": "Q1846",
+      "names": {
+        "fr": "holmium",
+        "en": "holmium",
+        "de": "Holmium",
+        "es": "holmio",
+        "it": "olmio",
+        "pl": "holm",
+        "sv": "holmium"
+      }
+    },
+    {
+      "number": 68,
+      "symbol": "Er",
+      "qid": "Q1849",
+      "names": {
+        "fr": "erbium",
+        "it": "erbio",
+        "en": "erbium",
+        "de": "Erbium",
+        "es": "erbio",
+        "pl": "erb",
+        "sv": "erbium"
+      }
+    },
+    {
+      "number": 69,
+      "symbol": "Tm",
+      "qid": "Q1853",
+      "names": {
+        "fr": "thulium",
+        "de": "Thulium",
+        "en": "thulium",
+        "es": "tulio",
+        "it": "tulio",
+        "pl": "tul",
+        "sv": "tulium"
+      }
+    },
+    {
+      "number": 70,
+      "symbol": "Yb",
+      "qid": "Q1855",
+      "names": {
+        "fr": "ytterbium",
+        "it": "itterbio",
+        "en": "ytterbium",
+        "de": "Ytterbium",
+        "es": "iterbio",
+        "pl": "iterb",
+        "sv": "ytterbium"
+      }
+    },
+    {
+      "number": 71,
+      "symbol": "Lu",
+      "qid": "Q1857",
+      "names": {
+        "fr": "lutécium",
+        "en": "lutetium",
+        "de": "Lutetium",
+        "es": "lutecio",
+        "it": "lutezio",
+        "pl": "lutet",
+        "sv": "lutetium"
+      }
+    },
+    {
+      "number": 72,
+      "symbol": "Hf",
+      "qid": "Q1119",
+      "names": {
+        "fr": "hafnium",
+        "en": "hafnium",
+        "it": "afnio",
+        "sv": "hafnium",
+        "de": "Hafnium",
+        "pl": "hafn",
+        "es": "hafnio"
+      }
+    },
+    {
+      "number": 73,
+      "symbol": "Ta",
+      "qid": "Q1123",
+      "names": {
+        "fr": "tantale",
+        "en": "tantalum",
+        "sv": "tantal",
+        "de": "Tantal",
+        "pl": "tantal",
+        "es": "tántalo",
+        "it": "tantalio"
+      }
+    },
+    {
+      "number": 74,
+      "symbol": "W",
+      "qid": "Q743",
+      "names": {
+        "en": "tungsten",
+        "es": "wolframio",
+        "fr": "tungstène",
+        "it": "tungsteno",
+        "de": "Wolfram",
+        "pl": "wolfram",
+        "sv": "volfram"
+      }
+    },
+    {
+      "number": 75,
+      "symbol": "Re",
+      "qid": "Q737",
+      "names": {
+        "en": "rhenium",
+        "it": "renio",
+        "fr": "rhénium",
+        "es": "renio",
+        "sv": "rhenium",
+        "de": "Rhenium",
+        "pl": "ren"
+      }
+    },
+    {
+      "number": 76,
+      "symbol": "Os",
+      "qid": "Q751",
+      "names": {
+        "en": "osmium",
+        "fr": "osmium",
+        "it": "osmio",
+        "es": "osmio",
+        "de": "Osmium",
+        "sv": "osmium",
+        "pl": "osm"
+      }
+    },
+    {
+      "number": 77,
+      "symbol": "Ir",
+      "qid": "Q877",
+      "names": {
+        "en": "iridium",
+        "it": "iridio",
+        "fr": "iridium",
+        "de": "Iridium",
+        "es": "iridio",
+        "sv": "iridium",
+        "pl": "iryd"
+      }
+    },
+    {
+      "number": 78,
+      "symbol": "Pt",
+      "qid": "Q880",
+      "names": {
+        "en": "platinum",
+        "it": "platino",
+        "fr": "platine",
+        "es": "platino",
+        "de": "Platin",
+        "pl": "platyna",
+        "sv": "platina"
+      }
+    },
+    {
+      "number": 79,
+      "symbol": "Au",
+      "qid": "Q897",
+      "names": {
+        "en": "gold",
+        "fr": "or",
+        "de": "Gold",
+        "pl": "złoto",
+        "it": "oro",
+        "es": "oro",
+        "sv": "guld"
+      }
+    },
+    {
+      "number": 80,
+      "symbol": "Hg",
+      "qid": "Q925",
+      "names": {
+        "fr": "mercure",
+        "it": "mercurio",
+        "es": "mercurio",
+        "de": "Quecksilber",
+        "pl": "rtęć",
+        "sv": "kvicksilver",
+        "en": "mercury"
+      }
+    },
+    {
+      "number": 81,
+      "symbol": "Tl",
+      "qid": "Q932",
+      "names": {
+        "en": "thallium",
+        "pl": "tal",
+        "fr": "thallium",
+        "it": "tallio",
+        "es": "talio",
+        "de": "Thallium",
+        "sv": "tallium"
+      }
+    },
+    {
+      "number": 82,
+      "symbol": "Pb",
+      "qid": "Q708",
+      "names": {
+        "de": "Blei",
+        "en": "lead",
+        "fr": "plomb",
+        "it": "piombo",
+        "es": "plomo",
+        "pl": "ołów",
+        "sv": "bly"
+      }
+    },
+    {
+      "number": 83,
+      "symbol": "Bi",
+      "qid": "Q942",
+      "names": {
+        "en": "bismuth",
+        "fr": "bismuth",
+        "it": "bismuto",
+        "es": "bismuto",
+        "de": "Bismut",
+        "pl": "bizmut",
+        "sv": "vismut"
+      }
+    },
+    {
+      "number": 84,
+      "symbol": "Po",
+      "qid": "Q979",
+      "names": {
+        "en": "polonium",
+        "fr": "polonium",
+        "it": "polonio",
+        "es": "polonio",
+        "de": "Polonium",
+        "pl": "polon",
+        "sv": "polonium"
+      }
+    },
+    {
+      "number": 85,
+      "symbol": "At",
+      "qid": "Q999",
+      "names": {
+        "en": "astatine",
+        "it": "astato",
+        "fr": "astate",
+        "de": "Astat",
+        "es": "ástato",
+        "pl": "astat",
+        "sv": "astat"
+      }
+    },
+    {
+      "number": 86,
+      "symbol": "Rn",
+      "qid": "Q1133",
+      "names": {
+        "fr": "radon",
+        "en": "radon",
+        "de": "Radon",
+        "it": "radon",
+        "es": "radón",
+        "pl": "radon",
+        "sv": "radon"
+      }
+    },
+    {
+      "number": 87,
+      "symbol": "Fr",
+      "qid": "Q671",
+      "names": {
+        "fr": "francium",
+        "en": "francium",
+        "es": "francio",
+        "de": "Francium",
+        "it": "francio",
+        "pl": "frans",
+        "sv": "francium"
+      }
+    },
+    {
+      "number": 88,
+      "symbol": "Ra",
+      "qid": "Q1128",
+      "names": {
+        "fr": "radium",
+        "en": "radium",
+        "de": "Radium",
+        "it": "radio",
+        "es": "radio",
+        "pl": "rad",
+        "sv": "radium"
+      }
+    },
+    {
+      "number": 89,
+      "symbol": "Ac",
+      "qid": "Q1121",
+      "names": {
+        "fr": "actinium",
+        "en": "actinium",
+        "it": "attinio",
+        "de": "Actinium",
+        "es": "actinio",
+        "sv": "aktinium",
+        "pl": "aktyn"
+      }
+    },
+    {
+      "number": 90,
+      "symbol": "Th",
+      "qid": "Q1115",
+      "names": {
+        "fr": "thorium",
+        "en": "thorium",
+        "es": "torio",
+        "de": "Thorium",
+        "it": "torio",
+        "pl": "tor",
+        "sv": "torium"
+      }
+    },
+    {
+      "number": 91,
+      "symbol": "Pa",
+      "qid": "Q1109",
+      "names": {
+        "fr": "protactinium",
+        "en": "protactinium",
+        "de": "Protactinium",
+        "it": "protoattinio",
+        "es": "protactinio",
+        "pl": "protaktyn",
+        "sv": "protaktinium"
+      }
+    },
+    {
+      "number": 92,
+      "symbol": "U",
+      "qid": "Q1098",
+      "names": {
+        "fr": "uranium",
+        "en": "uranium",
+        "de": "Uran",
+        "it": "uranio",
+        "es": "uranio",
+        "pl": "uran",
+        "sv": "uran"
+      }
+    },
+    {
+      "number": 93,
+      "symbol": "Np",
+      "qid": "Q1105",
+      "names": {
+        "fr": "neptunium",
+        "en": "neptunium",
+        "de": "Neptunium",
+        "it": "nettunio",
+        "sv": "neptunium",
+        "es": "neptunio",
+        "pl": "neptun"
+      }
+    },
+    {
+      "number": 94,
+      "symbol": "Pu",
+      "qid": "Q1102",
+      "names": {
+        "fr": "plutonium",
+        "en": "plutonium",
+        "es": "plutonio",
+        "de": "Plutonium",
+        "it": "plutonio",
+        "pl": "pluton",
+        "sv": "plutonium"
+      }
+    },
+    {
+      "number": 95,
+      "symbol": "Am",
+      "qid": "Q1872",
+      "names": {
+        "fr": "américium",
+        "en": "americium",
+        "de": "Americium",
+        "es": "americio",
+        "it": "americio",
+        "pl": "ameryk",
+        "sv": "americium"
+      }
+    },
+    {
+      "number": 96,
+      "symbol": "Cm",
+      "qid": "Q1876",
+      "names": {
+        "fr": "curium",
+        "en": "curium",
+        "de": "Curium",
+        "es": "curio",
+        "it": "curio",
+        "pl": "kiur",
+        "sv": "curium"
+      }
+    },
+    {
+      "number": 97,
+      "symbol": "Bk",
+      "qid": "Q1882",
+      "names": {
+        "fr": "berkélium",
+        "en": "berkelium",
+        "de": "Berkelium",
+        "es": "berkelio",
+        "it": "berkelio",
+        "pl": "berkel",
+        "sv": "berkelium"
+      }
+    },
+    {
+      "number": 98,
+      "symbol": "Cf",
+      "qid": "Q1888",
+      "names": {
+        "fr": "californium",
+        "en": "californium",
+        "de": "Californium",
+        "es": "californio",
+        "it": "californio",
+        "pl": "kaliforn",
+        "sv": "californium"
+      }
+    },
+    {
+      "number": 99,
+      "symbol": "Es",
+      "qid": "Q1892",
+      "names": {
+        "fr": "einsteinium",
+        "en": "einsteinium",
+        "es": "einstenio",
+        "de": "Einsteinium",
+        "it": "einsteinio",
+        "pl": "einstein",
+        "sv": "einsteinium"
+      }
+    },
+    {
+      "number": 100,
+      "symbol": "Fm",
+      "qid": "Q1896",
+      "names": {
+        "fr": "fermium",
+        "en": "fermium",
+        "de": "Fermium",
+        "es": "fermio",
+        "it": "fermio",
+        "pl": "ferm",
+        "sv": "fermium"
+      }
+    },
+    {
+      "number": 101,
+      "symbol": "Md",
+      "qid": "Q1898",
+      "names": {
+        "fr": "mendélévium",
+        "en": "mendelevium",
+        "de": "Mendelevium",
+        "es": "mendelevio",
+        "it": "mendelevio",
+        "pl": "mendelew",
+        "sv": "mendelevium"
+      }
+    },
+    {
+      "number": 102,
+      "symbol": "No",
+      "qid": "Q1901",
+      "names": {
+        "fr": "nobélium",
+        "de": "Nobelium",
+        "es": "nobelio",
+        "it": "nobelio",
+        "pl": "nobel",
+        "sv": "nobelium",
+        "en": "nobelium"
+      }
+    },
+    {
+      "number": 103,
+      "symbol": "Lr",
+      "qid": "Q1905",
+      "names": {
+        "fr": "lawrencium",
+        "de": "Lawrencium",
+        "en": "lawrencium",
+        "es": "lawrencio",
+        "it": "laurenzio",
+        "pl": "lorens",
+        "sv": "lawrencium"
+      }
+    },
+    {
+      "number": 104,
+      "symbol": "Rf",
+      "qid": "Q1226",
+      "names": {
+        "en": "rutherfordium",
+        "fr": "rutherfordium",
+        "sv": "rutherfordium",
+        "de": "Rutherfordium",
+        "es": "rutherfordio",
+        "it": "rutherfordio",
+        "pl": "rutherford"
+      }
+    },
+    {
+      "number": 105,
+      "symbol": "Db",
+      "qid": "Q1232",
+      "names": {
+        "fr": "dubnium",
+        "en": "dubnium",
+        "sv": "dubnium",
+        "de": "Dubnium",
+        "es": "dubnio",
+        "it": "dubnio",
+        "pl": "dubn"
+      }
+    },
+    {
+      "number": 106,
+      "symbol": "Sg",
+      "qid": "Q1234",
+      "names": {
+        "en": "seaborgium",
+        "fr": "seaborgium",
+        "it": "seaborgio",
+        "sv": "seaborgium",
+        "de": "Seaborgium",
+        "es": "seaborgio",
+        "pl": "seaborg"
+      }
+    },
+    {
+      "number": 107,
+      "symbol": "Bh",
+      "qid": "Q1249",
+      "names": {
+        "fr": "bohrium",
+        "en": "bohrium",
+        "de": "Bohrium",
+        "es": "bohrio",
+        "sv": "bohrium",
+        "it": "bohrio",
+        "pl": "bohr"
+      }
+    },
+    {
+      "number": 108,
+      "symbol": "Hs",
+      "qid": "Q1252",
+      "names": {
+        "fr": "hassium",
+        "en": "hassium",
+        "de": "Hassium",
+        "es": "hasio",
+        "sv": "hassium",
+        "it": "hassio",
+        "pl": "has"
+      }
+    },
+    {
+      "number": 109,
+      "symbol": "Mt",
+      "qid": "Q1258",
+      "names": {
+        "fr": "meitnérium",
+        "en": "meitnerium",
+        "sv": "meitnerium",
+        "de": "Meitnerium",
+        "es": "meitnerio",
+        "it": "meitnerio",
+        "pl": "meitner"
+      }
+    },
+    {
+      "number": 110,
+      "symbol": "Ds",
+      "qid": "Q1266",
+      "names": {
+        "fr": "darmstadtium",
+        "en": "darmstadtium",
+        "sv": "darmstadtium",
+        "es": "darmstatio",
+        "de": "Darmstadtium",
+        "it": "darmstadtio",
+        "pl": "darmsztadt"
+      }
+    },
+    {
+      "number": 111,
+      "symbol": "Rg",
+      "qid": "Q1272",
+      "names": {
+        "en": "roentgenium",
+        "fr": "roentgenium",
+        "sv": "röntgenium",
+        "es": "roentgenio",
+        "it": "roentgenio",
+        "de": "Roentgenium",
+        "pl": "roentgen"
+      }
+    },
+    {
+      "number": 112,
+      "symbol": "Cn",
+      "qid": "Q1278",
+      "names": {
+        "en": "copernicium",
+        "fr": "copernicium",
+        "es": "copernicio",
+        "sv": "copernicium",
+        "de": "Copernicium",
+        "pl": "kopernik",
+        "it": "copernicio"
+      }
+    },
+    {
+      "number": 113,
+      "symbol": "Nh",
+      "qid": "Q1301",
+      "names": {
+        "en": "nihonium",
+        "de": "Nihonium",
+        "fr": "nihonium",
+        "sv": "nihonium",
+        "es": "nihonio",
+        "it": "nihonio",
+        "pl": "nihon"
+      }
+    },
+    {
+      "number": 114,
+      "symbol": "Fl",
+      "qid": "Q1302",
+      "names": {
+        "en": "flerovium",
+        "fr": "flérovium",
+        "sv": "flerovium",
+        "es": "flerovio",
+        "it": "flerovio",
+        "de": "Flerovium",
+        "pl": "flerow"
+      }
+    },
+    {
+      "number": 115,
+      "symbol": "Mc",
+      "qid": "Q1303",
+      "names": {
+        "en": "moscovium",
+        "fr": "moscovium",
+        "de": "Moscovium",
+        "sv": "moskovium",
+        "it": "moscovio",
+        "pl": "moskow",
+        "es": "moscovio"
+      }
+    },
+    {
+      "number": 116,
+      "symbol": "Lv",
+      "qid": "Q1304",
+      "names": {
+        "en": "livermorium",
+        "fr": "livermorium",
+        "sv": "livermorium",
+        "de": "Livermorium",
+        "it": "livermorio",
+        "es": "livermorio",
+        "pl": "liwermor"
+      }
+    },
+    {
+      "number": 117,
+      "symbol": "Ts",
+      "qid": "Q1306",
+      "names": {
+        "fr": "tennesse",
+        "sv": "tenness",
+        "pl": "tenes",
+        "de": "Tenness",
+        "it": "tennesso",
+        "es": "teneso",
+        "en": "tennessine"
+      }
+    },
+    {
+      "number": 118,
+      "symbol": "Og",
+      "qid": "Q1307",
+      "names": {
+        "fr": "oganesson",
+        "en": "oganesson",
+        "es": "oganesón",
+        "sv": "oganesson",
+        "pl": "oganeson",
+        "it": "oganesson",
+        "de": "Oganesson"
+      }
+    }
+  ],
+  "open_trivia_db": [
+    {
+      "category": "History",
+      "difficulty": "easy",
+      "prompt": "A collection of Sanskrit hymns and verses known as the Vedas are sacred texts in what religion?",
+      "answer": "Hinduism",
+      "options": [
+        "Hinduism",
+        "Judaism",
+        "Islam",
+        "Buddhism"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "Adolf Hitler was born on which date?",
+      "answer": "April 20, 1889",
+      "options": [
+        "April 20, 1889",
+        "June 12, 1889",
+        "February 6, 1889",
+        "April 16, 1889"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "Along with Oxygen, which element is primarily responsible for the sky appearing blue?",
+      "answer": "Nitrogen",
+      "options": [
+        "Nitrogen",
+        "Helium",
+        "Carbon",
+        "Hydrogen"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "As poverty and racial tensions pushed African-Americans out of the southern US, many of them moved north in an event known as what?",
+      "answer": "The Great Migration",
+      "options": [
+        "The Great Migration",
+        "The Great Awakening",
+        "The Harlem Renaissance",
+        "The Resettlement"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "hard",
+      "prompt": "At which race was the 2018 F1 Drivers Championship won?",
+      "answer": "Mexico",
+      "options": [
+        "Mexico",
+        "United States",
+        "Belgium",
+        "Abu Dhabi"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "hard",
+      "prompt": "Bohdan Khmelnytsky was which of the following?",
+      "answer": "Leader of the Ukrainian Cossacks",
+      "options": [
+        "Leader of the Ukrainian Cossacks",
+        "General Secretary of the Communist Party of the USSR",
+        "Prince of Wallachia",
+        "Grand Prince of Novgorod"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "medium",
+      "prompt": "Computer manufacturer Compaq was acquired for $25 billion dollars in 2002 by which company?",
+      "answer": "Hewlett-Packard",
+      "options": [
+        "Hewlett-Packard",
+        "Toshiba",
+        "Asus",
+        "Dell"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "hard",
+      "prompt": "De Eemhof, Port Zelande and Het Heijderbos are holiday villas owned by what company?",
+      "answer": "Center Parcs",
+      "options": [
+        "Center Parcs",
+        "Yelloh Village",
+        "Keycamp",
+        "Villa Plus"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "Deionized water is water with which of the following removed?",
+      "answer": "Iron",
+      "options": [
+        "Iron",
+        "Oxygen",
+        "Hydrogen",
+        "Uncharged atoms"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "easy",
+      "prompt": "Dry ice is the solid form of what substance?",
+      "answer": "Carbon dioxide",
+      "options": [
+        "Carbon dioxide",
+        "Nitrogen",
+        "Ammonia",
+        "Oxygen"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "hard",
+      "prompt": "During World War I, which nation's monarchs were blood related?",
+      "answer": "England, Germany, Russia",
+      "options": [
+        "England, Germany, Russia",
+        "France, Russia, Germany",
+        "Serbia, Russia, Croatia",
+        "Germany, Spain, Austria"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "hard",
+      "prompt": "Going by the International Code of Signals, which single flag is interpreted as \"I require assistance (not distress)\"?",
+      "answer": "Victor",
+      "options": [
+        "Victor",
+        "Kilo",
+        "Papa",
+        "Delta"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "Hockey player Wayne Gretzky was born in what Canadian province?",
+      "answer": "Ontario",
+      "options": [
+        "Ontario",
+        "British Columbia",
+        "Quebec",
+        "Alberta"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "How many games did Arsenal FC go unbeaten during the 2003-2004 season of the English Premier League",
+      "answer": "38",
+      "options": [
+        "38",
+        "51",
+        "49",
+        "22"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "How many premier league trophies did Sir Alex Ferguson win during his time at Manchester United?",
+      "answer": "13",
+      "options": [
+        "13",
+        "11",
+        "20",
+        "22"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "How many times was Albert Einstein married in his lifetime?",
+      "answer": "Twice",
+      "options": [
+        "Twice",
+        "Five",
+        "Thrice",
+        "Once"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "hard",
+      "prompt": "How many women joined the United States Armed Services during World War II?",
+      "answer": "350,000",
+      "options": [
+        "350,000",
+        "225,000",
+        "100,000",
+        "500,000"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "hard",
+      "prompt": "In \"Resident Evil 3\", how many inventory slots does Jill have at the start of the game?",
+      "answer": "8",
+      "options": [
+        "8",
+        "6",
+        "10",
+        "12"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "In Chemistry, how many isomers does Butanol (C4H9OH) have?",
+      "answer": "4",
+      "options": [
+        "4",
+        "3",
+        "5",
+        "6"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "easy",
+      "prompt": "In golf, what name is given to a hole score of two under par?",
+      "answer": "Eagle",
+      "options": [
+        "Eagle",
+        "Birdie",
+        "Bogey",
+        "Albatross"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "In past times, what would a gentleman keep in his fob pocket?",
+      "answer": "Watch",
+      "options": [
+        "Watch",
+        "Money",
+        "Keys",
+        "Notebook"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "hard",
+      "prompt": "In quantum physics, which of these theorised sub-atomic particles has yet to be observed?",
+      "answer": "Graviton",
+      "options": [
+        "Graviton",
+        "Z boson",
+        "Tau neutrino",
+        "Gluon"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "In what country were the 2014 Winter Olympics held in the town of Sochi?",
+      "answer": "Russia",
+      "options": [
+        "Russia",
+        "South Korea",
+        "Norway",
+        "Canada"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "In what year did Steaua București win the European Cup, actual UEFA Champions League, against FC Barcelona?",
+      "answer": "1986",
+      "options": [
+        "1986",
+        "1990",
+        "1982",
+        "1989"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "In what year was the famous 45 foot tall Hollywood sign first erected?",
+      "answer": "1923",
+      "options": [
+        "1923",
+        "1903",
+        "1913",
+        "1933"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "In what year was the last natural case of smallpox documented?",
+      "answer": "1977",
+      "options": [
+        "1977",
+        "1982",
+        "1980",
+        "1990"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "In what year was the video game company Electronic Arts founded?",
+      "answer": "1982",
+      "options": [
+        "1982",
+        "1999",
+        "1981",
+        "2005"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "hard",
+      "prompt": "Nephelococcygia is the practice of doing what?",
+      "answer": "Finding shapes in clouds",
+      "options": [
+        "Finding shapes in clouds",
+        "Sleeping with your eyes open",
+        "Breaking glass with your voice",
+        "Swimming in freezing water"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "hard",
+      "prompt": "Roughly how many ingested apple seeds would it take to receive a fatal dose of cyanide?",
+      "answer": "200",
+      "options": [
+        "200",
+        "20",
+        "2,000",
+        "20,000"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "hard",
+      "prompt": "The Bohemian Revolt (1618-1620) started after Protestants in Prague did what to their Catholic Lords Regents?",
+      "answer": "Threw them out of a window",
+      "options": [
+        "Threw them out of a window",
+        "Insulted their mothers",
+        "Locked them in stockades",
+        "Hung them."
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "easy",
+      "prompt": "The asteroid belt is located between which two planets?",
+      "answer": "Mars and Jupiter",
+      "options": [
+        "Mars and Jupiter",
+        "Jupiter and Saturn",
+        "Mercury and Venus",
+        "Earth and Mars"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "The song \"Three Lions\" by the Lightning Seeds was made for which major football event in 1996?",
+      "answer": "European Championships",
+      "options": [
+        "European Championships",
+        "World Cup",
+        "Champions League",
+        "Confederations Cup"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "To the nearest minute, how long does it take for light to travel from the Sun to the Earth?",
+      "answer": "8 Minutes",
+      "options": [
+        "8 Minutes",
+        "6 Minutes",
+        "2 Minutes",
+        "12 Minutes"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "What airline was the owner of the plane that crashed off the coast of Nova Scotia in 1998?",
+      "answer": "Swiss Air",
+      "options": [
+        "Swiss Air",
+        "Air France",
+        "British Airways",
+        "TWA"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "easy",
+      "prompt": "What animal takes part in Schrödinger's most famous thought experiment?",
+      "answer": "Cat",
+      "options": [
+        "Cat",
+        "Dog",
+        "Bat",
+        "Butterfly"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "medium",
+      "prompt": "What did the Spanish autonomous community of Catalonia ban in 2010, that took effect in 2012?",
+      "answer": "Bullfighting",
+      "options": [
+        "Bullfighting",
+        "Fiestas",
+        "Flamenco",
+        "Mariachi"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "What is an alternative name for multiple personality disorder?",
+      "answer": "Dissociative identity disorder",
+      "options": [
+        "Dissociative identity disorder",
+        "Body integrity identity disorder",
+        "Identity crisis",
+        "Schizophrenia"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "medium",
+      "prompt": "What is the German word for \"spoon\"?",
+      "answer": "Löffel",
+      "options": [
+        "Löffel",
+        "Gabel",
+        "Messer",
+        "Essstäbchen"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "What is the currency of India and Pakistan as well as a few other Asian countries?",
+      "answer": "Rupee",
+      "options": [
+        "Rupee",
+        "Riyal",
+        "Peso",
+        "Dinar"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "easy",
+      "prompt": "What is the elemental symbol for mercury?",
+      "answer": "Hg",
+      "options": [
+        "Hg",
+        "Me",
+        "Mc",
+        "Hy"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "What is the highest belt you can get in Taekwondo?",
+      "answer": "Black",
+      "options": [
+        "Black",
+        "White",
+        "Red",
+        "Green"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "What is the largest living organism currently known to man?",
+      "answer": "Honey Fungus",
+      "options": [
+        "Honey Fungus",
+        "Blue Whale",
+        "Redwood Tree",
+        "The Coral Reef"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "What is the lowest layer of the Earth's atmosphere named?",
+      "answer": "Troposphere",
+      "options": [
+        "Troposphere",
+        "Stratosphere",
+        "Mesosphere",
+        "Thermosphere"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "What is the name of the Supermassive Black Hole in the centre of the Milky Way?",
+      "answer": "Sagittarius A*",
+      "options": [
+        "Sagittarius A*",
+        "Messier 87",
+        "Alpha Centauri",
+        "Andromeda"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "What is the name of the company in Lethal Company?",
+      "answer": "The Company",
+      "options": [
+        "The Company",
+        "Planet Scrap Co.",
+        "Lethal Robotics",
+        "Gordian Shipping Co."
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "What is the name of the extra pedal on a manual or standard transmission car?",
+      "answer": "Clutch",
+      "options": [
+        "Clutch",
+        "Shifter",
+        "Booster",
+        "Parking Brake"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "hard",
+      "prompt": "What is the romanized Arabic word for \"moon\"?",
+      "answer": "Qamar",
+      "options": [
+        "Qamar",
+        "Najma",
+        "Kawkab",
+        "Shams"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "What is the shortest month of the year?",
+      "answer": "February",
+      "options": [
+        "February",
+        "December",
+        "April",
+        "September"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "easy",
+      "prompt": "What is the standard SI unit for time?",
+      "answer": "Second",
+      "options": [
+        "Second",
+        "Minute",
+        "Hour",
+        "Day"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "easy",
+      "prompt": "What is the thin, outermost layer of the Earth?",
+      "answer": "Crust",
+      "options": [
+        "Crust",
+        "Exosphere",
+        "Mantle",
+        "Outer Core"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "hard",
+      "prompt": "What is the weight of a Gold Bar in Fallout: New Vegas?",
+      "answer": "35 Pounds",
+      "options": [
+        "35 Pounds",
+        "30 Pounds",
+        "40 Pounds",
+        "32.50 Pounds"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "hard",
+      "prompt": "What is “The Sport of Kings”?",
+      "answer": "Horse Racing",
+      "options": [
+        "Horse Racing",
+        "Chess",
+        "Jousting",
+        "Fencing"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "What kind of aircraft was developed by Igor Sikorsky in the United States in 1942?",
+      "answer": "Helicopter",
+      "options": [
+        "Helicopter",
+        "Stealth Blimp",
+        "Jet",
+        "Space Capsule"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "What national team won the 2016 edition of UEFA European Championship?",
+      "answer": "Portugal",
+      "options": [
+        "Portugal",
+        "France",
+        "Germany",
+        "England"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "What nuts are used in the production of marzipan?",
+      "answer": "Almonds",
+      "options": [
+        "Almonds",
+        "Peanuts",
+        "Walnuts",
+        "Pistachios"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "hard",
+      "prompt": "What team did England beat in the semi-final stage to win in the 1966 World Cup final?",
+      "answer": "Portugal",
+      "options": [
+        "Portugal",
+        "West Germany",
+        "Soviet Union",
+        "Brazil"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "hard",
+      "prompt": "What was Napoleon Bonaparte's name before he changed it?",
+      "answer": "Napoleone di Buonaparte",
+      "options": [
+        "Napoleone di Buonaparte",
+        "Naapolion van Bonijpaart",
+        "Napoleão do Boaparte",
+        "Napoleona de Buenoparte"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "What was Sir Donald Bradman's batting average in test matches?",
+      "answer": "99.94",
+      "options": [
+        "99.94",
+        "100",
+        "69.51",
+        "44.78"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "hard",
+      "prompt": "When did the French Revolution begin?",
+      "answer": "1789",
+      "options": [
+        "1789",
+        "1823",
+        "1756",
+        "1799"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "When someone is inexperienced they are said to be what color?",
+      "answer": "Green",
+      "options": [
+        "Green",
+        "Red",
+        "Blue",
+        "Yellow"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "When was the Playstation 3 released?",
+      "answer": "November 11, 2006",
+      "options": [
+        "November 11, 2006",
+        "January 8, 2007",
+        "December 25, 2007",
+        "July 16, 2006"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "hard",
+      "prompt": "When was the city of Rome, Italy founded?",
+      "answer": "753 BCE",
+      "options": [
+        "753 BCE",
+        "902 BCE",
+        "524 BCE",
+        "697 BCE"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "Where and when was the first cardboard box made for industrial use?",
+      "answer": "England, 1817",
+      "options": [
+        "England, 1817",
+        "United States, 1817",
+        "England, 1917",
+        "United States, 1917"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "hard",
+      "prompt": "Where is the Gluteus Maximus muscle located?",
+      "answer": "Butt",
+      "options": [
+        "Butt",
+        "Arm",
+        "Head",
+        "Torso"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "Where was Abraham Lincoln when he was assassinated by John Wilkes Booth in 1865?",
+      "answer": "At the theatre",
+      "options": [
+        "At the theatre",
+        "On a boat",
+        "On his horse",
+        "In bed"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "hard",
+      "prompt": "Which English football team is nicknamed 'The Tigers'?",
+      "answer": "Hull City",
+      "options": [
+        "Hull City",
+        "Cardiff City",
+        "Bristol City",
+        "Manchester City"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "hard",
+      "prompt": "Which Italian footballer told Neuer where he's putting his shot and dragging it wide, during the match Italy-Germany, UEFA EURO 2016?",
+      "answer": "Pelle",
+      "options": [
+        "Pelle",
+        "Insigne",
+        "Barzagli",
+        "Giaccherini"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "hard",
+      "prompt": "Which King of England was faced with the Peasants' Revolt in 1381?",
+      "answer": "Richard II",
+      "options": [
+        "Richard II",
+        "Edward III",
+        "Edward II",
+        "Henry IV"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "hard",
+      "prompt": "Which Landsat Satellite currently has had the longest operational life?",
+      "answer": "Landsat 5",
+      "options": [
+        "Landsat 5",
+        "Landsat 8",
+        "Landsat 7",
+        "Landsat 6"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "Which NBA player won Most Valuable Player for the 1999-2000 season?",
+      "answer": "Shaquille O'Neal",
+      "options": [
+        "Shaquille O'Neal",
+        "Allen Iverson",
+        "Kobe Bryant",
+        "Paul Pierce"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "Which Nazi General was known as the \"Desert Fox\"?",
+      "answer": "Erwin Rommel",
+      "options": [
+        "Erwin Rommel",
+        "Gerd von Rundstadt",
+        "Wilhelm Keitel",
+        "Heinz Guderian"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "Which Swiss psychologist is synonymous with the concepts of introvert and extrovert personalities?",
+      "answer": "Carl Jung",
+      "options": [
+        "Carl Jung",
+        "Jean Piaget",
+        "Alice Miller",
+        "Hermann Rorschach"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "hard",
+      "prompt": "Which U.S. president was said to have been too honest to lie to his father about chopping down a cherry tree?",
+      "answer": "George Washington",
+      "options": [
+        "George Washington",
+        "Abraham Lincoln",
+        "Thomas Jefferson",
+        "James Monroe"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "Which WWII tank ace is credited with having destroyed the most tanks?",
+      "answer": "Kurt Knispel",
+      "options": [
+        "Kurt Knispel",
+        "Michael Wittmann",
+        "Walter Kniep",
+        "Otto Carius"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "Which best selling toy of 1983 caused hysteria, resulting in riots breaking out in stores?",
+      "answer": "Cabbage Patch Kids",
+      "options": [
+        "Cabbage Patch Kids",
+        "Transformers",
+        "Care Bears",
+        "Rubik’s Cube"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "Which country has the Union Jack in its flag?",
+      "answer": "New Zealand",
+      "options": [
+        "New Zealand",
+        "South Africa",
+        "Canada",
+        "Hong Kong"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "Which element has the atomic number of 7?",
+      "answer": "Nitrogen",
+      "options": [
+        "Nitrogen",
+        "Oxygen",
+        "Hydrogen",
+        "Neon"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "easy",
+      "prompt": "Which element has the highest melting point?",
+      "answer": "Carbon",
+      "options": [
+        "Carbon",
+        "Tungsten",
+        "Platinum",
+        "Osmium"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "Which historical conflict killed the most people?",
+      "answer": "World War II",
+      "options": [
+        "World War II",
+        "Taiping Rebellion",
+        "Three Kingdoms War",
+        "Mongol conquests"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "hard",
+      "prompt": "Which is not a type of neuron?",
+      "answer": "Perceptual Neuron",
+      "options": [
+        "Perceptual Neuron",
+        "Sensory Neuron",
+        "Motor Neuron",
+        "Interneuron"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "medium",
+      "prompt": "Which mountain has the highest peak in Africa?",
+      "answer": "Mount Kilimanjaro, Tanzania",
+      "options": [
+        "Mount Kilimanjaro, Tanzania",
+        "Mount Kenya, Kenya",
+        "Mount Stanley, DR Congo/Uganda",
+        "Mount Speke, Uganda"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "Which nation hosted the FIFA World Cup in 2006?",
+      "answer": "Germany",
+      "options": [
+        "Germany",
+        "United Kingdom",
+        "Brazil",
+        "South Africa"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "Which of the following Presidents of the United States was assassinated?",
+      "answer": "William McKinley",
+      "options": [
+        "William McKinley",
+        "Lyndon Johnson",
+        "Chester Arthur",
+        "Franklin Roosevelt"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "hard",
+      "prompt": "Which of the following are cells of the adaptive immune system?",
+      "answer": "Cytotoxic T cells",
+      "options": [
+        "Cytotoxic T cells",
+        "Dendritic cells",
+        "Natural killer cells",
+        "White blood cells"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "medium",
+      "prompt": "Which of the following buildings is example of a structure primarily built in the Art Deco architectural style?",
+      "answer": "Niagara Mohawk Building",
+      "options": [
+        "Niagara Mohawk Building",
+        "Taipei 101",
+        "One Detroit Center",
+        "Westendstrasse 1"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "Which of the following pitchers was named National League Rookie of the Year for the 2013 season?",
+      "answer": "Jose Fernandez",
+      "options": [
+        "Jose Fernandez",
+        "Jacob deGrom",
+        "Shelby Miller",
+        "Matt Harvey"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "Which of these English football clubs is based in Liverpool?",
+      "answer": "Everton",
+      "options": [
+        "Everton",
+        "West Ham United",
+        "Crystal Palace",
+        "Arsenal"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "hard",
+      "prompt": "Which of these European cities was the first to host the modern Summer Olympic Games three times?",
+      "answer": "London",
+      "options": [
+        "London",
+        "Paris",
+        "Athens",
+        "Rome"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "hard",
+      "prompt": "Which of these Russian cities did NOT contain a stadium that was used in the 2018 FIFA World Cup?",
+      "answer": "Vladivostok",
+      "options": [
+        "Vladivostok",
+        "Rostov-on-Don",
+        "Yekaterinburg",
+        "Kaliningrad"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "Which of these choices is not one of the phases of mitosis?",
+      "answer": "Diplophase",
+      "options": [
+        "Diplophase",
+        "Metaphase",
+        "Anaphase",
+        "Telophase"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "Which of these elements on the Periodic Table is a Noble Gas?",
+      "answer": "Neon",
+      "options": [
+        "Neon",
+        "Potassium",
+        "Iodine",
+        "Colbalt"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "General Knowledge",
+      "difficulty": "easy",
+      "prompt": "Which one of these is not a typical European sword design?",
+      "answer": "Scimitar",
+      "options": [
+        "Scimitar",
+        "Falchion",
+        "Ulfberht",
+        "Flamberge"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "hard",
+      "prompt": "Which one of these rulers did not belong to the Habsburg dynasty?",
+      "answer": "Philip V",
+      "options": [
+        "Philip V",
+        "Charles V",
+        "Philip II",
+        "Francis Joseph"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Science & Nature",
+      "difficulty": "medium",
+      "prompt": "Which planet in the Solar System is the closest to the Sun?",
+      "answer": "Mercury",
+      "options": [
+        "Mercury",
+        "Earth",
+        "Mars",
+        "Venus"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "Which portuguese island is soccer player Cristiano Ronaldo from?",
+      "answer": "Madeira",
+      "options": [
+        "Madeira",
+        "Terceira",
+        "Santa Maria",
+        "Porto Santo"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "Which team was the 2014-2015 NBA Champions?",
+      "answer": "Golden State Warriors",
+      "options": [
+        "Golden State Warriors",
+        "Cleveland Cavaliers",
+        "Houston Rockets",
+        "Atlanta Hawks"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "Which team was the 2015-2016 NBA Champions?",
+      "answer": "Cleveland Cavaliers",
+      "options": [
+        "Cleveland Cavaliers",
+        "Golden State Warriors",
+        "Toronto Raptors",
+        "Oklahoma City Thunders"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "easy",
+      "prompt": "Who was the Confederate general in the American Civil War?",
+      "answer": "Robert E. Lee",
+      "options": [
+        "Robert E. Lee",
+        "George A. Custer",
+        "Ulysses S. Grant",
+        "George B. McClellan"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "History",
+      "difficulty": "medium",
+      "prompt": "Who was the first mammal successfully launched into Earth's orbit?",
+      "answer": "Laika, the dog",
+      "options": [
+        "Laika, the dog",
+        "Ham, the chimpanzee",
+        "Baker, the monkey",
+        "Belka, the dog"
+      ],
+      "source": "Open Trivia DB"
+    },
+    {
+      "category": "Sports",
+      "difficulty": "medium",
+      "prompt": "Why was The Green Monster at Fenway Park was originally built?",
+      "answer": "To prevent viewing games from outside the park.",
+      "options": [
+        "To prevent viewing games from outside the park.",
+        "To make getting home runs harder.",
+        "To display advertisements.",
+        "To provide extra seating."
+      ],
+      "source": "Open Trivia DB"
+    }
+  ]
+}

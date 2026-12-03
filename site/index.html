@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trivioza · Mymio Live</title>
+  <link rel="stylesheet" href="./stage.css">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio.js"></script>
+</head>
+<body class="studio">
+  <header class="topbar">
+    <a class="back" href="/live/settings/#extensions"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></svg>Extensions</a>
+    <span class="connection"><i></i><span id="connection">Connecting to Mymio</span></span>
+  </header>
+  <main class="workspace">
+    <header class="workspace-heading">
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M7 9h34v25H7zM17 42h14M24 34v8M16 21l6 6 10-12"/></svg>
+        <div><h1>Trivioza</h1><p>Host a quiz with your Twitch chat.</p></div>
+      </div>
+      <a class="button" href="#obs"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>OBS setup</a>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <div class="workspace-grid">
+      <div class="main-column">
+        <section class="panel preview-panel" aria-labelledby="preview-heading">
+          <div class="panel-head">
+            <h2 id="preview-heading">Broadcast preview</h2>
+            <span class="phase-tag" id="preview-mode">Style preview</span>
+          </div>
+          <div class="preview-screen"><div id="preview" class="stage" data-theme="CLASSIC_TV_STUDIO"></div></div>
+          <p id="preview-caption" class="preview-caption">Start a show when you’re ready. The OBS source stays transparent while the show is stopped.</p>
+        </section>
+        <section class="panel host-panel" aria-labelledby="host-heading">
+          <div class="panel-head">
+            <div><h2 id="host-heading">Host controls</h2><p id="next-instruction">Choose a game and start the show.</p></div>
+            <span id="phase" class="phase-tag">Waiting</span>
+          </div>
+          <div class="host-body">
+            <div class="host-actions" aria-label="Round controls">
+              <button type="button" class="button primary" data-action="start">Start show</button>
+              <button type="button" class="button" data-action="next">Next question</button>
+              <button type="button" class="button" data-action="open">Open chat</button>
+              <button type="button" class="button" data-action="lock">Lock answers</button>
+              <button type="button" class="button" data-action="reveal">Reveal answer</button>
+              <button type="button" class="button" data-action="scoreboard">Show scoreboard</button>
+              <button type="button" class="button quiet" data-action="skip">Skip</button>
+              <button type="button" class="button quiet" data-action="stop">Stop show</button>
+            </div>
+            <details id="practice">
+              <summary>Test a chat answer</summary>
+              <form id="practice-form" class="practice-form">
+                <label>Viewer name <input id="test-user" value="Practice viewer" maxlength="40" required></label>
+                <label>Chat answer <input id="test-answer" maxlength="140" required placeholder="Type a guess"></label>
+                <button class="button" type="submit" id="test-button">Send test answer</button>
+              </form>
+              <p id="test-status" role="status">Start a question and open chat to try a guess.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+      <aside class="side-column">
+        <section class="panel" aria-labelledby="settings-heading">
+          <div class="panel-head"><h2 id="settings-heading">Show settings</h2><span id="settings-state" class="phase-tag">Loading</span></div>
+          <form class="settings" id="settings">
+            <label>Game format <select name="format" id="format" required></select></label>
+            <p id="format-rules" class="field-help"></p>
+            <p id="show-reference" class="field-help" hidden></p>
+            <div class="field-row">
+              <label>Question language <select name="language" id="language" required></select></label>
+              <label>Difficulty <select name="difficulty">
+                <option value="progressive">Progressive</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
+              </select></label>
+            </div>
+            <label class="check"><input type="checkbox" name="national"> Include nation-specific questions</label>
+            <fieldset id="price-options" hidden>
+              <legend>Price Check</legend>
+              <label id="region-label">Market and currency <select name="region" id="region"></select></label>
+              <div class="country-categories" id="categories" role="group" aria-label="Product categories"></div>
+              <p class="field-help">Products use the reference price saved for the game.</p>
+              <div class="price-refresh"><button class="button quiet" type="button" id="refresh-prices">Refresh market data</button><span class="field-help" id="price-status" role="status"></span></div>
+            </fieldset>
+            <fieldset>
+              <legend>Broadcast style</legend>
+              <div id="themes" class="theme-grid"></div>
+            </fieldset>
+            <div class="field-row">
+              <label>Host mode <select name="mode"><option value="guided">Guided</option><option value="autopilot">Autopilot</option></select></label>
+              <label>Answer timer <select name="seconds" id="seconds"></select></label>
+            </div>
+            <p id="mode-help" class="field-help">Choose when to open chat, reveal answers and advance.</p>
+            <details id="pacing" hidden>
+              <summary>Autopilot pacing</summary>
+              <div class="field-row three">
+                <label>Intro (s) <input type="number" name="intro" min="1" max="30" value="3"></label>
+                <label>Reveal (s) <input type="number" name="reveal" min="1" max="30" value="4"></label>
+                <label>Scores (s) <input type="number" name="scoreboard" min="1" max="30" value="5"></label>
+              </div>
+            </details>
+            <button class="button" type="submit" id="settings-save" disabled>Save settings</button>
+          </form>
+        </section>
+        <section class="panel" id="obs" aria-labelledby="obs-heading">
+          <div class="panel-head"><h2 id="obs-heading">OBS Browser Source</h2></div>
+          <div class="settings">
+            <div class="field-row">
+              <label>Resolution <select id="resolution"><option value="1280x720">1280 × 720</option><option value="1920x1080">1920 × 1080</option></select></label>
+              <div class="sound-controls"><label class="check"><input id="sound" type="checkbox"> Stage sound</label><button type="button" id="test-sound" class="link-button">Test sound</button></div>
+            </div>
+            <label>Browser Source URL <input id="obs-url" readonly></label>
+            <div class="obs-actions"><button class="button" type="button" id="copy">Copy URL</button><a class="button quiet" id="open-obs" href="/trivioza/" target="_blank" rel="noopener">Open overlay</a></div>
+            <p class="field-help" id="obs-instruction">Add a Browser Source in OBS. Paste the URL and set the width and height to 1280 × 720.</p>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="chat-heading">
+          <div class="panel-head"><h2 id="chat-heading">Twitch chat</h2><span id="chat-status" class="phase-tag">Checking</span></div>
+          <div class="panel-copy"><p id="chat-caption">Viewers answer in your connected Twitch chat.</p><a id="chat-link" class="settings-link" href="/live/streamer/?tab=connections" hidden>Open stream connections</a></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
