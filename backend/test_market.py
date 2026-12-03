@@ -44,6 +44,19 @@ class MarketRefreshTests(unittest.TestCase):
                     "SELECT price FROM products WHERE currency='PLN'"
                 ).fetchone(), (1470,))
                 with (
+                    patch.object(market, '_scryfall', return_value=[('card-2', 'Card two', 'EUR', '4.00')]),
+                    patch.object(market, '_pokemon', return_value=[]),
+                    patch.object(market, '_groceries', return_value=[]),
+                    patch.object(market, '_demo', return_value=[]),
+                    patch.object(market, '_rates', return_value={
+                        'USD': (market.Decimal('1.13'), '2026-12-04'),
+                    }),
+                ):
+                    self.assertEqual(market.refresh(Game(), database)['saved'], {market.SCRYFALL: 1})
+                self.assertEqual(connection.execute(
+                    'SELECT currency, price FROM products WHERE source=? ORDER BY currency', (market.SCRYFALL,)
+                ).fetchall(), [('PLN', 1470), ('USD', 452)])
+                with (
                     patch.object(market, '_scryfall', side_effect=OSError),
                     patch.object(market, '_pokemon', return_value=[]),
                     patch.object(market, '_groceries', return_value=[]),

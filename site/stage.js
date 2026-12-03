@@ -24,7 +24,9 @@ export const labels = {
 };
 const phaseIndex = { intro:0, board:1, open:2, locked:3, reveal:4, scoreboard:5 };
 const missLabels = { en:'Misses', pl:'Pudła', de:'Fehlversuche', fr:'Erreurs', it:'Errori', sv:'Missar', es:'Fallos' };
+const flagLabels = { en:'Flag', pl:'Flaga', de:'Flagge', fr:'Drapeau', it:'Bandiera', sv:'Flagga', es:'Bandera' };
 const safeThemes = new Set(Object.keys(themeNames));
+const regionalPair = /^\p{Regional_Indicator}{2}$/u;
 const string = value => typeof value === 'string' ? value : typeof value === 'number' ? String(value) : '';
 const array = value => Array.isArray(value) ? value : [];
 
@@ -33,6 +35,22 @@ function el(tag, className, text) {
   if (className) element.className = className;
   if (text !== undefined) element.textContent = string(text);
   return element;
+}
+
+function emojiTile(symbol, locale) {
+  if (!regionalPair.test(symbol)) return el('span', '', symbol);
+  const tile = el('span', '');
+  const ns = 'http://www.w3.org/2000/svg';
+  const picture = document.createElementNS(ns, 'svg');
+  const region = Array.from(symbol, letter => String.fromCharCode(97 + letter.codePointAt(0) - 0x1f1e6)).join('');
+  picture.classList.add('emoji-flag');
+  picture.setAttribute('role', 'img');
+  picture.setAttribute('aria-label', flagLabels[locale] ?? flagLabels.en);
+  const flag = document.createElementNS(ns, 'use');
+  flag.setAttribute('href', new URL('./flags.svg#flag-' + region, import.meta.url).href);
+  picture.append(flag);
+  tile.append(picture);
+  return tile;
 }
 
 function displayedAnswer(answer, question, locale) {
@@ -202,8 +220,8 @@ export function stage(host, { choose } = {}) {
         if (question.prompt) body.append(promptFor(question));
         const emoji = el('div', 'emoji-row');
         const characters = Array.isArray(question.emoji) ? question.emoji :
-          (typeof Intl.Segmenter === 'function' ? [...new Intl.Segmenter(locale, { granularity:'grapheme' }).segment(string(question.emoji))].map(row => row.segment).filter(part => part.trim()) : Array.from(string(question.emoji)).filter(part => part.trim()));
-        for (const symbol of characters.slice(0, 6)) emoji.append(el('span', '', symbol));
+          (typeof Intl.Segmenter === 'function' ? [...new Intl.Segmenter(locale, { granularity:'grapheme' }).segment(string(question.emoji))].map(row => row.segment).filter(part => part.trim()) : string(question.emoji).match(/\p{Regional_Indicator}{2}|\S/gu) ?? []);
+        for (const symbol of characters.slice(0, 6)) emoji.append(emojiTile(symbol, locale));
         hint = el('p', 'hint');
         body.append(emoji, hint);
       } else {

@@ -8,7 +8,7 @@ import random
 
 from seed_content import LANGUAGES, LOCALES, REBUSES, REGIONS, SURVEYS, TEXT
 from seed_prices import products
-from seed_rounds import CULTURE, NATIONAL, NATURE, SPORT
+from seed_rounds import CULTURE, FILL_CLUES, NATIONAL, NATIONAL_BOARDS, NATIONAL_REBUSES, NATURE, SPORT
 
 
 DATA = Path(__file__).resolve().parents[1] / 'data'
@@ -79,7 +79,7 @@ def geography(language, countries):
         if index % 4 == 0:
             flag = ''.join(chr(0x1F1E6 + ord(letter) - ord('A')) for letter in item['code'])
             yield record(language, 'emogenius', f'flag-{key}', 'geography', difficulty, terms['flag'],
-                         [answer(with_local_alias(item['names'], language))], emoji=flag, source='Wikidata')
+                         [answer(with_local_alias(item['names'], language))], emoji=f'🌍 {flag}', source='Wikidata')
 
 
 def science(language, elements):
@@ -144,12 +144,19 @@ def boards(language, countries, elements):
                    for offset, item in enumerate(relevant)]
         yield record(language, 'pointless', f'atoms-{low}', 'science', DIFFICULTIES[index % 3],
                      translations[language].format(low=low, high=high), answers, source='Wikidata')
-    for index, (description, *answers) in enumerate(SURVEYS):
-        prompt = local(description, language)
+    for index, ((description, *answers), fill) in enumerate(zip(SURVEYS, FILL_CLUES, strict=True)):
         entries = answers[LANGUAGES.index(language)].split(';')
         for kind in ('america', 'feud'):
-            yield record(language, kind, index, 'survey', DIFFICULTIES[index % 3], prompt,
+            yield record(language, kind, index, 'survey', DIFFICULTIES[index % 3],
+                         local(fill if kind == 'america' else description, language),
                          [answer(item, points) for item, points in zip(entries, TOP_SCORES)])
+    rarity = (100, 80, 60, 40, 25, 12, 0)
+    for index, (description, fill, entries) in enumerate(NATIONAL_BOARDS.get(language, ())):
+        for kind, weights in (('america', TOP_SCORES), ('feud', TOP_SCORES), ('pointless', rarity)):
+            yield record(language, kind, f'national-{index}', 'local', DIFFICULTIES[index],
+                         fill if kind == 'america' else description,
+                         [answer(item, points) for item, points in zip(entries.split(';'), weights, strict=True)],
+                         nation=True)
 
 
 def culture(language):
@@ -160,6 +167,9 @@ def culture(language):
     for index, (category, emojis, choices) in enumerate(REBUSES):
         yield record(language, 'emogenius', f'word-{index}', category, DIFFICULTIES[index % 3],
                      TEXT[language]['rebuses'], [answer(local(choices, language))], emoji=emojis)
+    for index, (emojis, choices) in enumerate(NATIONAL_REBUSES.get(language, ())):
+        yield record(language, 'emogenius', f'national-{index}', 'phrases', DIFFICULTIES[index],
+                     TEXT[language]['rebuses'], [answer(choices)], emoji=emojis, nation=True)
     for index, row in enumerate(NATIONAL[language]):
         prompt, expected, *incorrect = row.split('|')
         correct = answer(expected)
@@ -196,6 +206,10 @@ def validate(questions, catalog):
             raise ValueError(f'Question coverage is incomplete for {language}')
         if {row['difficulty'] for row in rows} != set(DIFFICULTIES):
             raise ValueError(f'The seed lacks difficulty coverage in {language}')
+        for format_id in games - {'price'}:
+            local_difficulties = {row['difficulty'] for row in rows if row['format'] == format_id and row['national']}
+            if language != 'en' and local_difficulties != set(DIFFICULTIES):
+                raise ValueError(f'The local pool is incomplete for {language} / {format_id}')
         jeopardy = Counter(row['category'] for row in rows if row['format'] == 'jeopardy' and not row['national'])
         if len([total for total in jeopardy.values() if total >= 5]) < 5:
             raise ValueError(f'Jeopardy lacks general topics in {language}')
@@ -209,6 +223,10 @@ def validate(questions, catalog):
                     raise ValueError(f"Bad multiple-choice round {row['id']}")
             if row['format'] in {'feud', 'america'} and len(accepted) != 7:
                 raise ValueError(f"Survey board requires seven answers in {row['id']}")
+            if row['format'] == 'america' and '___' not in row['prompt']:
+                raise ValueError(f"The missing-words clue needs a blank in {row['id']}")
+            if row['format'] == 'emogenius' and not 2 <= len(row['emoji'].split()) <= 6:
+                raise ValueError(f"An emoji clue needs two to six symbols in {row['id']}")
 
 
 def main():

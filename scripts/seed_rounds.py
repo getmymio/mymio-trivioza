@@ -1,6 +1,111 @@
 """Original localized clues and national knowledge rounds."""
 
 
+FILL_CLUES = (
+    'Something in my beach bag: ___.|Zawartość mojej torby plażowej: ___.|In meiner Strandtasche: ___.|Dans mon sac de plage : ___.|Nella mia borsa da spiaggia: ___.|I min strandväska: ___.|En mi bolsa de playa: ___.',
+    'Something I forgot before leaving home: ___.|Rzecz zostawiona w domu przez pomyłkę: ___.|Was ich vor dem Losgehen vergessen habe: ___.|Ce que j’ai oublié en partant : ___.|Quello che ho dimenticato uscendo: ___.|Något jag glömde innan jag gick hemifrån: ___.|Algo que olvidé al salir: ___.',
+    'On a rainy day at home, I might ___.|Plan na deszczowy dzień w domu: ___.|An einem Regentag zu Hause könnte ich ___.|Par temps de pluie à la maison, je pourrais ___.|In casa, quando piove, potrei ___.|En regnig dag hemma kan jag ___.|En casa, cuando llueve, puedo ___.',
+    'A topping on my pizza: ___.|Dodatek do mojej pizzy: ___.|Ein Belag auf meiner Pizza: ___.|Un ingrédient sur ma pizza : ___.|Un ingrediente sulla mia pizza: ___.|På min pizza: ___.|Un ingrediente de mi pizza: ___.',
+    'Something that made a loud noise: ___.|Źródło głośnego dźwięku: ___.|Das laute Geräusch kam von: ___.|À l’origine du bruit : ___.|La causa del rumore: ___.|Något som lät högt: ___.|Algo que hizo mucho ruido: ___.',
+    'Something growing in my garden: ___.|W moim ogrodzie rośnie: ___.|Etwas, das in meinem Garten wächst: ___.|Quelque chose qui pousse dans mon jardin : ___.|Qualcosa che cresce nel mio giardino: ___.|Något som växer i min trädgård: ___.|Algo que crece en mi huerto: ___.',
+    'Something I saw at the train station: ___.|Na dworcu widać: ___.|Am Bahnhof sah ich: ___.|À la gare, j’ai vu : ___.|Alla stazione ho visto: ___.|På stationen såg jag: ___.|Algo que vi en la estación: ___.',
+    'Something I use when painting: ___.|Narzędzie lub materiał do malowania: ___.|Etwas, das ich zum Malen brauche: ___.|Pour peindre, j’utilise : ___.|Qualcosa che uso per dipingere: ___.|Något jag använder när jag målar: ___.|Algo que uso al pintar: ___.',
+    'A pet I might keep at home: ___.|Zwierzę domowe: ___.|Ein Haustier, das ich mir vorstellen kann: ___.|Un animal de compagnie que je pourrais avoir : ___.|Un animale da compagnia che potrei avere: ___.|Ett husdjur jag skulle kunna ha: ___.|Una mascota que podría tener: ___.',
+    'Something I eat for breakfast: ___.|Na śniadanie może być: ___.|Bei mir zum Frühstück: ___.|À mon petit déjeuner : ___.|A colazione da me: ___.|Något jag äter till frukost: ___.|Algo que como en el desayuno: ___.',
+    'Something in my school bag: ___.|Zawartość mojego plecaka szkolnego: ___.|In meiner Schultasche: ___.|Dans mon cartable : ___.|Nel mio zaino di scuola: ___.|I min skolväska: ___.|En mi mochila escolar: ___.',
+    'Something I wear when it is cold: ___.|Coś do założenia na mróz: ___.|Etwas, das ich anziehe, wenn mir kalt ist: ___.|Un vêtement que je porte quand il fait froid : ___.|Qualcosa che indosso quando fa freddo: ___.|Något jag har på mig när det är kallt: ___.|Algo que me pongo cuando hace frío: ___.',
+    'Something I see in the night sky: ___.|Na nocnym niebie widać: ___.|Etwas, das ich am Nachthimmel sehe: ___.|Dans le ciel de nuit, on aperçoit : ___.|Qualcosa che vedo nel cielo di notte: ___.|Något jag ser på natthimlen: ___.|Algo que veo en el cielo nocturno: ___.',
+    'At the park, I might ___.|Pomysł na spędzenie czasu w parku: ___.|Im Park könnte ich ___.|Au parc, je pourrais : ___.|Al parco potrei ___.|I parken kan jag ___.|En el parque puedo ___.',
+    'Something at my birthday party: ___.|Na urodzinach jest: ___.|Etwas auf meiner Geburtstagsfeier: ___.|À ma fête d’anniversaire : ___.|Qualcosa alla mia festa di compleanno: ___.|Något på mitt födelsedagskalas: ___.|Algo en mi fiesta de cumpleaños: ___.',
+    'One thing I do before going on air: ___.|Jedna czynność przed rozpoczęciem transmisji: ___.|Was ich vor dem Livestream mache: ___.|Ce que je fais avant de lancer le direct : ___.|Una cosa che faccio prima della diretta: ___.|Något jag gör före sändning: ___.|Algo que hago antes de salir en directo: ___.',
+)
+
+# Authored answer boards with editable slot weights, not statistical surveys.
+NATIONAL_BOARDS = {
+    'pl': (
+        ('Co można zjeść na polskim jarmarku?', 'Przekąska z polskiego jarmarku: ___.',
+         'pierogi;oscypek;bigos;placki ziemniaczane;kiełbasa;pączek/pączki;chleb ze smalcem'),
+        ('Jakie potrawy kojarzą się z tradycyjną polską Wigilią?', 'Potrawa z polskiego stołu wigilijnego: ___.',
+         'barszcz/barszcz czerwony;pierogi z kapustą i grzybami;karp;kutia;makowiec;kompot z suszu;kapusta z grzybami'),
+        ('Gdzie można się wybrać na wypoczynek w polskie góry?', 'Miejscowość na polski górski urlop: ___.',
+         'Zakopane;Karpacz;Szklarska Poręba;Krynica-Zdrój;Wisła;Szczyrk;Szczawnica'),
+    ),
+    'de': (
+        ('Was bekommt man auf dem Münchner Oktoberfest zu essen?', 'Etwas Essbares auf der Wiesn: ___.',
+         'Brezel/Breze;Hendl;Bratwurst;Lebkuchenherz;Pommes;Zuckerwatte;Apfelstrudel'),
+        ('Was könnte man auf einem deutschen Weihnachtsmarkt kaufen?', 'Etwas vom Weihnachtsmarkt: ___.',
+         'Glühwein;gebrannte Mandeln;Lebkuchen;Christbaumschmuck;Kerzen;Maroni;Holzspielzeug'),
+        ('Welche Urlaubsziele liegen an der deutschen Nordsee?', 'Ein Reiseziel an der deutschen Nordsee: ___.',
+         'Sylt;Büsum;Cuxhaven;Norderney;Borkum;Sankt Peter-Ording;Helgoland'),
+    ),
+    'fr': (
+        ('Que pourrait-on acheter dans une pâtisserie française ?', 'Dans la vitrine de la pâtisserie : ___.',
+         'croissant;éclair;millefeuille/mille-feuille;chouquette;tarte aux fruits;Paris-Brest;flan pâtissier'),
+        ('Que peut-on apercevoir en regardant passer le Tour de France ?', 'Au bord du Tour de France, je vois : ___.',
+         'cyclistes/coureurs;maillot jaune;spectateurs;caravane;voitures d’équipe;motos;drapeaux'),
+        ('Quelles villes peut-on visiter sur la Côte d’Azur ?', 'Une étape possible sur la Côte d’Azur : ___.',
+         'Nice;Cannes;Antibes;Menton;Saint-Tropez;Fréjus;Villefranche-sur-Mer'),
+    ),
+    'it': (
+        ('Cosa si può ordinare in una trattoria italiana?', 'Sul menù di una trattoria: ___.',
+         'pasta;risotto;polpette;bruschetta;gnocchi;tiramisù/tiramisu;minestrone'),
+        ('Cosa si può vedere al Carnevale di Venezia?', 'Durante il Carnevale, a Venezia si vede: ___.',
+         'maschere;costumi;coriandoli;cappelli;piume;mantelli;gondole'),
+        ('Cosa si può visitare passeggiando a Venezia?', 'Una tappa durante una visita a Venezia: ___.',
+         'Piazza San Marco;Ponte di Rialto;Palazzo Ducale;Ponte dei Sospiri;Basilica di San Marco;Canal Grande;Gallerie dell’Accademia'),
+    ),
+    'sv': (
+        ('Vad brukar man kunna bjuda på till svensk fika?', 'På fikabordet: ___.',
+         'kaffe;kanelbulle;chokladboll;småkaka;saft;mjuk kaka;semla'),
+        ('Vad kan man se på ett svenskt midsommarfirande?', 'Något på midsommarfirandet: ___.',
+         'midsommarstång;blomsterkrans;sill;jordgubbstårta;nypotatis;dans;dragspel'),
+        ('Vilka orter är möjliga mål för en resa till de svenska fjällen?', 'En möjlig destination i svenska fjällen: ___.',
+         'Åre;Sälen;Idre;Funäsdalen;Hemavan;Abisko;Vemdalen'),
+    ),
+    'es': (
+        ('¿Qué tapas se pueden pedir en un bar español?', 'Una tapa que pediría en un bar: ___.',
+         'tortilla de patatas/tortilla española;croquetas;patatas bravas;aceitunas;jamón ibérico;gambas al ajillo;calamares'),
+        ('¿Qué se suele ver en una cabalgata de Reyes en España?', 'En la cabalgata de Reyes veo: ___.',
+         'Reyes Magos;carrozas;caramelos;pajes;coronas;músicos;luces'),
+        ('¿Qué lugares se pueden visitar en la histórica ciudad de Sevilla?', 'Una parada en una visita por Sevilla: ___.',
+         'Giralda;Real Alcázar/Alcázar;Plaza de España;Torre del Oro;Catedral de Sevilla;Parque de María Luisa;Triana'),
+    ),
+}
+
+NATIONAL_REBUSES = {
+    'pl': (
+        ('🥖 🧈', 'bułka z masłem'),
+        ('💬 🐺', 'o wilku mowa'),
+        ('👩‍🍳 6️⃣ 🚫 🍽️', 'gdzie kucharek sześć tam nie ma co jeść'),
+    ),
+    'de': (
+        ('🐈 🛍️ 💶', 'die Katze im Sack kaufen/Katze im Sack kaufen'),
+        ('2️⃣ 🪰 👏', 'zwei Fliegen mit einer Klappe schlagen'),
+        ('🦉 ➡️ 🏛️', 'Eulen nach Athen tragen'),
+    ),
+    'fr': (
+        ('🌧️ 🪢', 'il pleut des cordes/pleuvoir des cordes'),
+        ('👅 ➡️ 🐈', 'donner sa langue au chat'),
+        ('🐈 🗣️ 😷', 'avoir un chat dans la gorge'),
+    ),
+    'it': (
+        ('👄 🐺 🍀', 'in bocca al lupo'),
+        ('👐 🕳️ 💸', 'avere le mani bucate/mani bucate'),
+        ('🪰 ➡️ 🐘', 'fare di una mosca un elefante'),
+    ),
+    'sv': (
+        ('🚫 🐄 🧊', 'ingen ko på isen'),
+        ('🤏 🧂 🤨', 'ta det med en nypa salt/en nypa salt'),
+        ('🦉 🌿 🌫️', 'ana ugglor i mossen/ugglor i mossen'),
+    ),
+    'es': (
+        ('👤 ☁️ 💭', 'estar en las nubes'),
+        ('🍞 😋', 'ser pan comido/pan comido'),
+        ('🐴 🎁 🚫 🦷', 'a caballo regalado no le mires el diente/a caballo regalado no se le mira el diente'),
+    ),
+}
+
+
 CULTURE = (
     ('Who painted the Mona Lisa?|Kto namalował Monę Lisę?|Wer malte die Mona Lisa?|Qui a peint La Joconde ?|Chi ha dipinto la Gioconda?|Vem målade Mona Lisa?|¿Quién pintó la Mona Lisa?', 'Leonardo da Vinci'),
     ('Who wrote Hamlet?|Kto napisał Hamleta?|Wer schrieb Hamlet?|Qui a écrit Hamlet ?|Chi ha scritto Amleto?|Vem skrev Hamlet?|¿Quién escribió Hamlet?', 'William Shakespeare'),

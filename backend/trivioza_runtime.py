@@ -14,6 +14,7 @@ import sqlite3
 from threading import RLock
 import time
 import unicodedata
+from uuid import uuid4
 
 
 LANGUAGES = {
@@ -89,7 +90,16 @@ ARTICLES = {
     'es': {'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas'},
 }
 SPECIAL_LETTERS = str.maketrans({'ł': 'l', 'ø': 'o', 'æ': 'ae', 'œ': 'oe', 'đ': 'd'})
-PRICE_INPUT = re.compile(r"(?i)^(?:pln|sek|eur|gbp|usd|cad|chf|mxn|kr|zł|zl|€|£|\$)?\s*([0-9][0-9.,'\s]*?)\s*(?:pln|sek|eur|gbp|usd|cad|chf|mxn|kr|zł|zl|€|£|\$)?$")
+PRICE_MARKERS = {
+    '$': {'USD', 'CAD', 'MXN'}, '£': {'GBP'}, '€': {'EUR'}, 'kr': {'SEK'}, 'zł': {'PLN'}, 'zl': {'PLN'},
+    'us$': {'USD'}, 'ca$': {'CAD'}, 'c$': {'CAD'}, 'mx$': {'MXN'},
+    **{code.lower(): {code} for code in ('PLN', 'SEK', 'EUR', 'GBP', 'USD', 'CAD', 'CHF', 'MXN')},
+}
+PRICE_MARKERS_PATTERN = '|'.join(re.escape(marker) for marker in PRICE_MARKERS)
+PRICE_MARKER = re.compile(PRICE_MARKERS_PATTERN, re.IGNORECASE)
+PRICE_INPUT = re.compile(rf"(?i)^(?P<before>(?:(?:{PRICE_MARKERS_PATTERN})\s*){{0,2}})"
+                         rf"(?P<number>[0-9][0-9.,'\s]*?)"
+                         rf"(?P<after>(?:\s*(?:{PRICE_MARKERS_PATTERN})){{0,2}})$")
 PRICE_GROUPS = re.compile(r"^[0-9]{1,3}(?P<separator>[ .,'])[0-9]{3}(?:(?P=separator)[0-9]{3})*$")
 OPTION_INPUT = re.compile(r'(?i)^(?:option\s+)?([abcd1-4])\s*[.)!]?$')
 CHAT_PREFIX = re.compile(r'(?i)^!(?:answer|guess)\s+')
@@ -181,12 +191,17 @@ def _lookup_answer(guess: str, choices: dict[str, int]) -> int | None:
     return matches[0] if len(matches) == 1 else None
 
 
-def parse_price(value: str) -> int | None:
+def parse_price(value: str, *, currency: str | None = None) -> int | None:
     """Return minor units from a single plausible, localized number."""
     token = PRICE_INPUT.fullmatch(value.strip())
     if not token:
         return None
-    number = ' '.join(token[1].split())
+    markers = [PRICE_MARKERS[marker.casefold()] for marker in PRICE_MARKER.findall(f"{token['before']} {token['after']}")]
+    if markers:
+        possibilities = set.intersection(*markers)
+        if not possibilities or currency is not None and currency not in possibilities:
+            return None
+    number = ' '.join(token['number'].split())
     if len(number) > 18:
         return None
     decimal = re.search(r'[,.]([0-9]{1,2})$', number)
@@ -308,6 +323,7 @@ class Game:
         self._phase = 'idle'
         self._round = 0
         self._question = None
+        self._round_id = None
         self._deadline = None
         self._advance_at = None
         self._started_at = None
@@ -331,7 +347,7 @@ class Game:
         with self._lock:
             if not self._closed:
                 try:
-                    self._finish_match()
+                    self._finish_match('interrupted')
                 finally:
                     self._db.close()
                     self._closed = True
@@ -415,7 +431,11 @@ class Game:
             raise RuntimeError('This language needs at least five complete category columns.')
         daily_double = self._rng.randrange(25)
         board = []
-        for column, category in enumerate(self._rng.sample(candidates, k=5)):
+        selected = self._rng.sample(candidates, k=5)
+        national = [category for category in candidates if any(question['national'] for question in categories[category])]
+        if national and not any(category in national for category in selected):
+            selected[-1] = self._rng.choice(national)
+        for column, category in enumerate(selected):
             choices = categories[category].copy()
             self._rng.shuffle(choices)
             cells = []
@@ -447,6 +467,11 @@ class Game:
                 f'SELECT * FROM products WHERE language=? AND region=? AND category IN ({placeholders}) ORDER BY id',
                 (language, region, *categories),
             ).fetchall()
+            tiers = len(DIFFICULTIES)
+            if len(candidates) >= tiers:
+                ordered = sorted(candidates, key=lambda item: item['price'])
+                tier = DIFFICULTIES.index(self._difficulty())
+                candidates = ordered[tier * len(ordered) // tiers:(tier + 1) * len(ordered) // tiers]
         else:
             candidates = self._pool(format_id)
             preferred = [row for row in candidates if row['difficulty'] == self._difficulty()]
@@ -460,6 +485,12 @@ class Game:
         if format_id == 'price':
             product = dict(self._rng.choice(fresh))
             return {'id': product['id'], 'prompt': PRICE_PROMPTS[product['language']], 'options': [], 'product': product}
+        if self._config['national'] and self._config['language'] != 'en':
+            # Space local questions out so adding one national set doesn't hide
+            # the general question bank or make the toggle invisible in a short show.
+            local_turn = self._round % 4 == 0
+            matching = [row for row in fresh if bool(row['national']) == local_turn]
+            fresh = matching or fresh
         return self._as_question(self._rng.choice(fresh))
 
     def _set_phase(self, phase: str, *, duration: int | None = None):
@@ -469,6 +500,7 @@ class Game:
     def _new_question(self, question: dict):
         self._round += 1
         self._question = question
+        self._round_id = uuid4().hex
         self._played.add(question['id'])
         self._attempts.clear()
         self._choices = _answer_choices(question.get('answers', []), self._config['language'])
@@ -506,11 +538,16 @@ class Game:
     def _all_tiles(self):
         return [cell for column in self._board for cell in column['cells']]
 
-    def _finish_match(self):
+    def _finish_match(self, outcome: str | None = None):
         if self._match_id is not None:
             with self._db:
+                now = self._now()
+                if outcome and self._question and self._phase in ('intro', 'open', 'locked'):
+                    self._db.execute('INSERT OR IGNORE INTO rounds VALUES (?, ?, ?, ?, ?, ?, ?)',
+                                     (self._match_id, self._round, self._question['id'], outcome,
+                                      len(self._attempts), now, '[]'))
                 self._db.execute('UPDATE matches SET closed_ms=? WHERE id=? AND closed_ms IS NULL',
-                                 (self._now(), self._match_id))
+                                 (now, self._match_id))
 
     def _choose(self, identifier: str):
         if self._phase != 'board':
@@ -681,7 +718,7 @@ class Game:
             elif action == 'skip':
                 self._next(skip=True)
             elif action == 'stop':
-                self._finish_match()
+                self._finish_match('stopped')
                 self._reset()
             else:
                 raise ValueError('Choose a supported host action.')
@@ -709,7 +746,7 @@ class Game:
                     return False
                 choice = 'abcd'.index(match[1].lower()) if match[1].isalpha() else int(match[1]) - 1
             elif format_id == 'price':
-                choice = parse_price(text)
+                choice = parse_price(text, currency=self._question['product']['currency'])
                 if choice is None:
                     return False
             else:
@@ -720,7 +757,9 @@ class Game:
                     self._matched[text] = _lookup_answer(text, self._choices)
                 choice = self._matched[text]
             self._attempts[user_id] = Guess(user_id, display, choice)
-            if format_id in ('america', 'feud'):
+            if format_id == 'jeopardy' and choice is not None:
+                self._close_chat()
+            elif format_id in ('america', 'feud'):
                 if choice is not None:
                     self._solved.add(choice)
                     if len(self._solved) == len(self._question['answers']):
@@ -784,7 +823,8 @@ class Game:
         question = self._question
         format_id = self._config['format']
         revealed = self._phase in ('reveal', 'scoreboard')
-        safe = {key: question[key] for key in ('id', 'prompt', 'options', 'emoji', 'points', 'daily_double') if key in question}
+        safe = {key: question[key] for key in ('prompt', 'options', 'emoji', 'points', 'daily_double') if key in question}
+        safe['id'] = self._round_id
         answers = question.get('answers', [])
         if format_id == 'price':
             product = question['product']

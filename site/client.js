@@ -25,12 +25,15 @@ export const refreshPrices = () => request('/prices/refresh', {
   method: 'POST', headers,
 });
 
-export function connect(onState, onStatus) {
+export function connect(onState, onStatus, { broadcast = false } = {}) {
+  let socketPath = broadcast ? '/trivioza/ws' : '/ws/trivioza';
+  const statePath = broadcast ? '/trivioza/state' : api + '/state';
   let socket;
   let timer;
   let delay = 650;
   let revision = -1;
   let closed = false;
+  let socketReady = false;
 
   function accept(value, fresh = false) {
     const state = value?.state ?? value;
@@ -57,7 +60,7 @@ export function connect(onState, onStatus) {
 
   function open() {
     if (closed) return;
-    const url = new URL('/ws/trivioza', location.href);
+    const url = new URL(socketPath, location.href);
     url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
     let fresh = true;
     try { socket = new WebSocket(url); } catch { schedule(); return; }
@@ -66,6 +69,7 @@ export function connect(onState, onStatus) {
       try { state = JSON.parse(event.data); } catch { return; }
       if (typeof (state?.state ?? state)?.phase !== 'string') return;
       if (fresh) {
+        socketReady = true;
         onStatus('online');
         delay = 650;
       }
@@ -75,7 +79,16 @@ export function connect(onState, onStatus) {
     socket.addEventListener('close', schedule, { once: true });
   }
 
-  const initial = request('/state').then(state => accept(state)).catch(() => {});
+  const initial = fetch(statePath, { cache: 'no-store' })
+    .then(response => {
+      if (broadcast && !socketReady && [404, 405].includes(response.status)) {
+        socketPath = '/ws/trivioza';
+        if (socket?.readyState < WebSocket.CLOSING) socket.close();
+        return request('/state');
+      }
+      return response.ok ? response.json() : null;
+    })
+    .then(state => accept(state)).catch(() => {});
   open();
   return { accept, initial, stop };
 }

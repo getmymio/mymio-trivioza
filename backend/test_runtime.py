@@ -80,10 +80,15 @@ class EngineTest(unittest.TestCase):
         self.assertEqual(parse_price('12,50'), 1250)
         self.assertIsNone(parse_price('12,50,0'))
         self.assertIsNone(parse_price('12 or 13'))
+        self.assertIsNone(parse_price('£120 CAD'))
+        self.assertIsNone(parse_price('12500zł', currency='EUR'))
+        self.assertEqual(parse_price('MXN $125', currency='MXN'), 12500)
 
     def test_millionaire_poll_stays_public_without_answer_and_protects_safe_step(self):
         initial = self.open('millionaire')
         self.assertNotIn('answer', initial['question'])
+        public_id = initial['question']['id']
+        self.assertNotEqual(public_id, self.game._question['id'])
         for round_no in range(5):
             self.assertTrue(self.game.accept_chat('1', 'Ada', 'B'))
             self.assertFalse(self.game.accept_chat('1', 'Ada', 'A'))
@@ -95,6 +100,7 @@ class EngineTest(unittest.TestCase):
             if round_no < 4:
                 self.game.command('next')
                 self.game.command('open')
+                self.assertNotEqual(self.game.snapshot()['question']['id'], public_id)
         self.assertEqual(self.game.snapshot()['leaderboard'][0]['points'], PRIZES[4])
         self.game.command('next')
         self.game.command('open')
@@ -114,7 +120,8 @@ class EngineTest(unittest.TestCase):
         initial = self.open('price', region='US')
         self.assertEqual(initial['question']['product']['currency'], 'USD')
         self.assertNotIn('price', initial['question']['product'])
-        self.game.accept_chat('1', 'Ada', '$135')
+        self.assertFalse(self.game.accept_chat('1', 'Ada', '£135'))
+        self.assertTrue(self.game.accept_chat('1', 'Ada', '$135'))
         self.game.accept_chat('2', 'Sam', '$136')
         self.game.accept_chat('3', 'Lee', '$134')
         result = self.reveal()
@@ -122,13 +129,29 @@ class EngineTest(unittest.TestCase):
         self.assertEqual(result['winners'][0]['name'], 'Ada')
         self.assertEqual(result['winners'][0]['points'], 1500)
 
+    def test_price_difficulty_changes_the_market_price_tier(self):
+        with closing(sqlite3.connect(self.database)) as database, database:
+            database.executemany('INSERT INTO products VALUES (?,?,?,?,?,?,?,?,?,?,?)', (
+                ('low-camera', 'en', 'US', 'electronics', 'Compact camera', '', 'USD',
+                 3_500, '📷', None, 'reference'),
+                ('high-camera', 'en', 'US', 'electronics', 'Studio camera', '', 'USD',
+                 65_000, '📷', None, 'reference'),
+            ))
+        for difficulty, expected in (('easy', 3_500), ('medium', 13_500), ('hard', 65_000)):
+            with self.subTest(difficulty=difficulty):
+                self.open('price', region='US', difficulty=difficulty)
+                self.assertEqual(self.reveal()['question']['product']['price'], expected)
+                self.game.command('stop')
+
     def test_jeopardy_board_has_twenty_five_tiles_and_first_correct_gets_points(self):
         initial = self.open('jeopardy')
         self.assertEqual([cell['points'] for cell in initial['board'][0]['cells']], [200, 400, 600, 800, 1000])
         self.assertEqual(sum(len(column['cells']) for column in initial['board']), 25)
         self.assertNotIn('daily_double', initial['board'][0]['cells'][0])
-        self.game.accept_chat('1', 'Ada', 'frnce')
-        self.game.accept_chat('2', 'Sam', 'France')
+        self.assertTrue(self.game.accept_chat('1', 'Ada', 'frnce'))
+        self.assertEqual(self.game.snapshot()['phase'], 'locked')
+        self.assertNotIn('answer', self.game.snapshot()['question'])
+        self.assertFalse(self.game.accept_chat('2', 'Sam', 'France'))
         winners = self.reveal()['winners']
         self.assertEqual([item['name'] for item in winners], ['Ada'])
         self.assertIn(winners[0]['points'], (200, 400))
@@ -213,6 +236,19 @@ class EngineTest(unittest.TestCase):
             self.assertEqual(database.execute('select outcome,guesses from rounds').fetchone(), ('revealed', 1))
             self.assertIsNotNone(database.execute('select closed_ms from matches').fetchone()[0])
 
+    def test_stopped_and_interrupted_rounds_are_recorded_without_awards(self):
+        self.open('millionaire')
+        self.game.accept_chat('1', 'Ada', 'B')
+        self.game.command('stop')
+        self.open('millionaire')
+        self.game.accept_chat('1', 'Ada', 'B')
+        self.game.close()
+        with closing(sqlite3.connect(self.database)) as database:
+            self.assertEqual(database.execute('SELECT outcome,guesses FROM rounds ORDER BY match_id').fetchall(),
+                             [('stopped', 1), ('interrupted', 1)])
+            self.assertEqual(database.execute('SELECT count(*) FROM leaderboard').fetchone()[0], 0)
+            self.assertEqual(database.execute('SELECT count(*) FROM matches WHERE closed_ms IS NULL').fetchone()[0], 0)
+
     def test_optional_market_region_survives_offline_seed_updates(self):
         with closing(sqlite3.connect(self.database)) as writer, writer:
             writer.execute('INSERT INTO products VALUES (?,?,?,?,?,?,?,?,?,?,?)', (
@@ -252,6 +288,27 @@ class EngineTest(unittest.TestCase):
 
 @unittest.skipUnless(SEED.is_file(), 'The release seed archive is generated separately.')
 class SeedSmokeTest(unittest.TestCase):
+    def test_national_rounds_show_up_at_every_difficulty_and_mix_with_general_rounds(self):
+        seed = json.loads(gzip.decompress(SEED.read_bytes()))
+        national = {row['id'] for row in seed['questions'] if row['national']}
+        local_clue_topics = {row['language']: row['category'] for row in seed['questions']
+                             if row['national'] and row['format'] == 'jeopardy'}
+        with tempfile.TemporaryDirectory() as folder, closing(Game(Path(folder) / 'trivioza.db', SEED)) as game:
+            for language in LANGUAGES.keys() - {'en'}:
+                for format_id in FORMATS.keys() - {'price'}:
+                    for difficulty in ('easy', 'medium', 'hard'):
+                        with self.subTest(language=language, format=format_id, difficulty=difficulty):
+                            game.command('configure', {'language': language, 'format': format_id,
+                                                       'national': True, 'difficulty': difficulty})
+                            started = game.command('start')
+                            if format_id == 'jeopardy':
+                                self.assertIn(local_clue_topics[language], {col['category'] for col in started['board']})
+                            else:
+                                self.assertIn(game._question['id'], national)
+                                game.command('skip')
+                                self.assertNotIn(game._question['id'], national)
+                            game.command('stop')
+
     def test_release_catalog_initializes_every_language_and_format(self):
         seed = json.loads(gzip.decompress(SEED.read_bytes()))
         languages = Counter(question['language'] for question in seed['questions'])
@@ -264,6 +321,11 @@ class SeedSmokeTest(unittest.TestCase):
                 options = {normalize_answer(option, language) for option in question['options']}
                 self.assertEqual(len(options), 4, question['id'])
                 self.assertIn(normalize_answer(question['answers'][0]['text'], language), options, question['id'])
+            elif question['format'] == 'america':
+                self.assertIn('___', question['prompt'], question['id'])
+            elif question['format'] == 'emogenius':
+                self.assertLessEqual(2, len(question['emoji'].split()), question['id'])
+                self.assertLessEqual(len(question['emoji'].split()), 6, question['id'])
         with tempfile.TemporaryDirectory() as folder, closing(Game(Path(folder) / 'trivioza.db', SEED)) as game:
             for language in LANGUAGES:
                 for format_id in FORMATS:

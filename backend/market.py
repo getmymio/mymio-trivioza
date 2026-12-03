@@ -144,7 +144,11 @@ def refresh(game, database):
         for source, rows in results.items():
             if rows:
                 products = {row['id']: tuple(row[field] for field in fields) for row in rows}
-                connection.execute('DELETE FROM products WHERE source=?', (source,))
+                refreshed_markets = {(source, row['language'], row['region'], row['currency']) for row in rows}
+                connection.executemany(
+                    'DELETE FROM products WHERE source=? AND language=? AND region=? AND currency=?',
+                    refreshed_markets,
+                )
                 connection.executemany('INSERT INTO products VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', products.values())
                 saved[source] = len(products)
     game.reload_product_catalog()

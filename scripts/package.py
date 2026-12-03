@@ -16,7 +16,7 @@ LANGUAGES = {"en", "pl", "de", "fr", "it", "sv", "es"}
 
 def main():
     site = ROOT / "site"
-    for entry in ("site/index.html", "site/overlay/index.html", *PRIVATE):
+    for entry in ("site/index.html", "site/overlay/index.html", "site/flags.svg", *PRIVATE):
         if not (ROOT / entry).is_file():
             raise SystemExit(f"The release is missing {entry}")
     with gzip.open(ROOT / "data/seed.json.gz", "rt", encoding="utf-8") as source:

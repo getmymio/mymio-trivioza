@@ -16,29 +16,45 @@
     "it": {"title": "Zero e Lode", "url": "https://www.rai.it/dl/docs/1516207909436A_11779193_11779577_1_2__11779193_ZERO_E_LODE_REGOLAMENTO_DI_GIOCO.pdf"}
   },
   "price": {
-    "en": {"title": "The Price Is Right", "url": "https://www.cbs.com/shows/the_price_is_right/"},
+    "en": {
+      "title": "The Price Is Right", "url": "https://www.cbs.com/shows/the_price_is_right/",
+      "regions": {"GB": {"title": "The Price Is Right", "url": "https://www.itv.com/watch/the-price-is-right/Ya0213"}}
+    },
     "pl": {"title": "Cena jest właściwa", "url": "https://bibliotekacyfrowa.eu/Content/12678/5905-0001.pdf#page=5"},
     "de": {"title": "Der Preis ist heiß", "url": "https://plus.rtl.de/der-preis-ist-heiss-primetime-p_10622"},
     "fr": {"title": "Le Juste Prix", "url": "https://www.m6.fr/le-juste-prix-p_25524"},
     "it": {"title": "OK, il prezzo è giusto!", "url": "https://mediasetinfinity.mediaset.it/news/mediasetinfinity/okilprezzoegiusto/ok-il-prezzo-e-giusto-ilary-blasi-7-dicembre-canale-5_SE000000002788_t4pFqa6NwaPx9k9PNQQtVKz"},
-    "es": {"title": "El precio justo", "url": "https://www.telecinco.es/el-precio-justo/"}
+    "es": {
+      "title": "El precio justo", "url": "https://www.rtve.es/play/videos/el-precio-justo/",
+      "regions": {"MX": {"title": "Atínale al precio", "url": "https://www.lasestrellas.tv/famosos/famosos-que-son-familia-pero-no-te-habias-dado-cuenta"}}
+    }
   },
   "jeopardy": {
     "en": {"title": "Jeopardy!", "url": "https://www.jeopardy.com/"},
     "pl": {"title": "Va Banque", "url": "https://vod.tvp.pl/programy%2C88/va-banque-odcinki%2C274168"},
     "de": {"title": "Jeopardy!", "url": "https://www.rtl.de/cms/jeopardy-joachim-llambi-moderiert-die-neuauflage-3036635.html"},
-    "sv": {"title": "Jeopardy!", "url": "https://www.svt.se/nyheter/utrikes/snacka-om-stormastare"}
+    "fr": {"title": "Jeopardy !", "url": "https://www.tf1.fr/le-figaro/le-buzz-tv/videos/philippe-risoli-58843905.html"},
+    "it": {"title": "Rischiatutto", "url": "https://www.teche.rai.it/2016/02/5-febbraio-1970-prima-puntata-di-rischiatutto/"},
+    "sv": {"title": "Jeopardy!", "url": "https://www.svt.se/nyheter/utrikes/snacka-om-stormastare"},
+    "es": {"title": "Jeopardy", "url": "https://www.rtve.es/play/videos/jeopardy/"}
   },
   "america": {
     "en": {"title": "America Says", "url": "https://www.gameshownetwork.com/about"}
   },
   "feud": {
-    "en": {"title": "Family Feud", "url": "https://www.familyfeud.com/"},
+    "en": {
+      "title": "Family Feud", "url": "https://www.familyfeud.com/",
+      "regions": {"GB": {"title": "Family Fortunes", "url": "https://www.itv.com/presscentre/sites/default/files/itv_forward_planning_brochure_.pdf#page=12"}}
+    },
     "pl": {"title": "Familiada", "url": "https://www.tvp.pl/program-tv/familiada-odc-specjalny-3154/6ae13b4cd0341044f3191c14"},
     "de": {"title": "Familien-Duell", "url": "https://www.ufa.de/produktionen/1995"},
     "fr": {"title": "Une famille en or", "url": "https://www.tf1.fr/tf1/une-famille-en-or"},
+    "it": {"title": "Famiglie d’Italia", "url": "https://www.la7.it/famiglie-ditalia"},
     "sv": {"title": "Familjefejden", "url": "https://www.wikidata.org/wiki/Q20185096"},
-    "es": {"title": "Family Feud: La batalla de los famosos", "url": "https://www.antena3.com/programas/family-feud/noticias/antena-3-rueda-show-family-feud-batalla-famosos-presentado-nuria-roca_2021052060a64379361057000135f254.html"}
+    "es": {
+      "title": "Family Feud: La batalla de los famosos", "url": "https://www.antena3.com/programas/family-feud/noticias/antena-3-rueda-show-family-feud-batalla-famosos-presentado-nuria-roca_2021052060a64379361057000135f254.html",
+      "regions": {"MX": {"title": "100 mexicanos dijeron", "url": "https://prensa.televisa.com/wp-content/uploads/2022/03/boletin-e-2035-1.pdf#page=2"}}
+    }
   },
   "emogenius": {
     "en": {"title": "Emogenius", "url": "https://www.gameshownetwork.com/emogenius"}

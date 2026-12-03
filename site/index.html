@@ -73,10 +73,10 @@
                 <option value="progressive">Progressive</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option>
               </select></label>
             </div>
+            <label id="region-label"><span id="region-title">Market and currency</span> <select name="region" id="region"></select></label>
             <label class="check"><input type="checkbox" name="national"> Include nation-specific questions</label>
             <fieldset id="price-options" hidden>
               <legend>Price Check</legend>
-              <label id="region-label">Market and currency <select name="region" id="region"></select></label>
               <div class="country-categories" id="categories" role="group" aria-label="Product categories"></div>
               <p class="field-help">Products use the reference price saved for the game.</p>
               <div class="price-refresh"><button class="button quiet" type="button" id="refresh-prices">Refresh market data</button><span class="field-help" id="price-status" role="status"></span></div>
@@ -111,6 +111,12 @@
             <label>Browser Source URL <input id="obs-url" readonly></label>
             <div class="obs-actions"><button class="button" type="button" id="copy">Copy URL</button><a class="button quiet" id="open-obs" href="/trivioza/" target="_blank" rel="noopener">Open overlay</a></div>
             <p class="field-help" id="obs-instruction">Add a Browser Source in OBS. Paste the URL and set the width and height to 1280 × 720.</p>
+            <details class="obs-options">
+              <summary>Custom OBS address</summary>
+              <label>OBS host <input id="obs-origin" type="url" autocomplete="off" spellcheck="false" aria-describedby="obs-host-help obs-host-error"></label>
+              <p class="field-help" id="obs-host-help">Use this option if your proxy already serves Trivioza at an address such as https://mymio.live.</p>
+              <p class="field-help" id="obs-host-error" role="status" hidden>Enter an HTTP or HTTPS host address, such as https://mymio.live.</p>
+            </details>
           </div>
         </section>
         <section class="panel" aria-labelledby="chat-heading">

@@ -108,7 +108,15 @@ function selectOptions(element, entries) {
   if (entries.some(([value]) => String(value) === old)) element.value = old;
 }
 
+function languageReference(format, language) {
+  const references = catalog?.references ?? catalog?.tv_references;
+  return catalog?.formats?.[format]?.references?.[language] ?? references?.[format]?.[language];
+}
+
 function setRegions(language, preferred) {
+  const format = byId('format').value;
+  const forPrice = format === 'price';
+  const reference = languageReference(format, language);
   const regions = catalog?.languages?.[language]?.regions;
   const entries = regions && typeof regions === 'object' ? Object.entries(regions) : [];
   const labelCountry = new Intl.DisplayNames(['en'], { type:'region' });
@@ -117,11 +125,12 @@ function setRegions(language, preferred) {
     if (!/^[A-Z]{2}$/.test(key)) continue;
     const country = labelCountry.of(key) ?? key;
     const unit = typeof value === 'string' ? value : value?.currency;
-    items.push([key, country + (unit ? ' · ' + unit : '')]);
+    items.push([key, country + (forPrice && unit ? ' · ' + unit : '')]);
   }
   selectOptions(byId('region'), items);
   if (preferred !== undefined) byId('region').value = items.some(([key]) => key === preferred) ? preferred ?? '' : '';
-  byId('region-label').hidden = items.length <= 1;
+  byId('region-label').hidden = items.length <= 1 || !forPrice && !Object.keys(reference?.regions ?? {}).length;
+  text('region-title', forPrice ? 'Market and currency' : 'TV title region');
 }
 
 function prepareCatalog() {
@@ -171,9 +180,10 @@ function readConfig() {
 }
 
 function showReference(config) {
-  const format = catalog?.formats?.[config.format];
-  const references = catalog?.references ?? catalog?.tv_references;
-  const item = format?.references?.[config.language] ?? references?.[config.format]?.[config.language];
+  const reference = languageReference(config.format, config.language);
+  const locale = catalog?.languages?.[config.language]?.locale;
+  const defaultRegion = locale?.split('-').find(part => /^[A-Z]{2}$/.test(part));
+  const item = reference?.regions?.[config.region || defaultRegion] ?? reference;
   const title = typeof item === 'string' ? item : item?.title;
   const row = byId('show-reference');
   row.hidden = !title;
@@ -262,7 +272,7 @@ function update() {
   const isEligible = online && phase === 'open';
   byId('test-button').disabled = !isEligible || busy;
   if (isEligible !== practiceEligible) {
-    text('test-status', isEligible ? 'This sends a local guess to the current round. It can score points.' : 'Start a question and open chat to try a guess.');
+    text('test-status', isEligible ? 'Test before going live. This guess joins the current game and can score points.' : 'Start a question and open chat to try a guess.');
     practiceEligible = isEligible;
   }
   byId('price-options').hidden = config.format !== 'price';
@@ -338,6 +348,7 @@ async function getCatalog(first = false) {
       prepareCatalog();
       writeConfig(config ?? defaults);
     }
+    obsUrl();
     showTwitch();
     update();
   } catch (error) {
@@ -351,6 +362,7 @@ update();
 
 host.addEventListener('input', event => {
   if (event.target.name === 'language') setRegions(field('language').value, '');
+  if (event.target.name === 'format') setRegions(field('language').value);
   dirty = saved !== JSON.stringify(readConfig());
   update();
 });
@@ -378,31 +390,77 @@ byId('refresh-prices').addEventListener('click', async () => {
   try {
     const result = await refreshPrices();
     const count = Object.values(result.saved ?? {}).reduce((total, amount) => total + (Number(amount) || 0), 0);
-    text('price-status', count ? count + ' reference entries saved.' :
-      'No new prices were saved. The offline catalog is ready.');
+    const sourceNames = {
+      'market:open-prices':'Open Prices', 'market:scryfall':'Scryfall',
+      'market:pokemon-tcg':'Pokémon TCG API', 'demo:dummyjson':'DummyJSON', 'exchange-rates':'Exchange rates',
+    };
+    const unavailable = (result.unavailable ?? []).map(id => sourceNames[id]).filter(Boolean);
+    const summary = count ? count + ' reference entries saved.' : 'No new prices were saved. The offline catalog is ready.';
+    text('price-status', summary + (unavailable.length ? ' Unavailable: ' + unavailable.join(', ') + '.' : ''));
     await getCatalog();
   } catch (error) { text('price-status', error.message); }
   finally { refreshing = false; update(); }
 });
 
+const obsPreferenceKey = 'trivioza.obs.preferences';
+const obsOriginInput = byId('obs-origin');
+
+function asObsOrigin(value) {
+  try {
+    const url = new URL(value);
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash ||
+        !['/', '/trivioza', '/trivioza/'].includes(url.pathname)) return null;
+    return url.origin;
+  } catch { return null; }
+}
+
+function restoreObsPreferences() {
+  try {
+    const savedObs = JSON.parse(localStorage.getItem(obsPreferenceKey));
+    const origin = asObsOrigin(savedObs?.origin);
+    if (origin) obsOriginInput.value = origin;
+    if (['1280x720', '1920x1080'].includes(savedObs?.resolution)) byId('resolution').value = savedObs.resolution;
+    byId('sound').checked = savedObs?.sound === true;
+  } catch { /* The source can still be configured without browser storage. */ }
+}
+
 function obsUrl() {
-  const url = new URL('/trivioza/', location.href);
+  const defaultOrigin = asObsOrigin(catalog?.obs_origin) ?? location.origin;
+  const custom = obsOriginInput.value.trim();
+  const origin = custom ? asObsOrigin(custom) : defaultOrigin;
+  obsOriginInput.placeholder = defaultOrigin;
+  obsOriginInput.setAttribute('aria-invalid', String(!origin));
+  byId('obs-host-error').hidden = Boolean(origin);
+  byId('copy').disabled = !origin;
+  if (!origin) {
+    byId('obs-url').value = '';
+    byId('open-obs').removeAttribute('href');
+    return null;
+  }
+  const url = new URL('/trivioza/', origin);
   const resolution = byId('resolution').value;
+  const sound = byId('sound').checked;
   const [width, height] = resolution.split('x');
   url.searchParams.set('size', resolution);
-  if (byId('sound').checked) url.searchParams.set('sound', '1');
+  if (sound) url.searchParams.set('sound', '1');
   byId('obs-url').value = url.href;
   byId('open-obs').href = url.href;
   text('obs-instruction', 'Add a Browser Source in OBS. Paste the URL and set the width and height to ' + width + ' × ' + height + '.' +
-    (byId('sound').checked ? ' If sound stays muted, click the source once using Interact.' : ''));
+    (sound ? ' If sound stays muted, click the source once using Interact.' : ''));
+  try { localStorage.setItem(obsPreferenceKey, JSON.stringify({ origin:custom ? origin : '', resolution, sound })); }
+  catch { /* The selected URL remains available when storage is disabled. */ }
   return url.href;
 }
 
 for (const id of ['resolution','sound']) byId(id).addEventListener('change', obsUrl);
+obsOriginInput.addEventListener('input', obsUrl);
+restoreObsPreferences();
 obsUrl();
 byId('copy').addEventListener('click', async () => {
+  const url = obsUrl();
+  if (!url) return;
   try {
-    await navigator.clipboard.writeText(obsUrl());
+    await navigator.clipboard.writeText(url);
     notice('OBS URL copied.');
   } catch {
     byId('obs-url').select();

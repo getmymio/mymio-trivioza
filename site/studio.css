@@ -77,6 +77,9 @@ details[open] summary { margin-bottom:8px }
 .host-body details { margin-top:13px }
 .practice-form { display:grid; grid-template-columns:minmax(120px,1fr) minmax(160px,1.65fr) auto; align-items:end; gap:8px; margin-bottom:8px }
 .sound-controls { display:flex; gap:6px 12px; align-items:center; flex-wrap:wrap }
+.obs-options label { display:block; margin:.65rem 0 .4rem }
+.obs-options #obs-host-error { color:#ffabb7; margin:.35rem 0 0 }
+.obs-actions a:not([href]) { cursor:default; opacity:.55 }
 .link-button { cursor:pointer; color:var(--accent); text-decoration:underline; text-underline-offset:3px; border:0; background:none; font-size:11px; padding:3px 0 }
 .notice { margin:0 0 12px; padding:8px 12px; border:1px solid #536549; background:#26332a; border-radius:7px; color:#d1ead6; font-size:12px }
 .notice.error { border-color:#835551; background:#43282a; color:#ffd0d2 }

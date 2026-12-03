@@ -7,14 +7,20 @@ const patterns = {
   scoreboard: [[392,0,.20],[493.88,.11,.19],[587.33,.23,.40],[783.99,.37,.38]],
 };
 
-export async function playSound(phase, volume = .2) {
-  if (!patterns[phase] || !('AudioContext' in window)) return false;
+export async function unlockSound() {
+  if (!('AudioContext' in window)) return false;
   try {
     context ??= new AudioContext();
     // In OBS an interaction may be required to activate sound.
     if (context.state === 'suspended' && !navigator.userActivation?.isActive) return false;
     if (context.state === 'suspended') await context.resume();
-    if (context.state !== 'running') return false;
+    return context.state === 'running';
+  } catch { return false; }
+}
+
+export async function playSound(phase, volume = .2) {
+  if (!patterns[phase] || !Number.isFinite(volume) || volume <= 0 || !await unlockSound()) return false;
+  try {
     const now = context.currentTime + .025;
     const level = Math.max(.0001, Math.min(volume, .5)) * .31;
     for (const [frequency, offset, length] of patterns[phase]) {
