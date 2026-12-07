@@ -7,7 +7,7 @@ async function request(path, init) {
   try { data = await response.json(); } catch { /* Keep network errors readable. */ }
   if (!response.ok) {
     throw new Error(typeof data?.detail === 'string' ? data.detail :
-      response.status === 404 ? 'Trivioza could not connect. Open it through Mymio Extensions.' :
+      response.status === 404 ? 'Trivioza could not connect. Open it from Mymio add-ons.' :
         'Mymio could not complete that action.');
   }
   if (!data || typeof data !== 'object') throw new Error('Mymio returned an unreadable response.');

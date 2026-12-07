@@ -7,7 +7,7 @@ from pathlib import Path
 import random
 
 from seed_content import LANGUAGES, LOCALES, REBUSES, REGIONS, SURVEYS, TEXT
-from seed_prices import products
+from seed_prices import products, validate_products
 from seed_rounds import CULTURE, FILL_CLUES, NATIONAL, NATIONAL_BOARDS, NATIONAL_REBUSES, NATURE, SPORT
 
 
@@ -195,10 +195,7 @@ def validate(questions, catalog):
     ids = [question['id'] for question in questions]
     if len(set(ids)) != len(ids):
         raise ValueError('The seed contains duplicate question identifiers')
-    if len({item['id'] for item in catalog}) != len(catalog) or len(catalog) < 500:
-        raise ValueError('Catalog does not cover at least 500 unique products')
-    if len({item['currency'] for item in catalog}) < 7 or min(item['price'] for item in catalog) <= 0:
-        raise ValueError('Catalog lacks currency coverage')
+    validate_products(catalog)
     games = {'millionaire', 'pointless', 'jeopardy', 'america', 'feud', 'emogenius', 'price'}
     for language in LANGUAGES:
         rows = [question for question in questions if question['language'] == language]

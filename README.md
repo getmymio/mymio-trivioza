@@ -6,9 +6,9 @@ Trivioza is a local Twitch chat game show for Mymio Live. It has seven original 
 
 If Trivioza is missing from **Settings → Extensions**, download [the Trivioza-compatible Mymio bundle](https://github.com/getmymio/mymio-trivioza/releases/latest/download/mymio-trivioza-host.zip), extract it into its own folder, and run `setup.bat` on Windows or `setup.command` on macOS. Quit a running Mymio instance before starting setup. If Trivioza is already listed, keep using that installation.
 
-1. Open **Mymio Live → Settings → Extensions**. Install **Trivioza** and select **Open**.
-2. Connect Twitch through **Streamer → Connections**. Trivioza uses the connected channel's chat feed for answers. Try a test answer in the current game before starting your broadcast.
-3. Pick a language and format. Use **Guided** to control each phase or **Autopilot** to advance on a timer.
+1. Open **Add-ons** in Mymio Live, or **Settings → Extensions** in a compatible bundle. Install **Trivioza** and select **Open**.
+2. Select **Test in browser** beside **Start show**. A private round uses your selected format, language, style, and answer time. It advances automatically with a practice viewer. Use **Pause** or **Next phase** to inspect a step.
+3. Pick a language and format in **Show settings**. Use **Guided** to control each live phase or **Autopilot** to advance on a timer. **Show countdown on stage** controls timer visibility in the preview and OBS. The answer limit still applies. Connect Twitch through **Streamer → Connections** when you want to receive viewer answers.
 4. Copy the OBS URL shown in Trivioza. In OBS create a **Browser Source**, paste the URL, and set the width and height to the chosen resolution. Enable its audio if you want the synthesized cues.
 
 The overlay is served at `/trivioza` on the same Mymio Heart address, for example `http://127.0.0.1:8765/trivioza/`. Use the address shown in Mymio.
@@ -34,7 +34,7 @@ mymio.live {
 }
 ```
 
-The quiz and offline reference-price catalog work locally. Twitch is needed for real viewer answers. In Price Check, **Refresh price references** optionally caches public observations and marketplace references. Scryfall and Pokémon TCG API figures are converted using ECB rates through Frankfurter when available. DummyJSON entries are labelled as demonstration prices. If a source is unavailable, its previous cache and the offline catalog remain usable. Regional TV titles are provided for reference. [Question and product data sources](data/README.md)
+Price Check works offline with branded products and named shops for the selected market. Players see the product and shop while they guess. The reveal shows the recorded price and date, with a shop link in the control page when available. **Refresh price references** optionally adds recent grocery observations from [Open Prices](https://openfoodfacts.github.io/open-prices/guides/data/). The bundled listings and previously downloaded observations remain available offline. Twitch is needed for real viewer answers. [Question and product data sources](data/README.md)
 
 ## Development
 

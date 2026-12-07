@@ -25,6 +25,15 @@ export const labels = {
 const phaseIndex = { intro:0, board:1, open:2, locked:3, reveal:4, scoreboard:5 };
 const missLabels = { en:'Misses', pl:'Pudła', de:'Fehlversuche', fr:'Erreurs', it:'Errori', sv:'Missar', es:'Fallos' };
 const flagLabels = { en:'Flag', pl:'Flaga', de:'Flagge', fr:'Drapeau', it:'Bandiera', sv:'Flagga', es:'Bandera' };
+const priceLabels = {
+  en: ['Shop', 'Reference price', 'Price recorded', 'No shop price for this selection'],
+  pl: ['Sklep', 'Cena referencyjna', 'Data odczytu ceny', 'Brak ceny sklepowej dla tego wyboru'],
+  de: ['Shop', 'Referenzpreis', 'Preis erfasst am', 'Kein Shoppreis für diese Auswahl'],
+  fr: ['Boutique', 'Prix de référence', 'Prix relevé le', 'Aucun prix en boutique pour cette sélection'],
+  it: ['Negozio', 'Prezzo di riferimento', 'Prezzo rilevato il', 'Nessun prezzo di negozio per questa selezione'],
+  sv: ['Butik', 'Referenspris', 'Pris registrerat', 'Inget butikspris för det här urvalet'],
+  es: ['Tienda', 'Precio de referencia', 'Precio registrado el', 'No hay precio de tienda para esta selección'],
+};
 const safeThemes = new Set(Object.keys(themeNames));
 const regionalPair = /^\p{Regional_Indicator}{2}$/u;
 const string = value => typeof value === 'string' ? value : typeof value === 'number' ? String(value) : '';
@@ -70,6 +79,61 @@ function promptFor(question) {
   return heading;
 }
 
+function productPanel(question, phase, locale, words, showShopLink) {
+  const product = question.product;
+  const [shopLabel, priceLabel, dateLabel, noPrice] = priceLabels[locale] ?? priceLabels.en;
+  if (!product) return el('h2', 'stage-prompt', noPrice);
+
+  const revealed = phase === 'reveal';
+  const layout = el('div', 'product-stage');
+  const picture = el('div', 'product-art');
+  picture.append(drawProduct(product));
+  const copy = el('div', 'product-copy');
+  const brand = string(product.brand);
+  const name = string(product.name);
+  if (brand && !name.toLowerCase().startsWith(brand.toLowerCase() + ' ')) copy.append(el('p', 'product-brand', brand));
+  copy.append(promptFor({ prompt: name }));
+  if (product.shop) {
+    const shop = el('p', 'product-shop');
+    const store = el('strong', '', product.shop);
+    if (revealed && showShopLink && product.shop_url) {
+      let url;
+      try { url = new URL(product.shop_url); } catch { /* Show the saved shop as text. */ }
+      if (url?.protocol === 'https:' && !url.username && !url.password) {
+        const link = el('a', '', product.shop);
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        store.replaceChildren(link);
+      }
+    }
+    shop.append(el('span', '', shopLabel), store);
+    copy.append(shop);
+  }
+  if (product.description) copy.append(el('p', '', product.description));
+
+  const answer = Number.isInteger(product.price) ? product.price / 100 : question.answer;
+  const price = revealed ? displayedAnswer(answer, question, locale) : product.currency;
+  if (price) {
+    const tag = el('div', 'price-tag', price);
+    if (revealed || phase === 'open') tag.append(el('small', '', revealed ? priceLabel : words[12]));
+    copy.append(tag);
+  }
+  if (revealed && price && /^\d{4}-\d\d-\d\d$/.test(product.observed_on ?? '')) {
+    const date = new Date(product.observed_on + 'T00:00:00Z');
+    if (!Number.isNaN(date.valueOf())) {
+      const display = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
+      const observed = el('p', 'product-observed', dateLabel + ' ');
+      const time = el('time', '', display);
+      time.dateTime = product.observed_on;
+      observed.append(time);
+      copy.append(observed);
+    }
+  }
+  layout.append(picture, copy);
+  return layout;
+}
+
 function ladderPanel(state, number) {
   const ladder = state.ladder ?? {};
   const list = el('ol', 'stage-ladder');
@@ -94,7 +158,7 @@ function winnerLine(state, words, number) {
   return line;
 }
 
-export function stage(host, { choose } = {}) {
+export function stage(host, { choose, showShopLink = false } = {}) {
   let key = '';
   let frame, choices, slots, strikes, hint, count, timer, timerValue;
   let deadline = null;
@@ -122,6 +186,7 @@ export function stage(host, { choose } = {}) {
     const theme = safeThemes.has(config.theme) ? config.theme : 'CLASSIC_TV_STUDIO';
     const question = state.question ?? {};
     const phase = state.phase;
+    const showTimer = phase === 'open' && config.show_timer !== false && Number.isFinite(state.deadline_ms);
     host.hidden = phase === 'idle';
     if (host.hidden) {
       host.replaceChildren(); key = ''; deadline = null; timer = null;
@@ -129,9 +194,11 @@ export function stage(host, { choose } = {}) {
     }
     host.dataset.theme = theme;
     host.lang = locale;
-    const questionKey = question.id ?? question.prompt;
+    const questionKey = format === 'price'
+      ? JSON.stringify([question.id, question.product, phase === 'reveal' ? question.answer : null])
+      : question.id ?? question.prompt;
     const boardKey = phase === 'board' ? JSON.stringify(state.board) : '';
-    const nextKey = [phase, format, locale, state.round, questionKey, state.preview === true, boardKey].join('|');
+    const nextKey = [phase, format, locale, state.round, questionKey, state.preview === true, boardKey, showTimer].join('|');
     if (key !== nextKey || !frame) {
       key = nextKey;
       choices = null; slots = null; strikes = null; hint = null; count = null; timer = null; remaining = null;
@@ -191,19 +258,8 @@ export function stage(host, { choose } = {}) {
         main.append(list);
         layout.append(main, ladderPanel(state, number));
         body.append(layout);
-      } else if (format === 'price' && question.product) {
-        const product = question.product;
-        const layout = el('div', 'product-stage');
-        const picture = el('div', 'product-art');
-        picture.append(drawProduct(product));
-        const copy = el('div', 'product-copy');
-        copy.append(el('h2', 'stage-prompt', product.name), el('p', '', product.description));
-        const price = phase === 'reveal' ? displayedAnswer(question.answer, question, locale) : product.currency;
-        const tag = el('div', 'price-tag', price);
-        if (phase === 'reveal' || phase === 'open') tag.append(el('small', '', phase === 'reveal' ? words[13] : words[12]));
-        copy.append(tag);
-        layout.append(picture, copy);
-        body.append(layout);
+      } else if (format === 'price') {
+        body.append(productPanel(question, phase, locale, words, showShopLink));
       } else if (format === 'america' || format === 'feud') {
         body.append(promptFor(question));
         const list = el('ol', 'slots');
@@ -271,7 +327,7 @@ export function stage(host, { choose } = {}) {
         for (let index = 0; index < 3; index++) strikes.append(el('span', 'strike', '×'));
         foot.append(strikes);
       }
-      if (phase === 'open' && Number.isFinite(state.deadline_ms)) {
+      if (showTimer) {
         timer = el('div', 'countdown');
         const progress = el('progress', '');
         progress.setAttribute('aria-label', 'Answer time remaining');
@@ -284,7 +340,7 @@ export function stage(host, { choose } = {}) {
       frame.append(foot);
       host.replaceChildren(frame);
     }
-    deadline = phase === 'open' && Number.isFinite(state.deadline_ms) ? state.deadline_ms : null;
+    deadline = showTimer ? state.deadline_ms : null;
     seconds = Number.isFinite(config.seconds) && config.seconds > 0 ? config.seconds : 20;
     if (timer) timer.firstElementChild.max = seconds * 1000;
     if (count) count.textContent = words[6] + ' ' + number.format(state.round ?? 0) + (phase === 'open' ? '  ·  ' + number.format(state.answered ?? 0) + ' ' + words[7] : '');

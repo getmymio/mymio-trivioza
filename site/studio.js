@@ -1,4 +1,5 @@
 import { connect, control, readCatalog, refreshPrices, simulate } from './client.js';
+import { setupGuide } from './guide.js';
 import { formats, stage, themeNames } from './stage.js';
 import { playSound } from './sound.js';
 
@@ -29,7 +30,7 @@ const primaryActions = {
 const actionButtons = [...document.querySelectorAll('[data-action]')];
 const defaults = {
   format:'millionaire', language:'en', theme:'CLASSIC_TV_STUDIO', mode:'guided', difficulty:'progressive',
-  seconds:20, national:true, categories:['groceries','vehicles','electronics','collectibles','home'],
+  seconds:20, show_timer:true, national:true, categories:['groceries','vehicles','electronics','collectibles','home'],
   pacing:{ intro:3, reveal:4, scoreboard:5 }, region:null,
 };
 const categoryNames = {
@@ -39,43 +40,36 @@ const categoryNames = {
 const demoContent = {
   en: {
     planet:'Which planet is known for its bright rings?', rare:'Name a country in Europe whose capital starts with B.',
-    item:'Compact keyboard', description:'A wired keyboard with low-profile keys.',
     fill:'At a picnic, I might bring ___.', survey:'Name something you might take on a picnic.', emoji:'Name the saying',
     worlds:['Science','Places','Arts','Sports','History'], options:['Mars','Saturn','Mercury','Venus'],
   },
   pl: {
     planet:'Która planeta jest znana z jasnych pierścieni?', rare:'Podaj kraj w Europie, którego stolica zaczyna się na B.',
-    item:'Kompaktowa klawiatura', description:'Przewodowa klawiatura z niskimi klawiszami.',
     fill:'Na piknik zabieram ___.', survey:'Wymień rzecz, którą można zabrać na piknik.', emoji:'Odgadnij powiedzenie',
     worlds:['Nauka','Miejsca','Sztuka','Sport','Historia'], options:['Mars','Saturn','Merkury','Wenus'],
   },
   de: {
     planet:'Welcher Planet ist für seine hellen Ringe bekannt?', rare:'Nenne ein europäisches Land, dessen Hauptstadt mit B beginnt.',
-    item:'Kompakte Tastatur', description:'Kabelgebundene Tastatur mit flachen Tasten.',
     fill:'Zum Picknick bringe ich ___ mit.', survey:'Nenne etwas, das man zum Picknick mitnehmen kann.', emoji:'Errate die Redewendung',
     worlds:['Wissenschaft','Orte','Kunst','Sport','Geschichte'], options:['Mars','Saturn','Merkur','Venus'],
   },
   fr: {
     planet:'Quelle planète est connue pour ses anneaux brillants ?', rare:'Nomme un pays d’Europe dont la capitale commence par B.',
-    item:'Clavier compact', description:'Un clavier filaire avec des touches à profil bas.',
     fill:'Pour un pique-nique, j’emporte ___.', survey:'Nomme un objet qu’on peut emporter en pique-nique.', emoji:'Devine l’expression',
     worlds:['Sciences','Lieux','Arts','Sports','Histoire'], options:['Mars','Saturne','Mercure','Vénus'],
   },
   it: {
     planet:'Quale pianeta è famoso per i suoi anelli luminosi?', rare:'Nomina un paese europeo la cui capitale inizia con B.',
-    item:'Tastiera compatta', description:'Una tastiera con filo e tasti a profilo basso.',
     fill:'Per un picnic porterei ___.', survey:'Nomina qualcosa da portare a un picnic.', emoji:'Indovina il modo di dire',
     worlds:['Scienza','Luoghi','Arte','Sport','Storia'], options:['Marte','Saturno','Mercurio','Venere'],
   },
   sv: {
     planet:'Vilken planet är känd för sina ljusa ringar?', rare:'Nämn ett europeiskt land vars huvudstad börjar på B.',
-    item:'Kompakt tangentbord', description:'Ett kabelanslutet tangentbord med låga tangenter.',
     fill:'Till picknicken tar jag med ___.', survey:'Nämn något man kan ta med på picknick.', emoji:'Gissa uttrycket',
     worlds:['Vetenskap','Platser','Konst','Sport','Historia'], options:['Mars','Saturnus','Merkurius','Venus'],
   },
   es: {
     planet:'¿Qué planeta es conocido por sus anillos brillantes?', rare:'Nombra un país europeo cuya capital empiece por B.',
-    item:'Teclado compacto', description:'Un teclado con cable y teclas de perfil bajo.',
     fill:'Para un pícnic llevaría ___.', survey:'Nombra algo que podrías llevar a un pícnic.', emoji:'Adivina la expresión',
     worlds:['Ciencia','Lugares','Arte','Deportes','Historia'], options:['Marte','Saturno','Mercurio','Venus'],
   },
@@ -113,23 +107,31 @@ function languageReference(format, language) {
   return catalog?.formats?.[format]?.references?.[language] ?? references?.[format]?.[language];
 }
 
+function defaultPriceRegion(language) {
+  const settings = catalog?.languages?.[language];
+  const regions = settings?.regions ?? {};
+  const native = settings?.locale?.split('-').find(part => /^[A-Z]{2}$/.test(part));
+  return regions[native] ? native : Object.keys(regions)[0];
+}
+
 function setRegions(language, preferred) {
   const format = byId('format').value;
   const forPrice = format === 'price';
+  const select = byId('region');
+  const requested = preferred === undefined ? select.value : preferred;
   const reference = languageReference(format, language);
-  const regions = catalog?.languages?.[language]?.regions;
-  const entries = regions && typeof regions === 'object' ? Object.entries(regions) : [];
+  const regions = (forPrice ? catalog?.languages?.[language]?.regions : reference?.regions) ?? {};
+  const entries = Object.entries(regions).filter(([key]) => /^[A-Z]{2}$/.test(key));
   const labelCountry = new Intl.DisplayNames(['en'], { type:'region' });
-  const items = [['','Use language default']];
-  for (const [key, value] of entries) {
-    if (!/^[A-Z]{2}$/.test(key)) continue;
-    const country = labelCountry.of(key) ?? key;
-    const unit = typeof value === 'string' ? value : value?.currency;
-    items.push([key, country + (forPrice && unit ? ' · ' + unit : '')]);
+  const market = ([key, currency]) => [key, (labelCountry.of(key) ?? key) + (forPrice ? ' · ' + currency : '')];
+  const auto = forPrice ? entries.find(([key]) => key === defaultPriceRegion(language)) : null;
+  const items = [['', auto ? 'Automatic · ' + market(auto)[1] : 'Use language default'], ...entries.map(market)];
+  if (forPrice && requested && /^[A-Z]{2}$/.test(requested) && !regions[requested]) {
+    items.push([requested, (labelCountry.of(requested) ?? requested) + ' · No saved prices']);
   }
-  selectOptions(byId('region'), items);
-  if (preferred !== undefined) byId('region').value = items.some(([key]) => key === preferred) ? preferred ?? '' : '';
-  byId('region-label').hidden = items.length <= 1 || !forPrice && !Object.keys(reference?.regions ?? {}).length;
+  selectOptions(select, items);
+  select.value = items.some(([key]) => key === requested) ? requested : '';
+  byId('region-label').hidden = items.length <= 1;
   text('region-title', forPrice ? 'Market and currency' : 'TV title region');
 }
 
@@ -143,7 +145,9 @@ function prepareCatalog() {
     label.className = 'check';
     const input = document.createElement('input');
     input.type = 'checkbox'; input.name = 'categories'; input.value = id;
-    label.append(input, name);
+    const count = document.createElement('span');
+    count.className = 'category-count';
+    label.append(input, name, count);
     return label;
   }));
   byId('themes').replaceChildren(...themeIds.map(id => {
@@ -162,6 +166,7 @@ function writeConfig(config) {
   const next = { ...defaults, ...config };
   for (const name of ['format', 'language', 'mode', 'difficulty', 'seconds', 'theme']) field(name).value = next[name];
   field('national').checked = Boolean(next.national);
+  field('show_timer').checked = next.show_timer !== false;
   for (const input of host.querySelectorAll('[name=categories]')) input.checked = next.categories.includes(input.value);
   for (const [name, value] of Object.entries({ ...defaults.pacing, ...next.pacing })) field(name).value = value;
   setRegions(next.language, next.region);
@@ -172,7 +177,7 @@ function readConfig() {
   return {
     format:field('format').value, language:field('language').value,
     theme:field('theme').value || defaults.theme, mode:field('mode').value, difficulty:field('difficulty').value,
-    seconds:Number(field('seconds').value), national:field('national').checked,
+    seconds:Number(field('seconds').value), show_timer:field('show_timer').checked, national:field('national').checked,
     categories:[...host.querySelectorAll('[name=categories]:checked')].map(input => input.value),
     pacing:{ intro:Number(field('intro').value), reveal:Number(field('reveal').value), scoreboard:Number(field('scoreboard').value) },
     region:byId('region').value || null,
@@ -211,6 +216,16 @@ function showTwitch() {
   byId('chat-link').hidden = connected || !catalog;
 }
 
+function priceSetup(config) {
+  const region = config.region || defaultPriceRegion(config.language);
+  const settings = catalog?.languages?.[config.language];
+  const categories = settings?.price_categories?.[region] ?? {};
+  const examples = settings?.price_examples?.[region] ?? {};
+  const example = config.categories.map(category => examples[category]).find(product =>
+    product?.brand && product.name && product.shop && product.currency && Number.isInteger(product.price) && product.price > 0);
+  return { categories, example, region };
+}
+
 function sample(config) {
   const copy = demoContent[config.language] ?? demoContent.en;
   const question = { id:'demo', prompt:copy.planet };
@@ -221,11 +236,14 @@ function sample(config) {
   };
   if (config.format === 'millionaire') question.options = copy.options;
   else if (config.format === 'pointless') question.prompt = copy.rare;
-  else if (config.format === 'price') Object.assign(question, {
-    product:{ name:copy.item, description:copy.description, category:'electronics', emoji:'⌨️',
-      currency:typeof catalog?.languages?.[config.language]?.regions?.[config.region] === 'string' ?
-        catalog.languages[config.language].regions[config.region] : catalog?.languages?.[config.language]?.currency ?? 'USD' },
-  });
+  else if (config.format === 'price') {
+    const offer = priceSetup(config).example;
+    if (offer) {
+      const { price, shop_url, ...product } = offer;
+      example.practiceOffer = { price, shop_url };
+      question.product = product;
+    }
+  }
   else if (config.format === 'jeopardy') {
     example.phase = 'board';
     example.board = copy.worlds.map(category => ({
@@ -241,32 +259,47 @@ function sample(config) {
 }
 
 const preview = stage(byId('preview'), {
+  showShopLink: true,
   choose(tile) { if (state?.phase === 'board') void run('choose', { tile }); },
 });
+const updateGuideWelcome = setupGuide(() => sample(readConfig()));
 
 function update() {
   const phase = state?.phase ?? 'idle';
   const online = status === 'online' || status === 'connecting' && Boolean(state);
   const live = phase !== 'idle';
+  updateGuideWelcome(!live && online && Boolean(catalog) && Boolean(state));
   const config = catalog ? readConfig() : defaults;
+  const prices = config.format === 'price' ? priceSetup(config) : null;
+  const priceReady = !prices || Boolean(prices.example);
   text('phase', phaseNames[phase] ?? 'Waiting');
   byId('phase').classList.toggle('live', live);
   text('preview-mode', live ? 'Live sync' : 'Style preview');
   byId('preview-mode').classList.toggle('live', live);
   text('preview-caption', live ? 'This is what viewers see in OBS.' :
     'Start a show when you’re ready. The OBS source stays transparent while the show is stopped.');
-  text('next-instruction', state?.complete ? 'The show is complete. Stop it to select another game.' :
+  text('next-instruction', !live && !priceReady && catalog ? 'Choose a product category with a saved shop price to start.' :
+    state?.complete ? 'The show is complete. Stop it to select another game.' :
     live && state?.config?.mode === 'autopilot' ? 'Autopilot is running. You can skip a question or stop the show.' :
       phaseInstructions[phase] ?? phaseInstructions.idle);
   const next = primaryActions[phase];
   const activeActions = state?.complete ? ['stop'] : availableActions[phase] ?? [];
   for (const button of actionButtons) {
     const action = button.dataset.action;
-    button.disabled = !online || !catalog || busy || !activeActions.includes(action);
+    button.disabled = !online || !catalog || busy || !activeActions.includes(action) || action === 'start' && !priceReady;
     button.classList.toggle('primary', !button.disabled && action === next);
     button.hidden = action === 'start' ? live : action === 'stop' ? !live : false;
   }
   for (const input of host.querySelectorAll('select,input')) input.disabled = live || !catalog || busy;
+  if (prices && catalog) {
+    for (const input of host.querySelectorAll('[name=categories]')) {
+      const count = prices.categories[input.value] ?? 0;
+      input.disabled ||= count <= 0;
+      input.parentElement.querySelector('.category-count').textContent = count ? String(count) : 'No prices';
+    }
+    text('price-coverage', !prices.region ? 'No saved shop prices for this language. Choose another language or check for new prices.' :
+      priceReady ? '' : 'Select a category with saved shop prices or choose another market.');
+  }
   byId('settings-save').disabled = !online || live || busy || !dirty;
   text('settings-state', !catalog ? 'Loading' : live ? 'Show running' : dirty ? 'Unsaved' : 'Saved');
   const isEligible = online && phase === 'open';
@@ -347,6 +380,9 @@ async function getCatalog(first = false) {
     if (first) {
       prepareCatalog();
       writeConfig(config ?? defaults);
+    } else if (config) {
+      setRegions(config.language, config.region);
+      if (dirty) dirty = saved !== JSON.stringify(readConfig());
     }
     obsUrl();
     showTwitch();
@@ -392,10 +428,10 @@ byId('refresh-prices').addEventListener('click', async () => {
     const count = Object.values(result.saved ?? {}).reduce((total, amount) => total + (Number(amount) || 0), 0);
     const sourceNames = {
       'market:open-prices':'Open Prices', 'market:scryfall':'Scryfall',
-      'market:pokemon-tcg':'Pokémon TCG API', 'demo:dummyjson':'DummyJSON', 'exchange-rates':'Exchange rates',
+      'market:pokemon-tcg':'Pokémon TCG API', 'exchange-rates':'Exchange rates',
     };
     const unavailable = (result.unavailable ?? []).map(id => sourceNames[id]).filter(Boolean);
-    const summary = count ? count + ' reference entries saved.' : 'No new prices were saved. The offline catalog is ready.';
+    const summary = count ? count + ' reference entries saved.' : 'No new prices were saved.';
     text('price-status', summary + (unavailable.length ? ' Unavailable: ' + unavailable.join(', ') + '.' : ''));
     await getCatalog();
   } catch (error) { text('price-status', error.message); }

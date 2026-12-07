@@ -8,7 +8,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from trivioza_runtime import FORMATS, LANGUAGES, Game, PRIZES, normalize_answer, parse_price
+from trivioza_runtime import FORMATS, LANGUAGES, Game, PRIZES, SCHEMA, normalize_answer, parse_price
 
 
 SEED = Path(__file__).resolve().parents[1] / 'data' / 'seed.json.gz'
@@ -49,7 +49,9 @@ class EngineTest(unittest.TestCase):
         for identifier, region, currency, price in (('camera', 'GB', 'GBP', 12000), ('camera-us', 'US', 'USD', 13500)):
             self.products.append({
                 'id': identifier, 'language': 'en', 'category': 'electronics', 'region': region,
-                'currency': currency, 'price': price, 'name': 'Camera', 'description': 'Digital camera', 'emoji': '📷',
+                'currency': currency, 'price': price, 'name': 'Lumix DMC-FS16', 'description': 'Digital camera',
+                'emoji': '📷', 'brand': 'Panasonic', 'shop': 'Test Camera Shop',
+                'shop_url': 'https://retail.example/lumix', 'observed_on': '2026-12-04', 'source': 'reference',
             })
         self.seed.write_bytes(gzip.compress(json.dumps({'questions': questions, 'products': self.products}).encode()))
         self.game = self.new_game()
@@ -119,23 +121,28 @@ class EngineTest(unittest.TestCase):
     def test_price_region_uses_own_currency_and_never_rewards_overbid(self):
         initial = self.open('price', region='US')
         self.assertEqual(initial['question']['product']['currency'], 'USD')
+        self.assertEqual(initial['question']['product']['brand'], 'Panasonic')
+        self.assertEqual(initial['question']['product']['shop'], 'Test Camera Shop')
+        self.assertEqual(initial['question']['product']['observed_on'], '2026-12-04')
         self.assertNotIn('price', initial['question']['product'])
+        self.assertNotIn('shop_url', initial['question']['product'])
         self.assertFalse(self.game.accept_chat('1', 'Ada', '£135'))
         self.assertTrue(self.game.accept_chat('1', 'Ada', '$135'))
         self.game.accept_chat('2', 'Sam', '$136')
         self.game.accept_chat('3', 'Lee', '$134')
         result = self.reveal()
         self.assertEqual(result['question']['product']['price'], 13500)
+        self.assertEqual(result['question']['product']['shop_url'], 'https://retail.example/lumix')
         self.assertEqual(result['winners'][0]['name'], 'Ada')
         self.assertEqual(result['winners'][0]['points'], 1500)
 
     def test_price_difficulty_changes_the_market_price_tier(self):
         with closing(sqlite3.connect(self.database)) as database, database:
-            database.executemany('INSERT INTO products VALUES (?,?,?,?,?,?,?,?,?,?,?)', (
+            database.executemany('INSERT INTO products VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (
                 ('low-camera', 'en', 'US', 'electronics', 'Compact camera', '', 'USD',
-                 3_500, '📷', None, 'reference'),
+                 3_500, '📷', None, 'reference', 'Fujifilm', 'Test Camera Shop', None, None),
                 ('high-camera', 'en', 'US', 'electronics', 'Studio camera', '', 'USD',
-                 65_000, '📷', None, 'reference'),
+                 65_000, '📷', None, 'reference', 'Panasonic', 'Test Camera Shop', None, None),
             ))
         for difficulty, expected in (('easy', 3_500), ('medium', 13_500), ('hard', 65_000)):
             with self.subTest(difficulty=difficulty):
@@ -250,13 +257,15 @@ class EngineTest(unittest.TestCase):
             self.assertEqual(database.execute('SELECT count(*) FROM matches WHERE closed_ms IS NULL').fetchone()[0], 0)
 
     def test_optional_market_region_survives_offline_seed_updates(self):
-        with closing(sqlite3.connect(self.database)) as writer, writer:
-            writer.execute('INSERT INTO products VALUES (?,?,?,?,?,?,?,?,?,?,?)', (
-                'market-speaker', 'en', 'CA', 'electronics', 'Speaker', 'Cached listing', 'CAD',
-                3000, '🔊', None, 'market:open-prices',
-            ))
-        self.game.reload_product_catalog()
-        self.assertEqual(self.game.catalog()['languages']['en']['regions']['CA'], 'CAD')
+        self.game.save_market_offers([{
+            'id': 'market-tea', 'language': 'en', 'region': 'CA', 'category': 'groceries',
+            'name': 'Yorkshire Tea 80 bags', 'brand': 'Taylors of Harrogate', 'shop': 'Test Grocer',
+            'currency': 'CAD', 'price': 619, 'source': 'market:open-prices', 'observed_on': '2026-12-03',
+        }])
+        language = self.game.catalog()['languages']['en']
+        self.assertEqual(language['regions']['CA'], 'CAD')
+        self.assertEqual(language['price_categories']['CA'], {'groceries': 1})
+        self.assertEqual(language['price_examples']['CA']['groceries']['shop'], 'Test Grocer')
         self.assertEqual(self.game.snapshot()['stats']['products'], 3)
         self.game.close()
         source = gzip.decompress(self.seed.read_bytes())
@@ -264,6 +273,38 @@ class EngineTest(unittest.TestCase):
         self.game = self.new_game()
         self.assertEqual(self.game.catalog()['languages']['en']['regions']['CA'], 'CAD')
         self.assertEqual(self.game.snapshot()['stats']['products'], 3)
+
+    def test_legacy_generic_prices_retire_without_erasing_history_or_settings(self):
+        legacy = self.database.with_name('legacy.db')
+        old_schema = SCHEMA.replace(',\n    brand TEXT, shop TEXT, shop_url TEXT, observed_on TEXT', '')
+        with closing(sqlite3.connect(legacy)) as database, database:
+            database.executescript(old_schema)
+            database.executemany('INSERT INTO products VALUES (?,?,?,?,?,?,?,?,?,?,?)', [
+                (str(index), 'en', 'GB', 'electronics', 'Camera', '', 'GBP', 10000, '', None, source)
+                for index, source in enumerate(('reference', 'market:open-prices', 'market:scryfall',
+                                                'market:pokemon-tcg', 'demo:dummyjson'))
+            ])
+            config = {'format': 'price', 'language': 'en', 'region': 'CA', 'seconds': 45}
+            database.execute("INSERT INTO metadata VALUES ('config', ?)", (json.dumps(config),))
+            database.execute("INSERT INTO matches VALUES (1, 1, 2, 'price', '{}')")
+            database.execute("INSERT INTO rounds VALUES (1, 1, '0', 'revealed', 1, 2, '[]')")
+            database.execute("INSERT INTO leaderboard VALUES ('price', 'u', 'Ada', 100, 1)")
+        with closing(Game(legacy, self.seed)) as game:
+            state = game.snapshot()
+            self.assertEqual(state['stats']['products'], 2)
+            self.assertEqual(state['config']['region'], 'CA')
+            self.assertEqual(state['config']['seconds'], 45)
+            self.assertEqual(state['leaderboard'], [{'name': 'Ada', 'points': 100, 'wins': 1}])
+            with self.assertRaisesRegex(RuntimeError, 'No branded shop prices'):
+                game.command('start')
+            self.assertEqual(game.snapshot()['phase'], 'idle')
+            game.command('configure', {'region': 'GB'})
+            self.assertEqual(game.command('start')['question']['product']['shop'], 'Test Camera Shop')
+        with closing(sqlite3.connect(legacy)) as database:
+            self.assertEqual(database.execute('SELECT question_id, outcome FROM rounds WHERE match_id=1').fetchone(),
+                             ('0', 'revealed'))
+            self.assertEqual(database.execute('SELECT shop FROM products ORDER BY id').fetchall(),
+                             [('Test Camera Shop',), ('Test Camera Shop',)])
 
     def test_chat_receipt_must_be_inside_the_answer_window(self):
         self.open('millionaire')
@@ -284,6 +325,21 @@ class EngineTest(unittest.TestCase):
         state = self.game.snapshot()
         self.assertEqual(state['phase'], 'locked')
         self.assertNotIn('answer', state['question'])
+
+    def test_timer_visibility_is_saved_without_changing_the_answer_deadline(self):
+        self.assertTrue(self.game.catalog()['config']['show_timer'])
+        with self.assertRaisesRegex(ValueError, 'display the answer timer'):
+            self.game.command('configure', {'show_timer': 'false'})
+        self.game.command('configure', {'show_timer': False, 'seconds': 10})
+        self.game.close()
+        self.game = self.new_game()
+        self.assertFalse(self.game.catalog()['config']['show_timer'])
+        state = self.open('millionaire')
+        self.assertFalse(state['config']['show_timer'])
+        self.assertEqual(state['deadline_ms'], int(self.time * 1000) + 10_000)
+        self.time += 10
+        self.assertTrue(self.game.tick())
+        self.assertEqual(self.game.snapshot()['phase'], 'locked')
 
 
 @unittest.skipUnless(SEED.is_file(), 'The release seed archive is generated separately.')
@@ -314,7 +370,8 @@ class SeedSmokeTest(unittest.TestCase):
         languages = Counter(question['language'] for question in seed['questions'])
         self.assertEqual(set(languages), set(LANGUAGES))
         self.assertGreaterEqual(min(languages.values()), 500)
-        self.assertGreaterEqual(len(seed['products']), 500)
+        self.assertTrue(seed['products'])
+        self.assertTrue(all(product.get('brand') and product.get('shop') for product in seed['products']))
         for question in seed['questions']:
             if question['format'] == 'millionaire':
                 language = question['language']
@@ -327,9 +384,12 @@ class SeedSmokeTest(unittest.TestCase):
                 self.assertLessEqual(2, len(question['emoji'].split()), question['id'])
                 self.assertLessEqual(len(question['emoji'].split()), 6, question['id'])
         with tempfile.TemporaryDirectory() as folder, closing(Game(Path(folder) / 'trivioza.db', SEED)) as game:
+            catalog = game.catalog()
             for language in LANGUAGES:
                 for format_id in FORMATS:
                     with self.subTest(language=language, format=format_id):
+                        if format_id == 'price' and not catalog['languages'][language].get('regions'):
+                            continue
                         game.command('configure', {'language': language, 'format': format_id, 'national': False})
                         starting = game.command('start')
                         if format_id == 'jeopardy':

@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from seed_prices import products, validate_products
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "mymio-extension.json"
@@ -24,8 +26,9 @@ def main():
     counts = Counter(row["language"] for row in data["questions"])
     if set(counts) != LANGUAGES or min(counts.values()) < 500:
         raise SystemExit("The offline bank needs at least 500 questions in each of the seven languages.")
-    if len(data["products"]) < 500 or len({row["currency"] for row in data["products"]}) < 7:
-        raise SystemExit("The offline catalog needs at least 500 products across seven currencies.")
+    validate_products(data["products"])
+    if data["products"] != products():
+        raise SystemExit("Rebuild data/seed.json.gz from the current retail snapshot with scripts/seed.py.")
     target = ROOT / "dist" / "trivioza.zip"
     target.parent.mkdir(exist_ok=True)
     with ZipFile(target, "w", compression=ZIP_DEFLATED, compresslevel=6) as archive:

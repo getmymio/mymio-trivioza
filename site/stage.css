@@ -52,6 +52,12 @@
 .product-art svg, .product-art img { display:block; width:85%; height:85%; object-fit:contain }
 .product-copy { display:grid; gap:1cqh; overflow-wrap:anywhere }
 .product-copy p { color:var(--detail); font-size:2.05cqw; line-height:1.18; margin:0 }
+.product-copy .product-brand { color:var(--accent); font-size:1.65cqw; font-weight:850; letter-spacing:.055em }
+.product-copy .product-shop { display:flex; flex-wrap:wrap; align-items:baseline; gap:.35em .6em; font-size:2cqw }
+.product-shop span { font-size:.72em; font-weight:750 }
+.product-shop strong { color:var(--accent); font-weight:850 }
+.product-shop a { color:inherit; text-decoration:underline; text-underline-offset:.16em }
+.product-copy .product-observed { font-size:1.3cqw }
 .product-copy .price-tag { font-size:3.3cqw; color:var(--accent); display:flex; align-items:center; gap:.45em; font-weight:900 }
 .product-copy .price-tag small { color:var(--detail); font-size:.43em; max-width:8em; line-height:1.05 }
 .board { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.42cqw; height:100%; max-height:63cqh; padding:.7cqh 0 }

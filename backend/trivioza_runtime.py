@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import dataclass
+from datetime import date
 import gzip
 import hashlib
 import json
@@ -14,6 +15,7 @@ import sqlite3
 from threading import RLock
 import time
 import unicodedata
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 
@@ -54,6 +56,28 @@ CATEGORIES = {
     'collectibles': 'Trading Cards & Collectibles',
     'home': 'Home & Other',
 }
+PRICE_MARKETS = {
+    **{language: {info['locale'].split('-')[1]: info['currency']} for language, info in LANGUAGES.items()},
+    'en': {'GB': 'GBP', 'US': 'USD', 'CA': 'CAD'},
+    'de': {'DE': 'EUR', 'CH': 'CHF'},
+    'es': {'ES': 'EUR', 'MX': 'MXN'},
+}
+PRICE_FIELDS = ('id', 'language', 'region', 'category', 'name', 'description', 'currency',
+                'price', 'emoji', 'image', 'source', 'brand', 'shop', 'shop_url', 'observed_on')
+PRICE_DISPLAY_FIELDS = ('name', 'description', 'currency', 'category', 'emoji', 'image', 'region',
+                        'source', 'brand', 'shop', 'observed_on')
+PRICE_OFFER_FILTER = """length(trim(brand)) > 0 AND length(trim(shop)) > 0
+                        AND (source='reference' OR source LIKE 'reference:%' OR source='market:open-prices')"""
+_PRICE_INSERT = f"INSERT INTO products ({','.join(PRICE_FIELDS)}) VALUES ({','.join('?' for _ in PRICE_FIELDS)})"
+_PRICE_UPSERT = _PRICE_INSERT + (
+    ' ON CONFLICT (id) DO UPDATE SET '
+    + ','.join(f'{key}=excluded.{key}' for key in PRICE_FIELDS if key != 'id')
+    + " WHERE COALESCE(excluded.observed_on, '') >= COALESCE(products.observed_on, '')"
+    + ' AND (' + ' OR '.join(f'excluded.{key} IS NOT products.{key}' for key in PRICE_FIELDS if key != 'id') + ')'
+)
+_UNNAMED_PRICE_LABELS = {'n/a', 'none', 'unknown', 'unbranded', 'generic', 'no brand', 'no name',
+                         'shop', 'supermarket', 'convenience store', 'grocery store'}
+_PRICE_DATA_PROVIDERS = {'open food facts', 'open prices', 'scryfall', 'cardmarket', 'pokémon tcg api', 'dummyjson'}
 TIMERS = (10, 15, 20, 30, 45, 60)
 DIFFICULTIES = ('easy', 'medium', 'hard')
 PRIZES = (120, 250, 450, 700, 1100, 1750, 2800, 4600, 7300, 11600, 18500, 29500, 47000, 75000, 120000)
@@ -74,6 +98,7 @@ DEFAULT_CONFIG = {
     'theme': 'CLASSIC_TV_STUDIO',
     'difficulty': 'progressive',
     'seconds': 20,
+    'show_timer': True,
     'mode': 'guided',
     'national': True,
     'categories': list(CATEGORIES),
@@ -122,7 +147,8 @@ CREATE INDEX IF NOT EXISTS question_pool ON questions(language, format, national
 CREATE TABLE IF NOT EXISTS products (
     id TEXT PRIMARY KEY, language TEXT NOT NULL, region TEXT NOT NULL, category TEXT NOT NULL,
     name TEXT NOT NULL, description TEXT NOT NULL, currency TEXT NOT NULL,
-    price INTEGER NOT NULL CHECK (price > 0), emoji TEXT NOT NULL, image TEXT, source TEXT NOT NULL
+    price INTEGER NOT NULL CHECK (price > 0), emoji TEXT NOT NULL, image TEXT, source TEXT NOT NULL,
+    brand TEXT, shop TEXT, shop_url TEXT, observed_on TEXT
 );
 CREATE INDEX IF NOT EXISTS product_pool ON products(language, region, category);
 CREATE TABLE IF NOT EXISTS matches (
@@ -236,6 +262,75 @@ def _label(value: str) -> str:
     return ''.join(character for character in value[:64] if unicodedata.category(character)[0] != 'C').strip()
 
 
+def _retail_text(value, limit: int) -> str:
+    return ' '.join(value.split())[:limit] if isinstance(value, str) else ''
+
+
+def _retail_url(value) -> str | None:
+    if not isinstance(value, str) or len(value) > 1600 or re.search(r'\s|[\x00-\x1f\x7f]', value):
+        return None
+    try:
+        parsed = urlsplit(value)
+        if parsed.scheme == 'https' and parsed.hostname and not parsed.username and not parsed.password:
+            return value
+    except ValueError:
+        pass
+    return None
+
+
+def _observed_date(value) -> str | None:
+    if isinstance(value, str):
+        try:
+            observed = date.fromisoformat(value)
+            if observed.isoformat() == value:
+                return value
+        except ValueError:
+            pass
+    return None
+
+
+def _price_offer(product: dict, *, market: bool = False) -> tuple | None:
+    """Validate a named merchant's observed offer before it enters the play pool."""
+    language = _retail_text(product.get('language'), 10)
+    region = _retail_text(product.get('region'), 10)
+    category = _retail_text(product.get('category'), 40)
+    currency = _retail_text(product.get('currency'), 10)
+    source = _retail_text(product.get('source'), 150)
+    identifier = _retail_text(product.get('id'), 180)
+    name = _retail_text(product.get('name'), 180)
+    brand = _retail_text(product.get('brand'), 100)
+    shop = _retail_text(product.get('shop'), 150)
+    price = product.get('price')
+    observed = _observed_date(product.get('observed_on'))
+    if (
+        PRICE_MARKETS.get(language, {}).get(region) != currency or category not in CATEGORIES
+        or not identifier or not name or not brand or not shop
+        or brand.casefold() in _UNNAMED_PRICE_LABELS
+        or shop.casefold() in _UNNAMED_PRICE_LABELS | _PRICE_DATA_PROVIDERS
+        or type(price) is not int or not 0 < price < 1_000_000_000
+    ):
+        return None
+    if (market and (source != 'market:open-prices' or not observed or category != 'groceries')) or (
+        not market and source != 'reference' and not source.startswith('reference:')
+    ):
+        return None
+    return (
+        identifier, language, region, category, name, _retail_text(product.get('description'), 240),
+        currency, price, _retail_text(product.get('emoji'), 20) or '🛍️', _retail_url(product.get('image')), source,
+        brand, shop, _retail_url(product.get('shop_url')), observed,
+    )
+
+
+def _migrate_price_offers(connection: sqlite3.Connection) -> None:
+    with connection:
+        connection.execute('BEGIN IMMEDIATE')
+        columns = {row['name'] for row in connection.execute('PRAGMA table_info(products)')}
+        for column in ('brand', 'shop', 'shop_url', 'observed_on'):
+            if column not in columns:
+                connection.execute(f'ALTER TABLE products ADD COLUMN {column} TEXT')
+        connection.execute(f'DELETE FROM products WHERE NOT COALESCE(({PRICE_OFFER_FILTER}), 0)')
+
+
 def _load_seed(connection: sqlite3.Connection, seed: Path) -> None:
     compressed = seed.read_bytes()
     checksum = hashlib.sha256(compressed).hexdigest()
@@ -255,17 +350,13 @@ def _load_seed(connection: sqlite3.Connection, seed: Path) -> None:
         for slot, answer in enumerate(question['answers']):
             answer_rows.append((question['id'], slot, answer['text'],
                                 json.dumps(answer.get('aliases', []), ensure_ascii=False), answer.get('points')))
-    product_rows = [(
-        product['id'], product['language'], product.get('region') or LANGUAGES[product['language']]['locale'].split('-')[1],
-        product['category'], product['name'], product['description'], product['currency'],
-        product['price'], product.get('emoji') or '🛍️', product.get('image'), product.get('source', 'reference'),
-    ) for product in data['products']]
+    product_rows = [offer for product in data['products'] if (offer := _price_offer(product))]
     with connection:
         connection.execute('DELETE FROM questions')
-        connection.execute("DELETE FROM products WHERE source NOT LIKE 'market:%' AND source NOT LIKE 'demo:%'")
+        connection.execute("DELETE FROM products WHERE source <> 'market:open-prices'")
         connection.executemany('INSERT INTO questions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', question_rows)
         connection.executemany('INSERT INTO answers VALUES (?, ?, ?, ?, ?)', answer_rows)
-        connection.executemany('INSERT INTO products VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', product_rows)
+        connection.executemany(_PRICE_INSERT, product_rows)
         connection.execute("INSERT OR REPLACE INTO metadata VALUES ('seed_sha256', ?)", (checksum,))
 
 
@@ -293,6 +384,7 @@ class Game:
             self._db.execute('PRAGMA journal_mode=WAL')
             self._db.execute('PRAGMA foreign_keys=ON')
             self._db.executescript(SCHEMA)
+            _migrate_price_offers(self._db)
             _load_seed(self._db, Path(seed))
             self._stats = {'questions': self._db.execute('SELECT count(*) FROM questions').fetchone()[0]}
             self._reload_products()
@@ -308,16 +400,36 @@ class Game:
         self._reset()
 
     def _reload_products(self):
-        self._stats['products'] = self._db.execute('SELECT count(*) FROM products').fetchone()[0]
+        self._stats['products'] = 0
         self._languages = deepcopy(LANGUAGES)
-        for row in self._db.execute('SELECT DISTINCT language, region, currency FROM products ORDER BY region'):
-            self._languages[row['language']].setdefault('regions', {})[row['region']] = row['currency']
+        groups = self._db.execute(
+            f"""SELECT language, region, currency, category, count(*) AS count, min(id) AS sample
+                FROM products WHERE {PRICE_OFFER_FILTER}
+                GROUP BY language, region, currency, category ORDER BY region, category"""
+        ).fetchall()
+        for row in groups:
+            language, region, currency, category, count, sample = row
+            metadata = self._languages[language]
+            metadata.setdefault('regions', {})[region] = currency
+            metadata.setdefault('price_categories', {}).setdefault(region, {})[category] = count
+            product = self._db.execute('SELECT * FROM products WHERE id=?', (sample,)).fetchone()
+            fields = (*PRICE_DISPLAY_FIELDS, 'price', 'shop_url')
+            metadata.setdefault('price_examples', {}).setdefault(region, {})[category] = {
+                field: product[field] for field in fields
+            }
+            self._stats['products'] += count
 
-    def reload_product_catalog(self) -> None:
-        """Refresh counts and price regions after a confirmed cache update."""
+    def save_market_offers(self, products: list[dict]) -> int:
+        offers = [offer for product in products if (offer := _price_offer(product, market=True))]
         with self._lock:
-            self._reload_products()
-            self._revision += 1
+            with self._db:
+                before = self._db.total_changes
+                self._db.executemany(_PRICE_UPSERT, offers)
+                saved = self._db.total_changes - before
+            if saved:
+                self._reload_products()
+                self._revision += 1
+            return saved
 
     def _reset(self):
         self._phase = 'idle'
@@ -357,6 +469,7 @@ class Game:
             return {
                 'formats': deepcopy(FORMATS),
                 'languages': deepcopy(self._languages),
+                'price_markets': deepcopy(PRICE_MARKETS),
                 'themes': THEMES.copy(),
                 'categories': CATEGORIES.copy(),
                 'timers': list(TIMERS),
@@ -378,10 +491,12 @@ class Game:
         if any(result[key] not in options for key, options in enums.items()):
             raise ValueError('Choose a supported game, language, theme, difficulty and mode.')
         region = result['region']
-        if region is not None and (not isinstance(region, str) or region not in self._languages[result['language']].get('regions', {})):
+        if region is not None and (not isinstance(region, str) or region not in PRICE_MARKETS[result['language']]):
             raise ValueError('Choose a price region for the selected language.')
         if type(result['seconds']) is not int or result['seconds'] not in TIMERS or type(result['national']) is not bool:
             raise ValueError('Choose a supported timer and question pool.')
+        if type(result['show_timer']) is not bool:
+            raise ValueError('Choose whether to display the answer timer.')
         categories = result['categories']
         if not isinstance(categories, list) or not categories or len(categories) > len(CATEGORIES) or any(
             not isinstance(category, str) or category not in CATEGORIES for category in categories
@@ -460,13 +575,22 @@ class Game:
         format_id = self._config['format']
         if format_id == 'price':
             language = self._config['language']
-            region = self._config['region'] or LANGUAGES[language]['locale'].split('-')[1]
+            preferred_region = LANGUAGES[language]['locale'].split('-')[1]
+            available_regions = self._languages[language].get('regions', {})
+            default_region = (
+                preferred_region if preferred_region in available_regions
+                else next(iter(available_regions), preferred_region)
+            )
+            region = self._config['region'] or default_region
             categories = self._config['categories']
             placeholders = ','.join('?' for _ in categories)
             candidates = self._db.execute(
-                f'SELECT * FROM products WHERE language=? AND region=? AND category IN ({placeholders}) ORDER BY id',
+                f"""SELECT * FROM products WHERE language=? AND region=? AND category IN ({placeholders})
+                    AND {PRICE_OFFER_FILTER} ORDER BY id""",
                 (language, region, *categories),
             ).fetchall()
+            if not candidates:
+                raise RuntimeError('No branded shop prices match these settings. Choose an available market or category, or refresh retail prices.')
             tiers = len(DIFFICULTIES)
             if len(candidates) >= tiers:
                 ordered = sorted(candidates, key=lambda item: item['price'])
@@ -828,10 +952,11 @@ class Game:
         answers = question.get('answers', [])
         if format_id == 'price':
             product = question['product']
-            safe['product'] = {key: product[key] for key in ('name', 'description', 'currency', 'category', 'emoji', 'image', 'region', 'source')}
+            safe['product'] = {key: product[key] for key in PRICE_DISPLAY_FIELDS}
             if revealed:
                 safe['answer'] = self._price_text(product['price'], product['currency'])
                 safe['product']['price'] = product['price']
+                safe['product']['shop_url'] = product['shop_url']
         elif format_id in ('america', 'feud'):
             safe['slots'] = [
                 {

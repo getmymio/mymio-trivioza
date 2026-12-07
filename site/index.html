@@ -10,7 +10,7 @@
 </head>
 <body class="studio">
   <header class="topbar">
-    <a class="back" href="/live/settings/#extensions"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></svg>Extensions</a>
+    <a class="back" href="/live/settings/#extensions"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"/></svg>Mymio add-ons</a>
     <span class="connection"><i></i><span id="connection">Connecting to Mymio</span></span>
   </header>
   <main class="workspace">
@@ -19,8 +19,18 @@
         <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M7 9h34v25H7zM17 42h14M24 34v8M16 21l6 6 10-12"/></svg>
         <div><h1>Trivioza</h1><p>Host a quiz with your Twitch chat.</p></div>
       </div>
-      <a class="button" href="#obs"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>OBS setup</a>
+      <div class="heading-actions">
+        <button type="button" class="button quiet" id="guide-open" data-open-guide aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4m0 3h.01"/></svg>Quick guide</button>
+        <a class="button" href="#obs"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>OBS setup</a>
+      </div>
     </header>
+    <section id="guide-welcome" class="guide-welcome" aria-label="Getting started with Trivioza" hidden>
+      <div><strong>Start with a private practice round</strong><p>Try the quiz controls before setting up Twitch or OBS.</p></div>
+      <div class="heading-actions">
+        <button type="button" class="button" data-open-guide aria-haspopup="dialog">Try practice</button>
+        <button type="button" class="button quiet" id="guide-dismiss" aria-label="Dismiss getting started tip">Dismiss</button>
+      </div>
+    </section>
     <p id="notice" class="notice" role="status" hidden></p>
     <div class="workspace-grid">
       <div class="main-column">
@@ -40,6 +50,7 @@
           <div class="host-body">
             <div class="host-actions" aria-label="Round controls">
               <button type="button" class="button primary" data-action="start">Start show</button>
+              <button type="button" class="button" id="browser-test" data-open-guide aria-haspopup="dialog">Test in browser</button>
               <button type="button" class="button" data-action="next">Next question</button>
               <button type="button" class="button" data-action="open">Open chat</button>
               <button type="button" class="button" data-action="lock">Lock answers</button>
@@ -62,7 +73,7 @@
       </div>
       <aside class="side-column">
         <section class="panel" aria-labelledby="settings-heading">
-          <div class="panel-head"><h2 id="settings-heading">Show settings</h2><span id="settings-state" class="phase-tag">Loading</span></div>
+          <div class="panel-head"><h2 id="settings-heading" tabindex="-1">Show settings</h2><span id="settings-state" class="phase-tag">Loading</span></div>
           <form class="settings" id="settings">
             <label>Game format <select name="format" id="format" required></select></label>
             <p id="format-rules" class="field-help"></p>
@@ -78,8 +89,9 @@
             <fieldset id="price-options" hidden>
               <legend>Price Check</legend>
               <div class="country-categories" id="categories" role="group" aria-label="Product categories"></div>
-              <p class="field-help">Products use the reference price saved for the game.</p>
-              <div class="price-refresh"><button class="button quiet" type="button" id="refresh-prices">Refresh market data</button><span class="field-help" id="price-status" role="status"></span></div>
+              <p class="field-help">Each round shows the brand, product and shop. Viewers guess the saved price from that shop.</p>
+              <p class="field-help" id="price-coverage" role="status"></p>
+              <div class="price-refresh"><button class="button quiet" type="button" id="refresh-prices">Check for new prices</button><span class="field-help" id="price-status" role="status"></span></div>
             </fieldset>
             <fieldset>
               <legend>Broadcast style</legend>
@@ -89,6 +101,8 @@
               <label>Host mode <select name="mode"><option value="guided">Guided</option><option value="autopilot">Autopilot</option></select></label>
               <label>Answer timer <select name="seconds" id="seconds"></select></label>
             </div>
+            <label class="check"><input type="checkbox" name="show_timer" checked aria-describedby="timer-help"> Show countdown on stage</label>
+            <p id="timer-help" class="field-help">The answer time applies even with the countdown hidden.</p>
             <p id="mode-help" class="field-help">Choose when to open chat, reveal answers and advance.</p>
             <details id="pacing" hidden>
               <summary>Autopilot pacing</summary>
@@ -102,7 +116,7 @@
           </form>
         </section>
         <section class="panel" id="obs" aria-labelledby="obs-heading">
-          <div class="panel-head"><h2 id="obs-heading">OBS Browser Source</h2></div>
+          <div class="panel-head"><h2 id="obs-heading" tabindex="-1">OBS Browser Source</h2></div>
           <div class="settings">
             <div class="field-row">
               <label>Resolution <select id="resolution"><option value="1280x720">1280 × 720</option><option value="1920x1080">1920 × 1080</option></select></label>
@@ -120,11 +134,40 @@
           </div>
         </section>
         <section class="panel" aria-labelledby="chat-heading">
-          <div class="panel-head"><h2 id="chat-heading">Twitch chat</h2><span id="chat-status" class="phase-tag">Checking</span></div>
+          <div class="panel-head"><h2 id="chat-heading" tabindex="-1">Twitch chat</h2><span id="chat-status" class="phase-tag">Checking</span></div>
           <div class="panel-copy"><p id="chat-caption">Viewers answer in your connected Twitch chat.</p><a id="chat-link" class="settings-link" href="/live/streamer/?tab=connections" hidden>Open stream connections</a></div>
         </section>
       </aside>
     </div>
   </main>
+  <dialog class="guide-dialog" id="guide" aria-labelledby="guide-heading" aria-describedby="guide-intro">
+    <header class="guide-header">
+      <div>
+        <h2 id="guide-heading">Browser quiz test</h2>
+        <p id="guide-intro">Watch one round with your current settings and a simulated viewer.</p>
+      </div>
+      <form method="dialog"><button type="submit" class="button quiet">Close test</button></form>
+    </header>
+    <div class="guide-layout">
+      <section class="guide-practice" aria-labelledby="guide-practice-heading">
+        <h3 id="guide-practice-heading">Private practice</h3>
+        <p class="field-help">The round advances automatically in this browser.</p>
+        <div class="guide-screen"><div class="stage" id="guide-screen" aria-label="Sample quiz preview"></div></div>
+        <p id="guide-step" class="field-help guide-status" role="status"></p>
+        <div class="guide-step-row">
+          <button type="button" class="button" id="guide-playback">Pause</button>
+          <button type="button" class="button quiet" id="guide-advance">Next phase</button>
+        </div>
+      </section>
+      <section class="guide-setup" aria-labelledby="guide-setup-heading">
+        <h3 id="guide-setup-heading">Set up your show</h3>
+        <ol>
+          <li><a href="#settings-heading" data-guide-jump>Choose a format and language</a><p>During a live show, use Guided to advance yourself or Autopilot to let the show advance.</p></li>
+          <li><a href="#chat-heading" data-guide-jump>Connect Twitch for viewer answers</a><p>After connecting your channel, invite viewers to answer while chat is open.</p></li>
+          <li><a href="#obs-heading" data-guide-jump>Add the game to OBS</a><p>Copy the Browser Source URL, use the matching dimensions and test it in a private scene. The source stays transparent until a show starts.</p></li>
+        </ol>
+      </section>
+    </div>
+  </dialog>
 </body>
 </html>
